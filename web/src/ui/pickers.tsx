@@ -1,0 +1,145 @@
+import { useMemo, useState } from 'react';
+import { Modal, IconSearch, TextInput } from './primitives';
+import { reference, zombiesBySection } from '../core/reference';
+import type { ZombieRef } from '../core/types';
+import type { Dict } from '../i18n';
+
+export function ZombiePicker({
+  t,
+  onPick,
+  onClose,
+  title,
+}: {
+  t: Dict;
+  onPick: (code: string) => void;
+  onClose: () => void;
+  title: string;
+}) {
+  const [query, setQuery] = useState('');
+  const groups = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const all = zombiesBySection();
+    if (!q) return all;
+    return all
+      .map((g) => ({
+        section: g.section,
+        items: g.items.filter(
+          (z) => z.code.includes(q) || z.name.toLowerCase().includes(q) || z.world.toLowerCase().includes(q),
+        ),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [query]);
+
+  return (
+    <Modal title={title} onClose={onClose}>
+      <div className="search-row">
+        <div style={{ position: 'relative', flex: 1 }}>
+          <span style={{ position: 'absolute', left: 10, top: 9, color: 'var(--text-faint)' }}>
+            <IconSearch size={15} />
+          </span>
+          <input
+            className="input"
+            style={{ paddingLeft: 32 }}
+            autoFocus
+            value={query}
+            placeholder={t.waves.pickZombie}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+      </div>
+      {groups.length === 0 && <p className="dim small">没有匹配的僵尸 / no match</p>}
+      {groups.map((g) => (
+        <div className="picker-group" key={g.section}>
+          <div className="picker-group__title">
+            {g.section} <span className="faint">· {g.items.length}</span>
+          </div>
+          <div className="picker-list">
+            {g.items.map((z) => (
+              <button type="button" className="picker-item" key={z.code} onClick={() => onPick(z.code)}>
+                <span>{z.name}</span>
+                <span className="picker-item__code">{z.code}</span>
+                <span className="picker-item__cost">{z.cost ?? '—'}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p className="faint small" style={{ marginTop: 8 }}>
+        {t.reference.source}: {reference.source.workbook}
+      </p>
+    </Modal>
+  );
+}
+
+export function PlantPicker({
+  t,
+  selected,
+  onToggle,
+  onClose,
+}: {
+  t: Dict;
+  selected: string[];
+  onToggle: (code: string) => void;
+  onClose: () => void;
+}) {
+  const [query, setQuery] = useState('');
+  const plants = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q ? reference.plants.filter((p) => p.includes(q)) : reference.plants;
+  }, [query]);
+
+  return (
+    <Modal
+      title={t.seedbank.pickPlants}
+      onClose={onClose}
+      footer={
+        <button type="button" className="btn btn--primary" onClick={onClose}>
+          {t.common.confirm} ({selected.length})
+        </button>
+      }
+    >
+      <div className="search-row">
+        <TextInput value={query} onChange={setQuery} placeholder={t.seedbank.plantSearch} />
+      </div>
+      <div className="chips" style={{ marginBottom: 12 }}>
+        {selected.map((p) => (
+          <span className="chip chip--accent" key={p}>
+            {p}
+            <button type="button" className="chip__x" onClick={() => onToggle(p)}>
+              ×
+            </button>
+          </span>
+        ))}
+      </div>
+      <div className="picker-list">
+        {plants.map((p) => (
+          <button
+            type="button"
+            key={p}
+            className={selected.includes(p) ? 'picker-item picker-item--active' : 'picker-item'}
+            onClick={() => onToggle(p)}
+          >
+            <span className="mono">{p}</span>
+            {selected.includes(p) && <span style={{ marginLeft: 'auto', color: 'var(--accent)' }}>✓</span>}
+          </button>
+        ))}
+      </div>
+    </Modal>
+  );
+}
+
+export function StageInfo({ stageName }: { stageName: string }) {
+  const stage = reference.stages.find((s) => s.name === stageName);
+  if (!stage) return <span className="faint small">unknown stage</span>;
+  return (
+    <span className="faint small">
+      {stage.module ? String((stage.module as { objclass?: string }).objclass ?? '') : ''} ·{' '}
+      {stage.resourceGroups.length} resource groups
+    </span>
+  );
+}
+
+export function zombieName(code: string): string {
+  const z: ZombieRef | undefined = reference.zombies.find((x) => x.code === code);
+  return z?.name ?? code;
+}

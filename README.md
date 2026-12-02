@@ -1,0 +1,230 @@
+<div align="center">
+
+# ELM Studio · PvZ2 关卡工坊
+
+**一个跨平台的《植物大战僵尸 2》关卡编辑器 —— 网页 / 电脑 / 安卓共用同一套核心**
+
+[网页版](https://apples1949.github.io/elm-studio/) · [下载](https://github.com/apples1949/elm-studio/releases) · [关卡格式](docs/level-format.md) · [更新日志](CHANGELOG.md)
+
+[![build](https://github.com/apples1949/elm-studio/actions/workflows/build.yml/badge.svg)](https://github.com/apples1949/elm-studio/actions/workflows/build.yml)
+[![license](https://img.shields.io/badge/license-MIT-5bd35a.svg)](LICENSE)
+
+<img src="docs/preview-desktop.png" alt="ELM Studio 桌面版" width="100%"/>
+
+</div>
+
+---
+
+## 这是什么
+
+ELM Studio 依据两份资料实现：
+
+1. **ELM (Easy Level Maker) 表格** `ELM _ Ver-10.3（副本）.xlsx` —— 僵尸代号、波次点数、舞台模块、植物池等参考数据都从这份表格里提取（见 `tools/extract_reference.py`）。
+2. **[blazingzephyr/level-editor](https://github.com/blazingzephyr/level-editor)** —— 关卡 JSON 的对象结构（`LevelDefinition` / `WaveManagerProperties` / `SpawnZombiesJitteredWaveActionProps` …）以此为准。
+
+它把表格里"手填一格一格公式"的流程，变成一个真正的编辑器：可视化编排波次、按点数给僵尸算成本、自动生成可粘贴回 ELM（或直接写进模组 leveldef）的 **Level Code JSON**。
+
+| 平台 | 形态 | 说明 |
+| --- | --- | --- |
+| 🌐 **网页版** | 静态站点 | 托管在 GitHub Pages，无需安装，数据存在浏览器本地 |
+| 🖥️ **电脑版** | Windows 单文件 exe（约 47 MB） | .NET + WebView2 原生窗口，带菜单、文件打开/保存对话框 |
+| 📱 **安卓版** | APK（约 0.13 MB） | WebView 外壳，保存到系统「下载」目录，支持文件选择导入 |
+
+三个平台运行的是**同一份前端构建产物**，功能完全一致。
+
+---
+
+## 功能
+
+- **波次编辑** —— 逐波添加僵尸（380+ 代号，按世界/分类分组）、指定行或随机行、能量豆、墓碑波、备注；实时统计每波点数与总数。
+- **点数预算** —— 按 Codenames 表的 `WavePointCost`（×100）计算，超出预算会高亮提示。
+- **关卡设置** —— 初始阳光 / 能量豆、植物等级、音乐类型、舞台、小推车、阳光掉落、奖励与礼盒表、资源组、解锁功能、墓碑模块、坚不可摧（Last Stand）、各类开关。
+- **卡槽与植物** —— 自选 / 白名单 / 黑名单 / 固定预设，另有传送带卡槽（Conveyor）与植物顺序。
+- **初始布置** —— 开局预放植物、场景物、僵尸（GridX / GridY）。
+- **代号图鉴** —— 全部僵尸（含点数、世界）、植物、舞台模块，点击即复制代号。
+- **导出 / 导入** —— 一键生成 ELM 兼容的 Level Code（紧凑或格式化），支持把已有代码粘回来解析（含从 Google 表格复制出的带引号、带 `=` 的形式）。
+- **校验** —— 空波次、未知代号、旗标间隔、点数超支、代码长度等检查。
+- **其他** —— 自动保存到 localStorage、撤销/重做、中英双语、深色/浅色主题、手机端自适应。
+
+<div align="center">
+<img src="docs/preview-web-waves.png" alt="波次编辑" width="49%"/>
+<img src="docs/preview-mobile.png" alt="手机端" width="49%"/>
+</div>
+
+---
+
+## 下载与安装
+
+### 网页版
+
+直接打开 <https://apples1949.github.io/elm-studio/>（也可挂在任意静态服务器上，`dist/` 目录整体上传即可）。
+
+### 电脑版（Windows 10/11 x64）
+
+从 [Releases](https://github.com/apples1949/elm-studio/releases) 下载：
+
+- `ELM-Studio-x.y.z-win-x64.zip` —— 解压后双击 `ElmStudio.exe`，绿色免安装；
+- 单文件 exe 已内嵌网页资源，**不需要安装 Node/浏览器**；
+- 需要系统自带的 **WebView2 运行时**（Windows 10 1803+ / 11 默认已安装；缺失时程序会提示下载地址）。
+
+### 安卓版
+
+下载 `ELM-Studio-x.y.z.apk` 安装（需允许「安装未知来源应用」）。最低 Android 8.0（API 26）。
+
+- 导出的 `.json` 保存在系统 **下载/Download** 目录；
+- 「打开文件」会调用系统文件选择器。
+
+---
+
+## 从源码构建
+
+环境：Node 18+，Windows 上还需要 .NET 10 SDK（电脑版）与便携 Android 工具链（安卓版）。
+
+```bash
+git clone https://github.com/apples1949/elm-studio.git
+cd elm-studio
+npm install
+
+npm run dev        # 开发服务器 http://127.0.0.1:5173
+npm run build      # 生产构建 -> dist/
+npm test           # 核心逻辑单元测试（12 项）
+```
+
+### 电脑版
+
+```powershell
+pwsh -File tools/build-desktop.ps1
+# 产物: build/desktop/ElmStudio.exe 与 build/ELM-Studio-<ver>-win-x64.zip
+```
+
+### 安卓版
+
+```powershell
+# 一次性：下载 JDK 17 + Android SDK 34 到 .toolchain/（约 500 MB）
+pwsh -File tools/setup-android-toolchain.ps1
+
+# 每次构建：aapt2 -> javac -> d8 -> zipalign -> apksigner（无 Gradle）
+pwsh -File tools/build-android.ps1
+# 产物: build/android/ELM-Studio-<ver>.apk
+```
+
+> 安卓构建刻意不依赖 Gradle：清单/资源用 `aapt2` 编译链接，Java 用 `javac`，再用 `d8` 生成 dex，`zipalign` + `apksigner` 签名。整个流程 10 秒内完成。
+
+---
+
+## 重新生成参考数据
+
+`web/src/data/reference.json`（约 200 KB）由脚本从 ELM 表格生成：
+
+```bash
+python tools/extract_reference.py "C:/path/to/ELM _ Ver-10.3（副本）.xlsx"
+```
+
+脚本会提取：
+
+| 数据 | 来源工作表 | 数量 |
+| --- | --- | --- |
+| 僵尸代号 / 名称 / 点数 / 分类 | `Codenames` | 382 |
+| 植物代号 | `Dictionary` | 195 |
+| 舞台模块（含 `objdata` 资源组） | `Clipboard-Events` | 50 |
+| 小推车模块 | `Dictionary` | 14 |
+| 礼盒表 / 解锁功能 / 奖励参数 | `Dictionary` | — |
+
+ELM 版本升级后重跑一次即可，无需改代码。
+
+---
+
+## 关卡代码格式
+
+导出的结构与 ELM 生成的 `Level Code` 一致（`{"#comment": …, "#zombies": …, "objects": [...], "version": 1}`），
+`objects` 里是该关卡的完整定义：
+
+```
+LevelDefinition          —— 名称、阳光、模块清单、舞台、掉落、奖励
+<Stage>StageProperties   —— 舞台资源组（来自参考数据）
+SeedBankProperties       —— 卡槽：预设 / 白名单 / 黑名单
+ConveyorSeedBankProperties —— 传送带卡槽
+GravestoneProperties     —— 墓碑模块
+InitialPlant/GridItem/ZombieProperties —— 初始布置
+LevelEscalationModuleProperties —— 旗数、僵尸池、点数
+WaveManagerModuleProperties + WaveManagerProperties —— 波次管理
+SpawnZombiesJitteredWaveActionProps × N —— 每一波的僵尸
+SpawnGravestonesWaveActionProps —— 墓碑波（可选）
+```
+
+详见 [docs/level-format.md](docs/level-format.md)。
+
+---
+
+## 项目结构
+
+```
+elm-studio/
+├─ web/                  # 前端源码（React + TypeScript + Vite）
+│  ├─ src/core/          # 数据模型、导出/导入、点数、校验（纯函数，可单测）
+│  ├─ src/ui/            # 界面组件与各标签页
+│  └─ src/data/          # 由表格生成的 reference.json
+├─ desktop/              # Windows 外壳（.NET 10 + WebView2）
+├─ android/              # 安卓外壳（Java WebView + aapt2/d8 构建）
+├─ tools/                # 参考数据提取、图标生成、三平台构建脚本
+├─ docs/                 # 截图与格式说明
+└─ .github/workflows/    # CI：构建三平台并发布 Release
+```
+
+---
+
+## 如何用它改 GitHub 仓库
+
+仓库本身就是标准的 git 项目，用电脑上的 git 即可维护：
+
+```powershell
+# 发布脚本：构建网页并推送到 apples1949.github.io（GitHub Pages）
+pwsh -File tools/deploy-pages.ps1
+
+# 或手动：提交改动
+git add -A
+git commit -m "feat: ..."
+git push origin main
+```
+
+- 网页版由本仓库的 `build.yml` 在 `main` 分支自动部署到 Pages（也可用 `deploy-pages.ps1` 推到 `apples1949.github.io` 仓库的子目录）。
+- 打 tag 即触发 Release：`git tag v1.0.1 && git push origin v1.0.1`，CI 会自动附带 exe/zip/apk。
+
+> 想换一个仓库？`git remote set-url origin <新仓库地址>` 后推送即可，CI 无需修改。
+
+---
+
+## 已知限制
+
+- 关卡代码的**旗标波由 `FlagWaveInterval` 决定**（每 N 波一旗），不支持"第 3、7 波是旗标"这种非等距旗标——这是游戏格式本身的限制。
+- ELM 表格里的**目标（Objectives）、彩陶/皮纳塔、Boss 特殊模块**等高级功能暂未图形化；可用「初始布置 / 资源组 / 额外模块」手工补，或用 ELM 表格生成后导入再导出。
+- 移动端编辑体验以查看与小改为目标，复杂编排建议用电脑版。
+
+---
+
+## 许可与致谢
+
+- 代码：MIT License（见 [LICENSE](LICENSE)）。
+- 关卡数据与格式：ELM 表格作者、[blazingzephyr/level-editor](https://github.com/blazingzephyr/level-editor) 与 PvZ2 模组社区。
+- 本项目为第三方工具，与 EA / PopCap 无关。
+
+<details>
+<summary><b>English</b></summary>
+
+**ELM Studio** is an unofficial, open-source Plants vs. Zombies 2 level editor that runs as a
+static website, a small Windows desktop app (.NET + WebView2) and an Android WebView app —
+all from one shared TypeScript core.
+
+It implements the level JSON object graph used by ELM (Easy Level Maker) and
+[blazingzephyr/level-editor](https://github.com/blazingzephyr/level-editor): wave editing with
+per-zombie spawn rows, point-cost accounting from the Codenames table, seed-bank include/exclude
+lists, stage modules, initial placements, and a validated export that can be pasted back into ELM
+or written straight into a mod leveldef.
+
+* Web: <https://apples1949.github.io/elm-studio/>
+* Releases (exe + apk): <https://github.com/apples1949/elm-studio/releases>
+* Build: `npm install && npm run build`; `pwsh tools/build-desktop.ps1`; `pwsh tools/setup-android-toolchain.ps1 && pwsh tools/build-android.ps1`
+* Tests: `npm test`
+* License: MIT.
+
+</details>

@@ -1,0 +1,29 @@
+# Node / build output
+node_modules/
+dist/
+build/
+.toolchain/
+
+# Desktop build staging
+desktop/wwwroot/
+desktop/bin/
+desktop/obj/
+
+# Android build staging
+android/assets/www/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Local scratch
+_analysis/
+*.log

@@ -1,0 +1,329 @@
+import { useMemo } from 'react';
+import { Card, Field, TextInput, NumberInput, Select, Toggle, Chip, IconPlus } from './primitives';
+import { useEditor } from '../core/store';
+import { reference } from '../core/reference';
+import type { Dict } from '../i18n';
+import type { MusicType } from '../core/types';
+
+export function LevelTab({ t }: { t: Dict }) {
+  const { project, update } = useEditor();
+  const level = project.level;
+
+  const stageOptions = useMemo(
+    () => reference.stages.map((s) => ({ value: s.name, label: s.name })),
+    [],
+  );
+  const mowerOptions = useMemo(
+    () => [{ value: '', label: t.common.none }, ...reference.mowers.map((m) => ({ value: m, label: m }))],
+    [t],
+  );
+  const presentOptions = useMemo(() => {
+    const all = new Set([...reference.presentTables.normal, ...reference.presentTables.shiny]);
+    return [{ value: '', label: t.common.none }, ...[...all].map((p) => ({ value: p, label: p }))];
+  }, [t]);
+  const rewardParams = reference.rewardParams;
+
+  const set = <K extends keyof typeof level>(key: K, value: (typeof level)[K]) =>
+    update((p) => {
+      p.level[key] = value;
+      if (key === 'name') p.meta.name = value as string;
+      if (key === 'description') p.meta.description = value as string;
+    }, `level.${String(key)}`);
+
+  return (
+    <div className="page">
+      <div className="page__head">
+        <div>
+          <h1>{t.level.title}</h1>
+          <p className="page__sub">{t.level.identity} · {t.level.economy} · {t.level.rewards}</p>
+        </div>
+      </div>
+
+      <Card title={t.level.identity}>
+        <div className="grid grid--2">
+          <Field label="Name" htmlFor="lv-name">
+            <TextInput id="lv-name" value={level.name} onChange={(v) => set('name', v)} />
+          </Field>
+          <Field label="Description" htmlFor="lv-desc">
+            <TextInput id="lv-desc" value={level.description} onChange={(v) => set('description', v)} />
+          </Field>
+          <Field label={t.level.music}>
+            <Select<MusicType>
+              value={level.music}
+              onChange={(v) => set('music', v)}
+              options={[
+                { value: 'normal', label: t.level.musicNormal },
+                { value: 'ultimate', label: t.level.musicUltimate },
+                { value: 'minigame', label: t.level.musicMinigame },
+              ]}
+            />
+          </Field>
+          <Field label={t.level.stage}>
+            <Select value={level.stageModule} onChange={(v) => set('stageModule', v)} options={stageOptions} />
+          </Field>
+          <Field label={t.level.mower}>
+            <Select value={level.mower} onChange={(v) => set('mower', v)} options={mowerOptions} />
+          </Field>
+          <Field label={t.level.intro} hint="StandardIntro@LevelModules">
+            <TextInput mono value={level.intro} onChange={(v) => set('intro', v)} />
+          </Field>
+          <Field label={t.level.sunDropper} hint="DefaultSunDropper / CustomSunDropper / 留空">
+            <Select
+              value={level.sunDropper}
+              onChange={(v) => set('sunDropper', v)}
+              options={[
+                { value: '', label: t.common.none },
+                { value: 'DefaultSunDropper', label: 'DefaultSunDropper' },
+                { value: 'CustomSunDropper', label: 'CustomSunDropper' },
+              ]}
+            />
+          </Field>
+          <Field label={t.level.levelNumber} hint={t.common.optional}>
+            <NumberInput value={level.levelNumber} min={1} onChange={(v) => set('levelNumber', v)} />
+          </Field>
+        </div>
+      </Card>
+
+      <Card title={t.level.economy}>
+        <div className="grid grid--4">
+          <Field label={t.level.startingSun}>
+            <NumberInput value={level.startingSun} min={0} onChange={(v) => set('startingSun', v ?? 0)} />
+          </Field>
+          <Field label={t.level.startingPlantfood}>
+            <NumberInput value={level.startingPlantfood} min={0} onChange={(v) => set('startingPlantfood', v ?? 0)} />
+          </Field>
+          <Field label={t.level.plantLevel}>
+            <NumberInput value={level.plantLevel} min={1} onChange={(v) => set('plantLevel', v ?? 1)} />
+          </Field>
+          <Field label={t.level.zombieLevel}>
+            <NumberInput value={level.zombieLevel} min={1} onChange={(v) => set('zombieLevel', v ?? 1)} />
+          </Field>
+          <Field label={t.level.gridItemLevel}>
+            <NumberInput value={level.gridItemLevel} min={1} onChange={(v) => set('gridItemLevel', v ?? 1)} />
+          </Field>
+          <Field label={t.level.addBonusSun}>
+            <Toggle checked={level.addBonusStartingSun} onChange={(v) => set('addBonusStartingSun', v)} label={t.level.addBonusSun} />
+          </Field>
+        </div>
+      </Card>
+
+      <Card title={t.level.rewards}>
+        <div className="grid grid--2">
+          <Field label={t.level.firstRewardType}>
+            <TextInput mono value={level.firstRewardType} onChange={(v) => set('firstRewardType', v)} placeholder="collectable" list="reward-types" />
+          </Field>
+          <Field label={t.level.firstRewardParam}>
+            <TextInput mono value={level.firstRewardParam} onChange={(v) => set('firstRewardParam', v)} placeholder="moneybag" list="reward-params" />
+          </Field>
+          <Field label={t.level.replayRewardType}>
+            <TextInput mono value={level.replayRewardType} onChange={(v) => set('replayRewardType', v)} list="reward-types" />
+          </Field>
+          <Field label={t.level.replayRewardParam}>
+            <TextInput mono value={level.replayRewardParam} onChange={(v) => set('replayRewardParam', v)} list="reward-params" />
+          </Field>
+          <Field label={t.level.loot}>
+            <Select
+              value={level.loot}
+              onChange={(v) => set('loot', v)}
+              options={[
+                { value: 'DefaultLoot', label: 'DefaultLoot' },
+                { value: 'NoLoot', label: 'NoLoot' },
+                { value: 'DangerRoomLoot', label: 'DangerRoomLoot' },
+                { value: 'WhackLoot', label: 'WhackLoot' },
+              ]}
+            />
+          </Field>
+          <div />
+          <Field label={t.level.normalPresent}>
+            <Select value={level.normalPresentTable} onChange={(v) => set('normalPresentTable', v)} options={presentOptions} />
+          </Field>
+          <Field label={t.level.shinyPresent}>
+            <Select value={level.shinyPresentTable} onChange={(v) => set('shinyPresentTable', v)} options={presentOptions} />
+          </Field>
+        </div>
+        <datalist id="reward-params">
+          {rewardParams.map((r) => (
+            <option key={r} value={r} />
+          ))}
+        </datalist>
+        <datalist id="reward-types">
+          <option value="collectable" />
+          <option value="unlock_plant" />
+          <option value="pinata" />
+          <option value="upgrade" />
+          <option value="worldtrophy" />
+          <option value="note" />
+          <option value="giftbox" />
+          <option value="powerupgadget" />
+        </datalist>
+      </Card>
+
+      <Card title={t.level.graves}>
+        <div className="grid grid--4">
+          <Field label={t.level.enable}>
+            <Toggle
+              checked={level.gravestones.enabled}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.gravestones.enabled = v;
+                })
+              }
+              label={level.gravestones.enabled ? t.common.yes : t.common.no}
+            />
+          </Field>
+          <Field label={t.level.graveCount}>
+            <NumberInput
+              value={level.gravestones.count}
+              min={0}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.gravestones.count = v ?? 0;
+                }, 'graves.count')
+              }
+            />
+          </Field>
+          <Field label={`${t.level.graveColumns} (start)`}>
+            <NumberInput
+              value={level.gravestones.columnStart}
+              min={0}
+              max={12}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.gravestones.columnStart = v ?? 0;
+                }, 'graves.start')
+              }
+            />
+          </Field>
+          <Field label={`${t.level.graveColumns} (end)`}>
+            <NumberInput
+              value={level.gravestones.columnEnd}
+              min={0}
+              max={12}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.gravestones.columnEnd = v ?? 0;
+                }, 'graves.end')
+              }
+            />
+          </Field>
+        </div>
+      </Card>
+
+      <Card title={t.level.lastStand}>
+        <div className="grid grid--3">
+          <Field label={t.level.enable}>
+            <Toggle
+              checked={level.lastStand.enabled}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.lastStand.enabled = v;
+                })
+              }
+              label={level.lastStand.enabled ? t.common.yes : t.common.no}
+            />
+          </Field>
+          <Field label={t.level.lastStandSun}>
+            <NumberInput
+              value={level.lastStand.startingSun}
+              min={0}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.lastStand.startingSun = v ?? 0;
+                }, 'ls.sun')
+              }
+            />
+          </Field>
+          <Field label={t.level.lastStandPf}>
+            <NumberInput
+              value={level.lastStand.startingPlantfood}
+              min={0}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.lastStand.startingPlantfood = v ?? 0;
+                }, 'ls.pf')
+              }
+            />
+          </Field>
+        </div>
+      </Card>
+
+      <Card title={t.level.toggles}>
+        <div className="grid grid--2">
+          <Toggle checked={level.forceToWorldMap} onChange={(v) => set('forceToWorldMap', v)} label={t.level.forceToWorldMap} />
+          <Toggle
+            checked={level.repeatPlayForceToWorldMap}
+            onChange={(v) => set('repeatPlayForceToWorldMap', v)}
+            label={t.level.repeatForceToWorldMap}
+          />
+          <Toggle checked={level.forceWarpTunnel} onChange={(v) => set('forceWarpTunnel', v)} label={t.level.forceWarpTunnel} />
+          <Toggle checked={level.disableRestart} onChange={(v) => set('disableRestart', v)} label={t.level.disableRestart} />
+        </div>
+        <div className="divider" />
+        <Field label={t.level.levelJam} hint="WaveManagerProperties.LevelJam（如 jam_eighties）">
+          <TextInput mono value={level.levelJam} onChange={(v) => set('levelJam', v)} />
+        </Field>
+      </Card>
+
+      <Card title={t.level.features}>
+        <div className="chips">
+          {level.gameFeatures.length === 0 && <span className="faint small">—</span>}
+          {level.gameFeatures.map((f) => (
+            <Chip
+              key={f}
+              accent
+              onRemove={() =>
+                update((p) => {
+                  p.level.gameFeatures = p.level.gameFeatures.filter((x) => x !== f);
+                })
+              }
+            >
+              {f}
+            </Chip>
+          ))}
+        </div>
+        <div className="row" style={{ marginTop: 12 }}>
+          <button
+            type="button"
+            className="btn btn--sm"
+            onClick={() =>
+              update((p) => {
+                for (const f of reference.gameFeatures) if (!p.level.gameFeatures.includes(f)) p.level.gameFeatures.push(f);
+              })
+            }
+          >
+            <IconPlus size={14} /> {t.common.add} ({reference.gameFeatures.length})
+          </button>
+          <button
+            type="button"
+            className="btn btn--sm btn--ghost"
+            onClick={() =>
+              update((p) => {
+                p.level.gameFeatures = [];
+              })
+            }
+          >
+            {t.common.clear}
+          </button>
+        </div>
+      </Card>
+
+      <Card title={t.level.resourceGroups}>
+        <Field label={t.level.resourceGroups} hint={t.level.resourceHint}>
+          <TextInput
+            mono
+            value={level.resourceGroups.join(', ')}
+            placeholder="DelayLoad_Background_Beach, AudioEgypt"
+            onChange={(v) =>
+              update((p) => {
+                p.level.resourceGroups = v
+                  .split(',')
+                  .map((s) => s.trim())
+                  .filter(Boolean);
+              }, 'level.resourceGroups')
+            }
+          />
+        </Field>
+      </Card>
+    </div>
+  );
+}

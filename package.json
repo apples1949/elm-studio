@@ -1,0 +1,34 @@
+{
+  "name": "elm-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ELM Studio — a cross-platform Plants vs. Zombies 2 level editor (web / desktop / Android)",
+  "license": "MIT",
+  "author": "apples1949",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:fast": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "data": "python tools/extract_reference.py",
+    "android": "pwsh -File tools/build-android.ps1",
+    "desktop": "pwsh -File tools/build-desktop.ps1",
+    "all": "npm run build && npm run desktop && npm run android"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}
