@@ -1,6 +1,8 @@
 import type { Json, Project, Row, Wave, ZombieSpawn } from './types';
 import { createConveyorPlant, createProject, createSpawn, createWave, uid } from './defaults';
 import { decodeRton, isRton } from './rton';
+import { parseWaveEventAlias } from './waveEvents';
+import { parseJsonLoose } from './jsonLoose';
 
 export interface ImportResult {
   project: Project;
@@ -67,7 +69,11 @@ const OWN_CLASSES = new Set<string>([
   'CowboyMinigameProperties',
   'LootOverrideModuleProperties',
   'LevelScoringModuleProperties',
-  'NameMultiLanguage',
+  'PowerTileProperties',
+  'PiratePlankProperties',
+  'RailcartProperties',
+  'ZombiesAteYourBrainsProperties',
+  'MusicalJamProperties',
 ]);
 
 /** Decode RTON/zlib bytes into a JS value, or return null when not binary. */
@@ -83,7 +89,7 @@ async function decodeBinary(bytes: Uint8Array): Promise<unknown> {
       const inflated = new Uint8Array(buffer);
       if (isRton(inflated)) return decodeRton(inflated).value;
       const text = new TextDecoder('utf-8').decode(inflated);
-      return JSON.parse(cleanLevelCode(text));
+      return parseJsonLoose(cleanLevelCode(text));
     } catch {
       throw new Error('文件看起来是压缩数据，但不是可解压的 zlib/RTON');
     }
@@ -91,7 +97,7 @@ async function decodeBinary(bytes: Uint8Array): Promise<unknown> {
 
   const text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
   if (text.trimStart().startsWith('{') || text.trimStart().startsWith('=')) {
-    return JSON.parse(cleanLevelCode(text));
+    return parseJsonLoose(cleanLevelCode(text));
   }
   const head = Array.from(bytes.slice(0, 8))
     .map((b) => b.toString(16).padStart(2, '0'))
@@ -107,7 +113,7 @@ export async function importLevel(input: string | Uint8Array): Promise<ImportRes
   } else {
     const text = cleanLevelCode(input);
     try {
-      parsed = JSON.parse(text);
+      parsed = parseJsonLoose(text);
     } catch (err) {
       throw new Error(`JSON 解析失败 / invalid JSON: ${(err as Error).message}`);
     }
@@ -186,6 +192,7 @@ export function importParsed(parsed: unknown): ImportResult {
   level.suppressPlantfoodPurchase = asBool(d.SuppressPlantfoodPurchase);
   level.disablePlantBoosts = asBool(d.DisablePlantBoosts);
   level.suppressSunSpawn = asBool(d.SuppressSunSpawn);
+  level.gameOverDialogShowBrain = asBool(d.GameOverDialogShowBrain);
   level.suppressAwardScreen = asBool(d.SuppressAwardScreen);
   level.levelPowerupSet = asStr(d.LevelPowerupSet);
   level.forceNextLevel = asStr(d.ForceNextLevel);
@@ -329,6 +336,23 @@ export function importParsed(parsed: unknown): ImportResult {
   ];
   const parsedWaves = new Map<number, Wave>();
   const graveWaves = new Map<number, Json>();
+  // Wave event actions (storm / tide / conveyor / ...) attach to their wave by alias.
+  const eventsByWave = new Map<number, { kind: string; objclass: string; objdata: Json }[]>();
+  for (const obj of objects) {
+    const aliases = aliasesOf(obj);
+    for (const alias of aliases) {
+      const parsedAlias = parseWaveEventAlias(alias);
+      if (!parsedAlias) continue;
+      const list = eventsByWave.get(parsedAlias.wave) ?? [];
+      list.push({
+        kind: parsedAlias.kind,
+        objclass: asStr(obj.objclass),
+        objdata: asObj(obj.objdata),
+      });
+      eventsByWave.set(parsedAlias.wave, list);
+      break;
+    }
+  }
   for (const obj of waveObjects) {
     const alias = aliasesOf(obj).find((a) => /^Wave(\d+)/.test(a));
     if (!alias) continue;
@@ -354,6 +378,9 @@ export function importParsed(parsed: unknown): ImportResult {
     wave.zombies = zombies;
     wave.plantfood = asNum(data.AdditionalPlantfood, 0);
     wave.dynamicPlantfood = asArr(data.DynamicPlantfood).map((v) => asNum(v, 0));
+    const forced = asObj(data.ForcedCondition);
+    wave.forcedCondition = asStr(forced.Condition);
+    wave.notificationEvents = asArr(data.NotificationEvents).map((v) => asStr(v)).filter(Boolean);
     parsedWaves.set(idx, wave);
   }
   if (parsedWaves.size > 0) {
@@ -362,6 +389,15 @@ export function importParsed(parsed: unknown): ImportResult {
     for (let i = 1; i <= maxIdx; i += 1) {
       const w = parsedWaves.get(i) ?? createWave(i - 1);
       w.flag = project.waves.flagWaveInterval > 0 && i % project.waves.flagWaveInterval === 0;
+      const events = eventsByWave.get(i) ?? [];
+      if (events.length > 0) {
+        w.events = events.map((event) => ({
+          id: uid('ev'),
+          kind: event.kind,
+          objclass: event.objclass,
+          objdata: event.objdata,
+        }));
+      }
       const g = graveWaves.get(i);
       if (g) {
         const pool = asArr(g.GravestonePool).map(asObj)[0];
@@ -370,6 +406,7 @@ export function importParsed(parsed: unknown): ImportResult {
           count: asNum(pool?.Count, 3),
           columnStart: 3,
           columnEnd: 6,
+          itemType: rtidName(asStr(pool?.Type)) || 'gravestone',
         };
       }
       list.push(w);
@@ -408,6 +445,59 @@ export function importParsed(parsed: unknown): ImportResult {
   if (ig) project.initial.gridItems = placements(ig, 'InitialGridItemPlacements');
   const iz = first('InitialZombieProperties');
   if (iz) project.initial.zombies = placements(iz, 'InitialZombiePlacements');
+
+  const tiles = first('PowerTileProperties');
+  if (tiles) {
+    project.initial.powerTiles = asArr(asObj(tiles.objdata).LinkedTiles).map((raw) => {
+      const tile = asObj(raw);
+      const location = asObj(tile.Location);
+      return {
+        id: uid('pt'),
+        group: asStr(tile.Group, 'alpha'),
+        x: asNum(location.mX, 0),
+        y: asNum(location.mY, 0),
+        propagationDelay: asNum(tile.PropagationDelay, 0.25),
+      };
+    });
+  }
+
+  const planks = first('PiratePlankProperties');
+  if (planks) {
+    project.level.planks = {
+      enabled: true,
+      rows: asArr(asObj(planks.objdata).PlankRows).map((row) => asNum(row, 0)),
+    };
+  }
+
+  const rails = first('RailcartProperties');
+  if (rails) {
+    const data = asObj(rails.objdata);
+    project.level.railcarts = {
+      enabled: true,
+      type: asStr(data.RailcartType, 'railcart_tutorial'),
+      carts: asArr(data.Railcarts).map((raw) => {
+        const cart = asObj(raw);
+        return { id: uid('rc'), column: asNum(cart.Column, 0), row: asNum(cart.Row, 0) };
+      }),
+      rails: asArr(data.Rails).map((raw) => {
+        const track = asObj(raw);
+        return {
+          id: uid('rt'),
+          column: asNum(track.Column, 0),
+          rowStart: asNum(track.RowStart, 0),
+          rowEnd: asNum(track.RowEnd, 4),
+        };
+      }),
+    };
+  }
+
+  const brains = first('ZombiesAteYourBrainsProperties');
+  if (brains) {
+    const x = asObj(brains.objdata).ZombieWinPositionX;
+    project.level.zombieWinPositionX = x === undefined ? null : asNum(x, -80);
+  }
+
+  project.level.musicalJams = !!first('MusicalJamProperties');
 
   const ls = first('LastStandMinigameProperties');
   if (ls) {
@@ -484,6 +574,8 @@ export function importParsed(parsed: unknown): ImportResult {
     // The stage module is regenerated from the reference data.
     const aliases = aliasesOf(obj);
     if (aliases.includes(level.stageModule)) return false;
+    // Wave objects (spawn actions, gravestones, event actions) are rebuilt from the model.
+    if (aliases.some((a) => /^Wave\d+/.test(a))) return false;
     return true;
   });
   if (project.extraObjects.length > 0) {

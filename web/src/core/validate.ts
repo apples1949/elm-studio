@@ -1,6 +1,7 @@
 import type { Project } from './types';
 import { isKnownZombie, stage as stageRef } from './reference';
 import { exportLevelCode, projectCost, waveCost, zombiePool } from './export';
+import { conditionName, gridItem } from './libraries';
 
 export type Severity = 'error' | 'warning' | 'info';
 
@@ -118,6 +119,39 @@ export function validate(project: Project): Issue[] {
     detail: 'ELM 单元格上限约 50,000 字符，超出请精简',
     tab: 'export',
   });
+
+  for (const w of waveList) {
+    if (w.gravestones.enabled && w.gravestones.itemType && !gridItem(w.gravestones.itemType)) {
+      issues.push({
+        severity: 'info',
+        title: `未知障碍物代码：${w.gravestones.itemType}`,
+        detail: '不在社区《障碍物代码》列表中，游戏里可能不显示',
+        tab: 'waves',
+      });
+      break;
+    }
+  }
+
+  for (const w of waveList) {
+    if (w.forcedCondition && !conditionName(w.forcedCondition)) {
+      issues.push({
+        severity: 'info',
+        title: `未知僵尸状态：${w.forcedCondition}`,
+        detail: '不在状态代码表中；拼错会导致该波僵尸没有效果',
+        tab: 'waves',
+      });
+      break;
+    }
+    if (w.events.some((e) => !e.objclass)) {
+      issues.push({
+        severity: 'error',
+        title: '波次事件缺少 objclass',
+        detail: '每个事件动作必须有 objclass，否则关卡无法解析',
+        tab: 'waves',
+      });
+      break;
+    }
+  }
 
   for (const w of waveList) {
     if (w.gravestones.enabled && w.gravestones.columnStart > w.gravestones.columnEnd) {

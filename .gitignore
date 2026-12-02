@@ -27,3 +27,6 @@ Thumbs.db
 # Local scratch
 _analysis/
 *.log
+
+# ELM Apps Script dump supplied for reference only (not our code)
+scripts.txt

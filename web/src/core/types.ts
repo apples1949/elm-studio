@@ -28,6 +28,17 @@ export interface GravestoneWave {
   count: number;
   columnStart: number;
   columnEnd: number;
+  /** Grid item codename, e.g. `gravestone_egypt`. */
+  itemType: string;
+}
+
+/** One extra wave action (sandstorm, tide, gravestones, conveyor change, ...). */
+export interface WaveEvent {
+  id: string;
+  /** Template kind, e.g. `Storm` / `Tidal`; also used in the alias. */
+  kind: string;
+  objclass: string;
+  objdata: Json;
 }
 
 export interface Wave {
@@ -42,6 +53,12 @@ export interface Wave {
   gravestones: GravestoneWave;
   /** Per-difficulty plant food array written as `DynamicPlantfood`. */
   dynamicPlantfood: number[];
+  /** Extra wave actions beyond the zombie spawn itself. */
+  events: WaveEvent[];
+  /** `ForcedCondition.Condition` applied to spawned zombies (e.g. `shrunken`). */
+  forcedCondition: string;
+  /** `NotificationEvents` (music / sound codes) triggered with this wave. */
+  notificationEvents: string[];
   comment: string;
 }
 
@@ -146,8 +163,26 @@ export interface LevelSettings {
   cooldownHomeworldExclude: string;
   /** LevelDifficultyScalingModuleProperties.DifficultyRulesType. */
   difficultyRulesType: string;
+  /** `GameOverDialogShowBrain` — show the zombie-brain game over dialog. */
+  gameOverDialogShowBrain: boolean;
   /** Module RTIDs from an imported level that this editor does not generate. */
   extraModules: string[];
+  /** Pirate planks (`PiratePlankProperties.PlankRows`). */
+  planks: {
+    enabled: boolean;
+    rows: number[];
+  };
+  /** Mine carts (`RailcartProperties`). */
+  railcarts: {
+    enabled: boolean;
+    type: string;
+    carts: Railcart[];
+    rails: RailTrack[];
+  };
+  /** `ZombiesAteYourBrainsProperties.ZombieWinPositionX`. */
+  zombieWinPositionX: number | null;
+  /** Eighties `MusicalJamProperties` mapping. */
+  musicalJams: boolean;
   /** LevelScoringModuleProperties (score objectives). */
   scoring: {
     enabled: boolean;
@@ -219,10 +254,35 @@ export interface GridPlacement {
   y: number;
 }
 
+/** Far Future power tile (`PowerTileProperties.LinkedTiles`). */
+export interface PowerTile {
+  id: string;
+  /** alpha / beta / gamma / delta / epsilon */
+  group: string;
+  x: number;
+  y: number;
+  propagationDelay: number;
+}
+
+/** Mine cart (`RailcartProperties`). */
+export interface Railcart {
+  id: string;
+  column: number;
+  row: number;
+}
+
+export interface RailTrack {
+  id: string;
+  column: number;
+  rowStart: number;
+  rowEnd: number;
+}
+
 export interface InitialSettings {
   plants: GridPlacement[];
   gridItems: GridPlacement[];
   zombies: GridPlacement[];
+  powerTiles: PowerTile[];
 }
 
 export interface ProjectMeta {

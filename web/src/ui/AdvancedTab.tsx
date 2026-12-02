@@ -15,83 +15,8 @@ import { useEditor } from '../core/store';
 import { encodeRton } from '../core/rton';
 import { saveBytes } from '../core/platform';
 import type { Dict } from '../i18n';
-import type { Json } from '../core/types';
 import { CHALLENGE_TEMPLATES, challengeGroups } from '../core/challenges';
-
-function summarize(value: Json): { title: string; detail: string } {
-  const objclass = typeof value.objclass === 'string' ? value.objclass : '?';
-  const aliases = Array.isArray(value.aliases) ? value.aliases.join(', ') : '';
-  return { title: objclass, detail: aliases };
-}
-
-/** Textarea that only commits valid JSON, keeping the raw text while editing. */
-function JsonBlock({
-  value,
-  onChange,
-  t,
-  label,
-  onRemove,
-  height = 160,
-}: {
-  value: Json;
-  onChange: (next: Json) => void;
-  t: Dict;
-  label?: string;
-  onRemove?: () => void;
-  height?: number;
-}) {
-  const [text, setText] = useState(() => JSON.stringify(value, null, 2));
-  const [error, setError] = useState('');
-  const [dirty, setDirty] = useState(false);
-  const meta = summarize(value);
-
-  const commit = (raw: string) => {
-    setText(raw);
-    setDirty(true);
-    try {
-      const parsed = JSON.parse(raw) as unknown;
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        throw new Error('必须是 JSON 对象');
-      }
-      onChange(parsed as Json);
-      setError('');
-      setDirty(false);
-    } catch (err) {
-      setError((err as Error).message);
-    }
-  };
-
-  return (
-    <div className="card" style={{ background: 'var(--bg-card-2)', marginBottom: 10 }}>
-      <div className="card__head" style={{ padding: '8px 12px' }}>
-        <Badge tone="muted">{meta.title}</Badge>
-        {meta.detail && <span className="faint small mono">{meta.detail}</span>}
-        {label && <span className="faint small">{label}</span>}
-        <span style={{ flex: 1 }} />
-        {dirty && <Badge tone="warning">{t.advanced.jsonInvalid}</Badge>}
-        {onRemove && (
-          <button type="button" className="btn btn--sm btn--ghost btn--icon" onClick={onRemove}>
-            <IconTrash size={14} />
-          </button>
-        )}
-      </div>
-      <div style={{ padding: 10 }}>
-        <textarea
-          className="code-area"
-          style={{ minHeight: height, fontSize: 11.5 }}
-          spellCheck={false}
-          value={text}
-          onChange={(e) => commit(e.target.value)}
-        />
-        {error && (
-          <p className="small" style={{ color: 'var(--danger)', margin: '6px 0 0' }}>
-            {t.advanced.jsonInvalid}: {error}
-          </p>
-        )}
-      </div>
-    </div>
-  );
-}
+import { JsonBlock } from './JsonBlock';
 
 export function AdvancedTab({ t }: { t: Dict }) {
   const { project, update } = useEditor();
@@ -320,6 +245,71 @@ export function AdvancedTab({ t }: { t: Dict }) {
             <IconPlus size={14} /> {t.advanced.addModule}
           </button>
         </div>
+      </Card>
+
+      <Card
+        title={t.advanced.customZombie}
+        actions={
+          <button
+            type="button"
+            className="btn btn--sm"
+            onClick={() => {
+              update((p) => {
+                const suffix = Math.random().toString(36).slice(2, 6);
+                const zombieAlias = `CustomZombie_${suffix}`;
+                const propsAlias = `CustomZombieProps_${suffix}`;
+                p.extraObjects.push({
+                  aliases: [zombieAlias],
+                  objclass: 'ZombieType',
+                  objdata: {
+                    TypeName: 'tutorial',
+                    ZombieClass: 'ZombieBasic',
+                    Properties: `RTID(${propsAlias}@CurrentLevel)`,
+                    ResourceGroups: ['ZombieTutorialGroup'],
+                    AudioGroups: [],
+                    AnimRigClass: 'ZombieAnimRig_Tutorial',
+                    PopAnim: 'POPANIM_ZOMBIE_ZOMBIE_TUTORIAL',
+                    HomeWorld: 'modern',
+                    IsBasicZombie: true,
+                  },
+                });
+                p.extraObjects.push({
+                  aliases: [propsAlias],
+                  objclass: 'ZombiePropertySheet',
+                  objdata: {
+                    ArtCenter: { x: 90000, y: 90000 },
+                    AttackRect: { mHeight: 95, mWidth: 20, mX: 15, mY: 0 },
+                    CanSpawnPlantFood: true,
+                    ChillInsteadOfFreeze: true,
+                    CanBeFlicked: false,
+                    CanTriggerZombieWin: false,
+                    CanSurrender: true,
+                    CanBePlantTossedStrong: false,
+                    CanBePlantTossedWeak: false,
+                    Cost: 25,
+                    EatDPS: 0,
+                    GroundTrackName: 'ground_swatch',
+                    HitRect: { mHeight: 0, mWidth: 0, mX: -10000, mY: 90000 },
+                    Hitpoints: 2100000000,
+                    ScaledProps: [
+                      { Arg1: 1.3, Arg2: 0.05, Formula: 'standard', Key: 'Hitpoints' },
+                      { Formula: 'constant', Key: 'Speed' },
+                    ],
+                    Speed: 10,
+                    WavePointCost: 0,
+                    Weight: 1,
+                  },
+                });
+              });
+            }}
+          >
+            <IconPlus size={14} /> {t.common.add}
+          </button>
+        }
+      >
+        <p className="faint small" style={{ marginTop: 0 }}>
+          {t.advanced.customZombieHint}
+        </p>
       </Card>
 
       <Card

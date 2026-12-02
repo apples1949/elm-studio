@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Card, Badge, IconSearch, useToast } from './primitives';
 import { reference, zombiesBySection } from '../core/reference';
+import { conditionSections, filterGridItems } from '../core/libraries';
 import { plantLabel, zhSection, zhStage, zhZombie } from '../core/zh';
 import { copyToClipboard } from '../core/platform';
 import type { Dict } from '../i18n';
 
-type Tab = 'zombies' | 'plants' | 'stages';
+type Tab = 'zombies' | 'plants' | 'stages' | 'gridItems' | 'conditions';
 
 export function ReferenceTab({ t }: { t: Dict }) {
   const [tab, setTab] = useState<Tab>('zombies');
@@ -38,6 +39,21 @@ export function ReferenceTab({ t }: { t: Dict }) {
       (p) => p.toLowerCase().includes(q) || plantLabel(p).toLowerCase().includes(q),
     );
   }, [q]);
+
+  const gridItemRows = useMemo(() => filterGridItems(query), [query]);
+  const conditionGroups = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const groups = conditionSections();
+    if (!q) return groups;
+    return groups
+      .map((group) => ({
+        name: group.name,
+        entries: group.entries.filter(
+          (entry) => entry.code.toLowerCase().includes(q) || entry.name.includes(q),
+        ),
+      }))
+      .filter((group) => group.entries.length > 0);
+  }, [query]);
 
   const stages = useMemo(() => {
     if (!q) return reference.stages;
@@ -76,6 +92,12 @@ export function ReferenceTab({ t }: { t: Dict }) {
         </button>
         <button type="button" className={tab === 'stages' ? 'btn btn--primary' : 'btn'} onClick={() => setTab('stages')}>
           {t.reference.stages} ({reference.stages.length})
+        </button>
+        <button type="button" className={tab === 'gridItems' ? 'btn btn--primary' : 'btn'} onClick={() => setTab('gridItems')}>
+          {t.reference.gridItemsTab}
+        </button>
+        <button type="button" className={tab === 'conditions' ? 'btn btn--primary' : 'btn'} onClick={() => setTab('conditions')}>
+          {t.reference.conditionsTab}
         </button>
         <div style={{ position: 'relative', marginLeft: 'auto', minWidth: 200, flex: 1, maxWidth: 320 }}>
           <span style={{ position: 'absolute', left: 10, top: 9, color: 'var(--text-faint)' }}>
@@ -141,6 +163,75 @@ export function ReferenceTab({ t }: { t: Dict }) {
                 <span style={{ color: 'var(--text-faint)' }}>{p}</span>
               </button>
             ))}
+          </div>
+        </Card>
+      )}
+
+      {tab === 'gridItems' && (
+        <Card flush>
+          <div className="table-wrap" style={{ maxHeight: '68vh' }}>
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>{t.reference.name}</th>
+                  <th>{t.reference.code}</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                {gridItemRows.map((item) => (
+                  <tr key={item.code} onClick={() => copy(item.code)} title={t.reference.clickCopy}>
+                    <td>{item.name}</td>
+                    <td className="mono">{item.code}</td>
+                    <td className="faint small">{item.note || (item.unused ? '未使用' : '')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="faint small" style={{ padding: '8px 12px', margin: 0 }}>
+            {t.gridItems.hint}
+          </p>
+        </Card>
+      )}
+
+      {tab === 'conditions' && (
+        <Card flush>
+          <div className="table-wrap" style={{ maxHeight: '68vh' }}>
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>{t.reference.name}</th>
+                  <th>{t.reference.code}</th>
+                  <th>分类</th>
+                </tr>
+              </thead>
+              {conditionGroups.map((group) => (
+                <tbody key={group.name}>
+                  <tr style={{ pointerEvents: 'none' }}>
+                    <td
+                      colSpan={3}
+                      style={{
+                        background: 'var(--bg-card-2)',
+                        fontSize: 11,
+                        letterSpacing: '0.08em',
+                        color: 'var(--text-faint)',
+                        fontWeight: 650,
+                      }}
+                    >
+                      {group.name} · {group.entries.length}
+                    </td>
+                  </tr>
+                  {group.entries.map((entry) => (
+                    <tr key={`${group.name}-${entry.code}`} onClick={() => copy(entry.code)} title={t.reference.clickCopy}>
+                      <td>{entry.name}</td>
+                      <td className="mono">{entry.code}</td>
+                      <td className="faint small">{group.name}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
           </div>
         </Card>
       )}

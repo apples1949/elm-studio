@@ -1,4 +1,4 @@
-import type { ConveyorPlant, Project, Wave, ZombieSpawn } from './types';
+import type { ConveyorPlant, PowerTile, Project, RailTrack, Railcart, Wave, ZombieSpawn } from './types';
 
 let counter = 0;
 
@@ -25,6 +25,22 @@ export function createConveyorPlant(type = ''): ConveyorPlant {
   };
 }
 
+function createEventId(): string {
+  return `ev_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export function createPowerTile(group = 'alpha', x = 0, y = 0): PowerTile {
+  return { id: uid('pt'), group, x, y, propagationDelay: 0.25 };
+}
+
+export function createRailcart(column = 6, row = 1): Railcart {
+  return { id: uid('rc'), column, row };
+}
+
+export function createRailTrack(column = 6, rowStart = 0, rowEnd = 4): RailTrack {
+  return { id: uid('rt'), column, rowStart, rowEnd };
+}
+
 export function createWave(index = 0): Wave {
   const flag = (index + 1) % 4 === 0;
   return {
@@ -33,8 +49,11 @@ export function createWave(index = 0): Wave {
     plantfood: flag ? 1 : 0,
     randomiseRows: true,
     zombies: [],
-    gravestones: { enabled: false, count: 3, columnStart: 5, columnEnd: 7 },
+    gravestones: { enabled: false, count: 3, columnStart: 5, columnEnd: 7, itemType: 'gravestone' },
     dynamicPlantfood: [],
+    events: [],
+    forcedCondition: '',
+    notificationEvents: [],
     comment: '',
   };
 }
@@ -137,7 +156,12 @@ export function createProject(name = 'My Level'): Project {
       cooldownMultiplier: null,
       cooldownHomeworldExclude: '',
       difficultyRulesType: '',
+      gameOverDialogShowBrain: false,
       extraModules: [],
+      planks: { enabled: false, rows: [0, 1, 3, 4] },
+      railcarts: { enabled: false, type: 'railcart_tutorial', carts: [], rails: [] },
+      zombieWinPositionX: null,
+      musicalJams: false,
       minigames: {
         boosterama: false,
         invisighoul: false,
@@ -184,7 +208,7 @@ export function createProject(name = 'My Level'): Project {
       excludeList: [],
       conveyor: { enabled: false, speed: 2.5, maxPackets: 8, plants: [] },
     },
-    initial: { plants: [], gridItems: [], zombies: [] },
+    initial: { plants: [], gridItems: [], zombies: [], powerTiles: [] },
     objectives: { enabled: false, challenges: [], challengesAlwaysAvailable: true },
     extraObjects: [],
   };
@@ -233,6 +257,7 @@ export function migrateProject(input: unknown): Project {
       plants: p.initial?.plants ?? [],
       gridItems: p.initial?.gridItems ?? [],
       zombies: p.initial?.zombies ?? [],
+      powerTiles: p.initial?.powerTiles ?? [],
     },
     objectives: {
       enabled: p.objectives?.enabled ?? false,
@@ -250,6 +275,9 @@ export function migrateProject(input: unknown): Project {
     ...w,
     zombies: (w.zombies ?? []).map((z) => ({ ...createSpawn(z.type), ...z })),
     dynamicPlantfood: w.dynamicPlantfood ?? [],
+    events: (w.events ?? []).map((e) => ({ ...e, id: e.id ?? createEventId() })),
+    forcedCondition: w.forcedCondition ?? '',
+    notificationEvents: w.notificationEvents ?? [],
     gravestones: { ...createWave(0).gravestones, ...(w.gravestones ?? {}) },
   }));
   return merged;

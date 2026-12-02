@@ -1,0 +1,914 @@
+{
+ "gridItems": [
+  {
+   "code": "gravestone_tutorial",
+   "name": "庭院墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "gravestone_egypt",
+   "name": "神秘埃及墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "gravestone_pirate",
+   "name": "海盗港湾墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "gravestone_cowboy",
+   "name": "狂野西部墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "gravestone_future",
+   "name": "未来世界墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "gravestone_dark",
+   "name": "黑暗时代墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "gravestoneSunOnDestruction",
+   "name": "黑暗时代阳光墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "gravestonePlantfoodOnDestruction",
+   "name": "黑暗时代叶绿素墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "gravestoneZombieOnDestruction",
+   "name": "黑暗时代僵尸墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "gravestone_battlez",
+   "name": "超Z联赛墓碑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "railcart_tutorial",
+   "name": "庭院矿车",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "railcart_cowboy",
+   "name": "狂野西部矿车",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "plank",
+   "name": "海盗港湾甲板",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "powertile_alpha",
+   "name": "未来世界能量瓷砖\"绿X\"",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "powertile_beta",
+   "name": "未来世界能量瓷砖\"红□\"",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "powertile_gamma",
+   "name": "未来世界能量瓷砖\"蓝+\"",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "powertile_delta",
+   "name": "未来世界能量瓷砖\"黄△\"",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "powertile_epsilon",
+   "name": "未来世界能量瓷砖\"紫O\"",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "protectorshield",
+   "name": "电磁盾僵尸的电磁盾",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "protectorshieldsegment",
+   "name": "电磁盾僵尸的电磁盾分段",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombiepotion_speed",
+   "name": "黑暗时代橙色加速度邪恶药水",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombiepotion_toughness",
+   "name": "黑暗时代粉色加血量邪恶药水",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "surfboard",
+   "name": "冲浪僵尸的冲浪板",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "planttarget_squid",
+   "name": "章鱼套住的植物",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "planttarget_iceblock",
+   "name": "冰河世界冰封的植物",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombietarget_iceblock",
+   "name": "冰河世界冰封的僵尸",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zomboss_iceage_glacier_block",
+   "name": "冰河世界僵尸博士冰块",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombietarget_birthday_present",
+   "name": "生日彩陶僵尸礼物盒",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "goldtile",
+   "name": "失落之城黄金砖",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "boulder_trap_falling_forward",
+   "name": "滚石陷阱",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zomboss_boulder_trap_falling_forward",
+   "name": "僵尸博士滚石陷阱",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "flame_spreader_trap",
+   "name": "火焰陷阱",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "tent",
+   "name": "搬运小鬼僵尸的帐篷",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "backpack",
+   "name": "搬运小鬼僵尸的背包",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "speaker",
+   "name": "摇滚年代音箱",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "speaker_zomboss",
+   "name": "摇滚年代僵尸博士的音箱",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "eightiesarcadecabinet",
+   "name": "街机僵尸的街机",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "slider_up",
+   "name": "冰河世界浮冰-上",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "slider_down",
+   "name": "冰河世界浮冰-下",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "slider_up_modern",
+   "name": "摩登世界充气水池-上",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "slider_down_modern",
+   "name": "摩登世界充气水池-下",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "vase",
+   "name": "花瓶终结者花瓶",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "vase_egg",
+   "name": "花瓶终结者彩蛋花瓶",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "vase_firework",
+   "name": "花瓶终结者烟花花瓶",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "crater",
+   "name": "宝石迷阵弹坑",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "score_5x_tile",
+   "name": "分数×5瓷砖",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "score_3x_tile",
+   "name": "分数×3瓷砖",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "score_2x_tile",
+   "name": "分数×2瓷砖",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "lilypad",
+   "name": "莲叶",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "sap",
+   "name": "树脂投手的树脂",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "plantfoodsap",
+   "name": "树脂投手大招的树脂",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "lava",
+   "name": "岩浆番石榴的岩浆",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "wisp",
+   "name": "杰克南瓜灯的鬼火",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "dusklobberflower",
+   "name": "幽幕投手大招的花苞",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "holoshield",
+   "name": "全息坚果大招的屏障",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "moonflowersheild",
+   "name": "月光花大招的屏障",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "bombegranateseeds",
+   "name": "爆炸石榴的石榴籽",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_egypt",
+   "name": "神秘埃及时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_egypt_2",
+   "name": "神秘埃及时空裂缝2",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_pirate",
+   "name": "海盗港湾时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_west",
+   "name": "狂野西部时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_future",
+   "name": "未来世界时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_future_2",
+   "name": "未来世界时空裂缝2",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dark",
+   "name": "黑暗时代时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_beach",
+   "name": "巨浪沙滩时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_iceage",
+   "name": "冰河世界时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_lostcity",
+   "name": "失落之城时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_eighties",
+   "name": "摇滚年代时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dino",
+   "name": "恐龙危机时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_egypt",
+   "name": "无尽/神秘埃及时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_pirate",
+   "name": "无尽/海盗港湾时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_west",
+   "name": "无尽/狂野西部时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_future",
+   "name": "无尽/未来世界时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_dark",
+   "name": "无尽/黑暗时代时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_beach",
+   "name": "无尽/巨浪沙滩时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_iceage",
+   "name": "无尽/冰河世界时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_lostcity",
+   "name": "无尽/失落之城时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_eighties",
+   "name": "无尽/摇滚年代时空裂缝",
+   "note": "",
+   "unused": false
+  },
+  {
+   "code": "zombieportal_dangerroom_dino",
+   "name": "无尽/恐龙危机时空裂缝",
+   "note": "",
+   "unused": false
+  }
+ ],
+ "levelKeys": [
+  "Description",
+  "DisablePlantBoosts",
+  "FirstIntroNarrative",
+  "ForceNextLevel",
+  "GameOverDialogShowBrain",
+  "GridItemLevel",
+  "LevelNumber",
+  "LevelPowerupSet",
+  "Loot",
+  "Modules",
+  "MusicType",
+  "Name",
+  "NormalPresentTable",
+  "ResourceGroupNames",
+  "ShinyPresentTable",
+  "StageModule",
+  "StartingSun",
+  "SuppressPlantfoodPurchase",
+  "ZombieLevel"
+ ],
+ "sections": {
+  "传送带改变": [
+   {
+    "code": "Waves",
+    "name": "基础"
+   }
+  ],
+  "保护推车": [
+   {
+    "code": "boss",
+    "name": "击杀小"
+   }
+  ],
+  "僵尸状态": [
+   {
+    "code": "none",
+    "name": "无"
+   },
+   {
+    "code": "hasplantfood",
+    "name": "有叶绿素"
+   },
+   {
+    "code": "chill",
+    "name": "冰冻减速"
+   },
+   {
+    "code": "freeze",
+    "name": "冰冻定身"
+   },
+   {
+    "code": "stun",
+    "name": "眩晕"
+   },
+   {
+    "code": "butter",
+    "name": "黄油"
+   },
+   {
+    "code": "bleeding",
+    "name": "流血"
+   },
+   {
+    "code": "lightning",
+    "name": "闪电"
+   },
+   {
+    "code": "blownoff",
+    "name": "吹飞"
+   },
+   {
+    "code": "rush",
+    "name": "冲刺"
+   },
+   {
+    "code": "speedup1",
+    "name": "速度上升①"
+   },
+   {
+    "code": "speedup2",
+    "name": "速度上升②"
+   },
+   {
+    "code": "speedup3",
+    "name": "速度上升③"
+   },
+   {
+    "code": "speedup4",
+    "name": "速度上升④"
+   },
+   {
+    "code": "tossed",
+    "name": "击飞"
+   },
+   {
+    "code": "warpingIn",
+    "name": "传送移入"
+   },
+   {
+    "code": "warpingOut",
+    "name": "传送移出"
+   },
+   {
+    "code": "potionspeed1",
+    "name": "药水速度①"
+   },
+   {
+    "code": "potionspeed2",
+    "name": "药水速度②"
+   },
+   {
+    "code": "potionspeed3",
+    "name": "药水速度③"
+   },
+   {
+    "code": "potiontoughness1",
+    "name": "药水耐久①"
+   },
+   {
+    "code": "potiontoughness2",
+    "name": "药水耐久②"
+   },
+   {
+    "code": "potiontoughness3",
+    "name": "药水耐久③"
+   },
+   {
+    "code": "potionsuper1",
+    "name": "药水速度+耐久①"
+   },
+   {
+    "code": "potionsuper2",
+    "name": "药水速度+耐久②"
+   },
+   {
+    "code": "potionsuper3",
+    "name": "药水速度+耐久③"
+   },
+   {
+    "code": "hungered",
+    "name": "饥渴"
+   },
+   {
+    "code": "hypnotized",
+    "name": "魅惑"
+   },
+   {
+    "code": "sunbeaned",
+    "name": "吃阳光豆"
+   },
+   {
+    "code": "suncarrier50",
+    "name": "携带50阳光"
+   },
+   {
+    "code": "suncarrier100",
+    "name": "携带100阳光"
+   },
+   {
+    "code": "suncarrier250",
+    "name": "携带250阳光"
+   },
+   {
+    "code": "morphedtogargantuar",
+    "name": "变成巨人"
+   },
+   {
+    "code": "damageflash",
+    "name": "受伤闪烁"
+   },
+   {
+    "code": "zombossstun",
+    "name": "僵王眩晕"
+   },
+   {
+    "code": "haunted",
+    "name": "幽灵辣椒鬼混"
+   },
+   {
+    "code": "icecubed",
+    "name": "冰封"
+   },
+   {
+    "code": "present_boxed",
+    "name": "礼物盒"
+   },
+   {
+    "code": "suiciding",
+    "name": "自杀"
+   },
+   {
+    "code": "sapped",
+    "name": "树脂"
+   },
+   {
+    "code": "unsuspendable",
+    "name": "不中止"
+   },
+   {
+    "code": "stalled",
+    "name": "大丽菊减速"
+   },
+   {
+    "code": "speeddown1",
+    "name": "速度下降①"
+   },
+   {
+    "code": "speeddown2",
+    "name": "速度下降②"
+   },
+   {
+    "code": "speeddown3",
+    "name": "速度下降③"
+   },
+   {
+    "code": "speeddown4",
+    "name": "速度下降④"
+   },
+   {
+    "code": "invincible",
+    "name": "无敌"
+   },
+   {
+    "code": "terrified",
+    "name": "霸王龙惊恐"
+   },
+   {
+    "code": "shrinking",
+    "name": "缩小"
+   },
+   {
+    "code": "shrunken",
+    "name": "缩水"
+   },
+   {
+    "code": "solarflared",
+    "name": "阳光番茄效果"
+   },
+   {
+    "code": "dazeystunned",
+    "name": "眩晕雏菊眩晕"
+   },
+   {
+    "code": "poisoned",
+    "name": "中毒"
+   },
+   {
+    "code": "stackableslow",
+    "name": "堆积减速"
+   },
+   {
+    "code": "contagiouspoison",
+    "name": "传染中毒"
+   },
+   {
+    "code": "decaypoison",
+    "name": "减速中毒"
+   },
+   {
+    "code": "bloomingheartdebuff",
+    "name": "心之蕊效果"
+   },
+   {
+    "code": "hotdateattraction",
+    "name": "热辣海枣吸引"
+   },
+   {
+    "code": "iceblocked",
+    "name": "冰蓓蕾冰块"
+   },
+   {
+    "code": "gummed",
+    "name": "口香糖"
+   },
+   {
+    "code": "stoneblocked",
+    "name": "石膏石块"
+   },
+   {
+    "code": "petrified",
+    "name": "被美杜莎石化"
+   },
+   {
+    "code": "stickybombed",
+    "name": "糯米炸弹定身"
+   },
+   {
+    "code": "corpseexplosion",
+    "name": "油桃雾爆炸效果"
+   },
+   {
+    "code": "blockolistunned",
+    "name": "西拦花定身"
+   }
+  ],
+  "开局植物/冰封植物": [
+   {
+    "code": "none",
+    "name": "\"Condition\": \"icecubed\",   可以填所有植物状态也可以不填或者写"
+   }
+  ],
+  "所使用的绑定动画名称(种类)，有多个时使用第一个": [
+   {
+    "code": "break",
+    "name": "并非所有动画的名称(种类)都是animation，比如罐子有"
+   }
+  ],
+  "收音机眩晕": [
+   {
+    "code": "shadowboosted",
+    "name": "暗影强化"
+   }
+  ],
+  "植物状态": [
+   {
+    "code": "none",
+    "name": "无"
+   },
+   {
+    "code": "squidify",
+    "name": "章鱼"
+   },
+   {
+    "code": "rapidfire",
+    "name": "快速攻击"
+   },
+   {
+    "code": "squidified",
+    "name": "章鱼"
+   },
+   {
+    "code": "sheeped",
+    "name": "绵羊"
+   },
+   {
+    "code": "damageflash",
+    "name": "受伤闪烁"
+   },
+   {
+    "code": "plantfoodflash",
+    "name": "叶绿素闪烁"
+   },
+   {
+    "code": "highlighted",
+    "name": "高亮"
+   },
+   {
+    "code": "froststage1",
+    "name": "部分冰封"
+   },
+   {
+    "code": "froststage2",
+    "name": "半冰封"
+   },
+   {
+    "code": "icecubed",
+    "name": "冰封"
+   },
+   {
+    "code": "notfiring",
+    "name": "不攻击"
+   }
+  ],
+  "沙尘暴/雪龙卷": [
+   {
+    "code": "snowstorm",
+    "name": "\"Type\": \"sandstorm\",风暴类型，可填sandstorm和"
+   }
+  ],
+  "薄荷暗影强化": [
+   {
+    "code": "lifted_off",
+    "name": "击飞"
+   },
+   {
+    "code": "swapping",
+    "name": "交换"
+   },
+   {
+    "code": "groupicecubed",
+    "name": "群体冰冻"
+   },
+   {
+    "code": "groupsquidified",
+    "name": "群体章鱼"
+   },
+   {
+    "code": "groupsheeped",
+    "name": "群体绵羊"
+   },
+   {
+    "code": "pvineboosted1",
+    "name": "豌豆藤蔓强化一"
+   },
+   {
+    "code": "pvineboosted2",
+    "name": "豌豆藤蔓强化二"
+   },
+   {
+    "code": "pvineboosted3",
+    "name": "豌豆藤蔓强化三"
+   }
+  ],
+  "蛮族大黄定身": [
+   {
+    "code": "levitaterflicked",
+    "name": "悬浮洋芋击飞"
+   },
+   {
+    "code": "tombtanglerdrag",
+    "name": "坟墓缠绕者抓取"
+   },
+   {
+    "code": "affectEatdps",
+    "name": "兔极减伤"
+   }
+  ],
+  "连击设定": [
+   {
+    "code": "row",
+    "name": "五个spline对应五个"
+   }
+  ],
+  "障碍物状态": [
+   {
+    "code": "none",
+    "name": "无"
+   },
+   {
+    "code": "damageflash",
+    "name": "受伤闪烁"
+   }
+  ]
+ },
+ "source": "社区代码库 (障碍物代码 / 代码收录v4.1 / Timesair Disorderly Flow V2.7)"
+}

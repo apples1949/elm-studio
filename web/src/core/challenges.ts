@@ -15,17 +15,12 @@ export interface ChallengeTemplate {
   make: () => Json | string;
 }
 
-const gridItemTypes = [
-  'gravestone',
-  'gravestone_dark',
-  'gravestone_arena',
-  'surfboard',
-  'iceblock',
-  'stoneblock',
-  'healerstaff',
-];
+import { gridItems } from './libraries';
 
-export const GRID_ITEM_TYPES = gridItemTypes;
+/** Grid item codes usable by `DestroyGridItemsChallengeProps.GridItemType`. */
+export const GRID_ITEM_TYPES: string[] = gridItems.length
+  ? gridItems.map((item) => item.code)
+  : ['gravestone', 'gravestone_dark', 'gravestone_arena', 'surfboard', 'iceblock'];
 
 export const CHALLENGE_TEMPLATES: ChallengeTemplate[] = [
   {
@@ -136,7 +131,7 @@ export const CHALLENGE_TEMPLATES: ChallengeTemplate[] = [
     id: 'destroygi',
     group: '星级挑战',
     label: '摧毁场景物 (DestroyGridItems)',
-    hint: '摧毁指定类型的场景物 N 个',
+    hint: 'GridItemType 用《障碍物代码》里的代号，例如 gravestone / surfboard',
     make: () => ({
       aliases: ['DestroyGridItems'],
       objclass: 'DestroyGridItemsChallengeProps',
@@ -151,8 +146,23 @@ export const CHALLENGE_TEMPLATES: ChallengeTemplate[] = [
     id: 'savemowers',
     group: '星级挑战',
     label: '保住小推车 (SaveMowers)',
-    hint: '模块引用，不生成对象',
-    make: () => 'RTID(SaveMowers@LevelModules)',
+    hint: '小推车不能被使用（StarChallengeSaveMowersProps）',
+    make: () => ({
+      aliases: ['SaveMowers'],
+      objclass: 'StarChallengeSaveMowersProps',
+      objdata: {},
+    }),
+  },
+  {
+    id: 'beathelevel',
+    group: '星级挑战',
+    label: '通关挑战 (BeatTheLevel)',
+    hint: '自定义目标文案与显示名',
+    make: () => ({
+      aliases: ['BeatTheLevel'],
+      objclass: 'StarChallengeBeatTheLevelProps',
+      objdata: { Description: '完成本关', DescriptiveName: '通关' },
+    }),
   },
   {
     id: 'killtype',

@@ -2,6 +2,25 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.2.0] — 2026-12-02
+
+### 新增
+
+- **波次事件（16 种动作）**：沙尘暴/暴风雪、海盗登船、修改传送带、小鬼雨、生成障碍物、障碍物出僵尸、
+  涨潮/退潮、退潮出僵尸、冰风、空降僵尸、阳光掉落、恐龙事件、时空裂缝、僵尸突然出现、仓鼠球，外加自定义事件。
+  事件对象与 `WaveManagerProperties.Waves` 的动作引用一一对应（`WaveN{Kind}Event{i}`），可 JSON 编辑。
+- **逐波附加字段**：`ForcedCondition.Condition`（强制僵尸状态）、`NotificationEvents`（音乐/音效代码）。
+- **障碍物（GridItem）目录**：79 个障碍物代码（来自社区《障碍物代码》，含中文名/备注/未使用标记），
+  接入初始场景物、墓碑类型（`GravestonePool.Type`）、`DestroyGridItems` 目标模板与图鉴新标签页。
+- **状态代码目录**：65 个僵尸状态 + 植物/障碍物状态（来自《代码收录v4.1》），图鉴新标签页 + 强制状态下拉。
+- **自定义僵尸**：按《天黑僵尸代码》模板一键追加 `ZombieType` + `ZombiePropertySheet` 对象对。
+- **棋盘模块**：能量瓷砖（`PowerTileProperties` 连线组，Far Future）、海盗甲板（`PiratePlankProperties`）、
+  矿车与轨道（`RailcartProperties`）、僵尸获胜位置（`ZombiesAteYourBrainsProperties`）、8 位节拍（`MusicalJamProperties`）。
+- **目标挑战补充**：`StarChallengeBeatTheLevelProps`、`StarChallengeSaveMowersProps`（对象形式）。
+- **宽松 JSON 解析**：支持带 `#` / `//` 注释、尾随逗号、裸键的社区关卡文件（Timesair / Gardendless 风格）。
+- **关卡键**：`GameOverDialogShowBrain`。
+- **5×9 棋盘编辑器**：初始布置改为点击格子放置（植物/场景物/僵尸），下方保留列表精确编辑。
+
 ## [1.1.0] — 2026-12-02
 
 ### 新增

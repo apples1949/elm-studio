@@ -34,7 +34,23 @@ Object shape follows [blazingzephyr/level-editor](https://github.com/blazingzeph
 | `WaveManagerModuleProperties` | `NewWaves` | 波次管理器入口 |
 | `WaveManagerProperties` | `WaveManager` | `FlagWaveInterval` / `WaveCount` / `Waves` |
 | `SpawnZombiesJitteredWaveActionProps` | `WaveN` | 单波僵尸（`AdditionalPlantfood` + `Zombies`） |
-| `SpawnGravestonesWaveActionProps` | `WaveNGraves` | 单波墓碑（`GravestonePool`） |
+| `SpawnGravestonesWaveActionProps` | `WaveNGraves` | 单波墓碑（`GravestonePool[].Type` 可用障碍物代码） |
+| `StormZombieSpawnerProps` | `WaveNStormEvent0` | 沙尘暴 / 暴风雪 |
+| `RaidingPartyZombieSpawnerProps` | `WaveNRaidingEvent0` | 海盗登船 |
+| `ModifyConveyorWaveActionProps` | `WaveNConveyorEvent0` | 增删传送带植物 |
+| `SpiderRainZombieSpawnerProps` / `ParachuteRainZombieSpawnerProps` | `WaveNSpiderRainEvent0` | 小鬼雨 / 空降僵尸 |
+| `SpawnZombiesFromGridItemSpawnerProps` / `SpawnZombiesFromGroundSpawnerProps` | `WaveNGraveSpawnEvent0` | 障碍物出僵尸 / 地面钻出 |
+| `TidalChangeWaveActionProps` / `BeachStageEventZombieSpawnerProps` | `WaveNTidalEvent0` | 涨潮退潮 / 退潮僵尸 |
+| `FrostWindWaveActionProps` | `WaveNFrostWindEvent0` | 冰风 |
+| `SunDropperWaveActionProps` | `WaveNSunDropEvent0` | 额外阳光 |
+| `DinoWaveActionProps` / `SpawnModernPortalsWaveActionProps` | `WaveNDinoEvent0` | 恐龙 / 时空裂缝 |
+| `HamsterZombieSpawnerProps` | `WaveNHamsterEvent0` | 仓鼠球 |
+| `PowerTileProperties` | `FutureLinkedTileGroups` | 能量瓷砖连线组 |
+| `PiratePlankProperties` | `PiratePlanks` | 海盗甲板行 |
+| `RailcartProperties` | `Rails` | 矿车与轨道 |
+| `ZombiesAteYourBrainsProperties` | `ZA` | 僵尸获胜位置 |
+| `MusicalJamProperties` | `MusicalJams` | 8 位节拍映射 |
+| `ZombieType` + `ZombiePropertySheet` | 自定义 | 自定义僵尸（天黑僵尸模板） |
 
 ## 关键细节
 
@@ -103,6 +119,18 @@ unit 由一个类型字节 + 负载组成，主要类型：
 | `0x86` | 数组 | `0xFD` + 元素数，随后 `unit…`，`0xFE` 结束 |
 
 引用（0x83）的负载：`0x00` → `RTID(0)`；`0x02` → sheet + 数字 id；`0x03` → sheet + alias。
+
+### 事件动作（波次事件）
+
+一个波次是"动作列表"，ELM 的 `Events` 面板可给同一波挂多个事件；ELM Studio 支持其中
+16 种（沙尘暴/暴风雪、海盗登船、修改传送带、小鬼雨、生成障碍物、障碍物出僵尸、涨潮/退潮、
+退潮出僵尸、冰风、空降、阳光掉落、恐龙、时空裂缝、地面钻出、仓鼠球、自定义），
+别名规则为 `Wave{波号}{Kind}Event{序号}@CurrentLevel`，并自动写进 `WaveManagerProperties.Waves`。
+
+ELM 表格还提供 AUZ / FLN / RFL / ECL 等**模组专属事件**（Necromancy、AUZ Piercing Cold、
+RFL Jurassic Panic、ECL Cannonballs…）。这些对象没有公开的稳定结构说明，编辑器不内置模板；
+可以在「高级模块 → 保留对象 / 波次事件 → 自定义事件对象」里粘贴 ELM 生成的 JSON，
+导入时也会自动按别名归位。
 
 ELM Studio 的 `web/src/core/rton.ts` 实现了完整解码，并附一个用于测试/实验导出的编码器。
 导入时若文件是 zlib 包装（`78 01/9C/DA` 开头）会先解压再解析。

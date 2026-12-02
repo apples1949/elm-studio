@@ -12,10 +12,14 @@ import {
   IconDice,
 } from './primitives';
 import { ZombiePicker } from './pickers';
+import { GridItemPicker } from './GridItemPicker';
+import { JsonBlock } from './JsonBlock';
 import { useEditor } from '../core/store';
 import { waveCost } from '../core/export';
 import { reference } from '../core/reference';
-import { createSpawn, createWave } from '../core/defaults';
+import { allConditions, conditionName, gridItemLabel } from '../core/libraries';
+import { WAVE_EVENT_TEMPLATES, createWaveEvent, waveEventTemplate } from '../core/waveEvents';
+import { createSpawn, createWave, uid } from '../core/defaults';
 import type { Dict } from '../i18n';
 import type { Row, Wave } from '../core/types';
 
@@ -24,7 +28,11 @@ const ROW_OPTIONS: (Row | null)[] = [null, 0, 1, 2, 3, 4];
 export function WavesTab({ t }: { t: Dict }) {
   const { project, update } = useEditor();
   const [pickerFor, setPickerFor] = useState<number | null>(null);
+  const [gridPickerFor, setGridPickerFor] = useState<number | null>(null);
+  const [eventTemplate, setEventTemplate] = useState(WAVE_EVENT_TEMPLATES[0].kind);
+  const [openEvent, setOpenEvent] = useState<string | null>(null);
   const { waveList } = project;
+  const conditions = useMemo(() => allConditions(), []);
 
   const totals = useMemo(() => {
     let zombies = 0;
@@ -62,6 +70,7 @@ export function WavesTab({ t }: { t: Dict }) {
       const clone = structuredClone(p.waveList[index]);
       clone.id = createWave(0).id;
       clone.zombies = clone.zombies.map((z) => ({ ...createSpawn(z.type), row: z.row }));
+      clone.events = clone.events.map((event) => ({ ...event, id: uid('ev') }));
       p.waveList.splice(index + 1, 0, clone);
     });
 
@@ -110,7 +119,12 @@ export function WavesTab({ t }: { t: Dict }) {
         title={t.waves.settings}
         actions={
           <>
-            <button type="button" className="btn btn--sm btn--ghost" onClick={() => duplicateWave(waveList.length - 1)} disabled={waveList.length === 0}>
+            <button
+              type="button"
+              className="btn btn--sm btn--ghost"
+              onClick={() => duplicateWave(waveList.length - 1)}
+              disabled={waveList.length === 0}
+            >
               <IconCopy size={14} /> {t.waves.duplicateLast}
             </button>
             <button
@@ -337,6 +351,7 @@ export function WavesTab({ t }: { t: Dict }) {
                   <Badge tone={wave.zombies.length ? 'muted' : 'warning'}>
                     {wave.zombies.length} {t.overview.zombies}
                   </Badge>
+                  {wave.events.length > 0 && <Badge tone="info">{wave.events.length} 事件</Badge>}
                   <Badge tone="accent">{cost} pts</Badge>
                   <button type="button" className="btn btn--sm btn--ghost btn--icon" onClick={() => duplicateWave(index)} title={t.common.duplicate}>
                     <IconCopy size={14} />
@@ -451,6 +466,14 @@ export function WavesTab({ t }: { t: Dict }) {
                         onChange={(e) => mutateWave(index, (w) => { w.gravestones.columnEnd = Number(e.target.value) || 0; }, `grave.ce.${index}`)}
                         title={t.waves.graveCols}
                       />
+                      <button
+                        type="button"
+                        className="btn btn--sm"
+                        onClick={() => setGridPickerFor(index)}
+                        title={t.waves.gravestoneType}
+                      >
+                        {gridItemLabel(wave.gravestones.itemType)}
+                      </button>
                     </span>
                   )}
                   <input
@@ -480,6 +503,136 @@ export function WavesTab({ t }: { t: Dict }) {
                     onChange={(e) => mutateWave(index, (w) => { w.comment = e.target.value; }, `wave.comment.${index}`)}
                   />
                 </div>
+
+                {/* Forced condition / notification events */}
+                <div className="wave__foot" style={{ marginTop: 6 }}>
+                  <input
+                    className="input input--mono"
+                    style={{ width: 170 }}
+                    list="condition-codes"
+                    placeholder={t.waves.forcedCondition}
+                    title={t.waves.forcedCondition}
+                    value={wave.forcedCondition}
+                    onChange={(e) =>
+                      mutateWave(index, (w) => { w.forcedCondition = e.target.value.trim(); }, `wave.forced.${index}`)
+                    }
+                  />
+                  <input
+                    className="input input--mono"
+                    style={{ flex: 1, minWidth: 140 }}
+                    placeholder={t.waves.notificationEvents}
+                    title={t.waves.notificationEvents}
+                    value={wave.notificationEvents.join(', ')}
+                    onChange={(e) =>
+                      mutateWave(
+                        index,
+                        (w) => {
+                          w.notificationEvents = e.target.value
+                            .split(',')
+                            .map((x) => x.trim())
+                            .filter(Boolean);
+                        },
+                        `wave.notif.${index}`,
+                      )
+                    }
+                  />
+                  {wave.forcedCondition && conditionName(wave.forcedCondition) && (
+                    <Badge tone="info">{conditionName(wave.forcedCondition)}</Badge>
+                  )}
+                </div>
+
+                {/* Wave events */}
+                <div className="wave__events" style={{ marginTop: 10 }}>
+                  <div className="row row--tight" style={{ marginBottom: 6 }}>
+                    <strong className="small">{t.waves.events}</strong>
+                    <Badge tone={wave.events.length ? 'info' : 'muted'}>{wave.events.length}</Badge>
+                    <span style={{ flex: 1 }} />
+                    <select
+                      className="select"
+                      style={{ width: 220 }}
+                      value={eventTemplate}
+                      onChange={(e) => setEventTemplate(e.target.value)}
+                    >
+                      {WAVE_EVENT_TEMPLATES.map((tpl) => (
+                        <option key={tpl.kind} value={tpl.kind}>
+                          {tpl.label}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      className="btn btn--sm"
+                      onClick={() => {
+                        const event = createWaveEvent(eventTemplate);
+                        update((p) => {
+                          p.waveList[index]?.events.push(event);
+                        });
+                        setOpenEvent(event.id);
+                      }}
+                    >
+                      <IconPlus size={14} /> {t.waves.addEvent}
+                    </button>
+                  </div>
+                  {wave.events.length === 0 && <span className="faint small">{t.waves.noEvents}</span>}
+                  {wave.events.map((event, ordinal) => {
+                    const template = waveEventTemplate(event.kind);
+                    const expanded = openEvent === event.id;
+                    return (
+                      <div key={event.id} style={{ marginBottom: 6 }}>
+                        <div
+                          className="row"
+                          style={{
+                            gap: 8,
+                            padding: '6px 10px',
+                            border: '1px solid var(--line)',
+                            borderRadius: 8,
+                            background: 'var(--bg-card-2)',
+                          }}
+                        >
+                          <Badge tone="accent">{event.kind}</Badge>
+                          <span className="small">{template?.label ?? event.objclass}</span>
+                          {template?.hint && <span className="faint small">{template.hint}</span>}
+                          <span style={{ flex: 1 }} />
+                          <button
+                            type="button"
+                            className="btn btn--sm btn--ghost"
+                            onClick={() => setOpenEvent(expanded ? null : event.id)}
+                          >
+                            {expanded ? t.common.close : '编辑'}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn--sm btn--ghost btn--icon"
+                            onClick={() =>
+                              update((p) => {
+                                const w = p.waveList[index];
+                                if (w) w.events.splice(ordinal, 1);
+                              })
+                            }
+                          >
+                            <IconTrash size={14} />
+                          </button>
+                        </div>
+                        {expanded && (
+                          <div style={{ marginTop: 6 }}>
+                            <JsonBlock
+                              t={t}
+                              value={event.objdata}
+                              height={140}
+                              label={`${event.objclass} · #${ordinal}`}
+                              onChange={(next) =>
+                                update((p) => {
+                                  const w = p.waveList[index];
+                                  if (w?.events[ordinal]) w.events[ordinal].objdata = next;
+                                })
+                              }
+                            />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </article>
           );
@@ -494,6 +647,12 @@ export function WavesTab({ t }: { t: Dict }) {
         </Card>
       )}
 
+      <datalist id="condition-codes">
+        {conditions.map((c) => (
+          <option key={c.code} value={c.code} label={c.name} />
+        ))}
+      </datalist>
+
       {pickerFor !== null && (
         <ZombiePicker
           t={t}
@@ -505,6 +664,24 @@ export function WavesTab({ t }: { t: Dict }) {
               p.waveList[index]?.zombies.push(createSpawn(code));
             });
             setPickerFor(null);
+          }}
+        />
+      )}
+
+      {gridPickerFor !== null && (
+        <GridItemPicker
+          t={t}
+          gravestonesOnly
+          title={t.waves.gravestoneType}
+          selected={waveList[gridPickerFor]?.gravestones.itemType}
+          onClose={() => setGridPickerFor(null)}
+          onPick={(code) => {
+            const index = gridPickerFor;
+            update((p) => {
+              const w = p.waveList[index];
+              if (w) w.gravestones.itemType = code;
+            });
+            setGridPickerFor(null);
           }}
         />
       )}

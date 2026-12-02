@@ -1,5 +1,6 @@
 import type { Project, Wave } from './types';
 import { stage as stageRef, zombieCost } from './reference';
+import { waveEventAlias } from './waveEvents';
 
 import { APP_VERSION } from './version';
 
@@ -167,6 +168,81 @@ function initialZombiesModule(project: Project): Json | null {
   };
 }
 
+function powerTileModule(project: Project): Json | null {
+  const tiles = project.initial.powerTiles;
+  if (tiles.length === 0) return null;
+  return {
+    aliases: ['FutureLinkedTileGroups'],
+    objclass: 'PowerTileProperties',
+    objdata: {
+      LinkedTiles: tiles.map((tile) => ({
+        Group: tile.group,
+        Location: { mX: tile.x, mY: tile.y },
+        PropagationDelay: tile.propagationDelay,
+      })),
+    },
+  };
+}
+
+function piratePlanksModule(project: Project): Json | null {
+  if (!project.level.planks.enabled) return null;
+  return {
+    aliases: ['PiratePlanks'],
+    objclass: 'PiratePlankProperties',
+    objdata: { PlankRows: project.level.planks.rows },
+  };
+}
+
+function railcartModule(project: Project): Json | null {
+  const rail = project.level.railcarts;
+  if (!rail.enabled) return null;
+  return {
+    aliases: ['Rails'],
+    objclass: 'RailcartProperties',
+    objdata: {
+      RailcartType: rail.type,
+      Railcarts: rail.carts.map((cart) => ({ Column: cart.column, Row: cart.row })),
+      Rails: rail.rails.map((track) => ({ Column: track.column, RowStart: track.rowStart, RowEnd: track.rowEnd })),
+    },
+  };
+}
+
+function zombiesAteBrainsModule(project: Project): Json | null {
+  const x = project.level.zombieWinPositionX;
+  if (x === null) return null;
+  return {
+    aliases: ['ZA'],
+    objclass: 'ZombiesAteYourBrainsProperties',
+    objdata: { ZombieWinPositionX: x },
+  };
+}
+
+function musicalJamsModule(project: Project): Json | null {
+  if (!project.level.musicalJams) return null;
+  return {
+    aliases: ['MusicalJams'],
+    objclass: 'MusicalJamProperties',
+    objdata: {
+      JamsToMusicSwitches: {
+        jam_ballad: 'Genre_Eighties_PowerBallad',
+        jam_pop: 'Genre_Eighties_SynthPop',
+        jam_metal: 'Genre_Eighties_HairMetal',
+        jam_punk: 'Genre_Eighties_PostPunk',
+        jam_rap: 'Genre_Eighties_Rap',
+        jam_8bit: 'Genre_Eighties_8Bit',
+      },
+      JamsToMusicEnterEvents: {
+        jam_ballad: 'Play_Eighties_Genre_Transition_PowerBallad',
+        jam_pop: 'Play_Eighties_Genre_Transition_SynthPop',
+        jam_metal: 'Play_Eighties_Genre_Transition_HairMetal',
+        jam_punk: 'Play_Eighties_Genre_Transition_Punk',
+        jam_rap: 'Play_Eighties_Genre_Transition_Rap',
+        jam_8bit: 'Play_Eighties_Genre_Transition_8bit',
+      },
+    },
+  };
+}
+
 function sunDropperModule(project: Project): Json | null {
   if (!project.level.sunDropper) return null;
   if (project.level.sunDropper !== 'CustomSunDropper') return null;
@@ -212,6 +288,8 @@ function waveObject(wave: Wave, index: number): Json {
   });
   const objdata: Json = { AdditionalPlantfood: wave.plantfood, Zombies: zombies };
   if (wave.dynamicPlantfood.length > 0) objdata.DynamicPlantfood = wave.dynamicPlantfood;
+  if (wave.forcedCondition) objdata.ForcedCondition = { Condition: wave.forcedCondition };
+  if (wave.notificationEvents.length > 0) objdata.NotificationEvents = wave.notificationEvents;
   return {
     aliases: [`Wave${index + 1}`],
     objclass: 'SpawnZombiesJitteredWaveActionProps',
@@ -226,7 +304,7 @@ function gravestoneWaveObject(wave: Wave, index: number): Json | null {
     aliases: [`Wave${index + 1}Graves`],
     objclass: 'SpawnGravestonesWaveActionProps',
     objdata: {
-      GravestonePool: [{ Count: g.count, Type: RTID('gravestone', 'GridItemTypes') }],
+      GravestonePool: [{ Count: g.count, Type: RTID(g.itemType || 'gravestone', 'GridItemTypes') }],
       SpawnPositionsPool: [],
       SpawnEffectAnimID: 'gravestone_rise',
       SpawnSoundID: 'Play_Zomb_Egypt_TombRaiser_Grave_Rise',
@@ -257,6 +335,11 @@ export function buildLevel(project: Project): LevelCode {
   if (project.initial.plants.length) modules.push(RTID('InitialPlants', 'CurrentLevel'));
   if (project.initial.gridItems.length) modules.push(RTID('InitialGridItems', 'CurrentLevel'));
   if (project.initial.zombies.length) modules.push(RTID('InitialZombies', 'CurrentLevel'));
+  if (project.initial.powerTiles.length) modules.push(RTID('FutureLinkedTileGroups', 'CurrentLevel'));
+  if (level.planks.enabled) modules.push(RTID('PiratePlanks', 'CurrentLevel'));
+  if (level.railcarts.enabled) modules.push(RTID('Rails', 'CurrentLevel'));
+  if (level.zombieWinPositionX !== null) modules.push(RTID('ZA', 'CurrentLevel'));
+  if (level.musicalJams) modules.push(RTID('MusicalJams', 'CurrentLevel'));
   if (level.sunDropper) modules.push(RTID(level.sunDropper, 'LevelModules'));
   if (level.lastStand.enabled) modules.push(RTID('LastStand', 'CurrentLevel'));
   if (level.startingPlantfood > 0) modules.push(RTID('StartingPF', 'CurrentLevel'));
@@ -328,6 +411,7 @@ export function buildLevel(project: Project): LevelCode {
   if (level.suppressPlantfoodPurchase) definition.SuppressPlantfoodPurchase = true;
   if (level.disablePlantBoosts) definition.DisablePlantBoosts = true;
   if (level.suppressSunSpawn) definition.SuppressSunSpawn = true;
+  if (level.gameOverDialogShowBrain) definition.GameOverDialogShowBrain = true;
   if (level.forceToWorldMap) definition.ForceToWorldMap = true;
   if (level.repeatPlayForceToWorldMap) definition.RepeatPlayForceToWorldMap = true;
   if (level.forceWarpTunnel) definition.ForceWarpTunnel = true;
@@ -340,11 +424,15 @@ export function buildLevel(project: Project): LevelCode {
   const stage = stageObject(level.stageModule);
   if (stage) objects.push(stage);
 
-  const waveRefs: string[] = [];
-  waveList.forEach((w, i) => {
+  // Every wave is a list of actions: the zombie spawn plus optional
+  // gravestones and any number of event actions (storm, tide, ...).
+  const waveActions: string[][] = waveList.map((w, i) => {
     const refs = [RTID(`Wave${i + 1}`, 'CurrentLevel')];
     if (w.gravestones.enabled) refs.push(RTID(`Wave${i + 1}Graves`, 'CurrentLevel'));
-    waveRefs.push(refs.join(', '));
+    w.events.forEach((event, ordinal) => {
+      refs.push(RTID(waveEventAlias(i + 1, event, ordinal), 'CurrentLevel'));
+    });
+    return refs;
   });
 
   const waveManager: Json = {
@@ -352,10 +440,7 @@ export function buildLevel(project: Project): LevelCode {
     FlagWaveInterval: waves.flagWaveInterval,
     WaveCount: waveList.length,
     SuppressFlagZombie: waves.suppressFlagZombie,
-    Waves: waveList.map((_, i) => [
-      RTID(`Wave${i + 1}`, 'CurrentLevel'),
-      ...(waveList[i].gravestones.enabled ? [RTID(`Wave${i + 1}Graves`, 'CurrentLevel')] : []),
-    ]),
+    Waves: waveActions,
   };
   if (waves.minNextWaveHealthPercentage !== 0.5) {
     waveManager.MinNextWaveHealthPercentage = waves.minNextWaveHealthPercentage;
@@ -383,6 +468,16 @@ export function buildLevel(project: Project): LevelCode {
   if (iGrid) extras.push(iGrid);
   const iZombies = initialZombiesModule(project);
   if (iZombies) extras.push(iZombies);
+  const powerTiles = powerTileModule(project);
+  if (powerTiles) extras.push(powerTiles);
+  const planks = piratePlanksModule(project);
+  if (planks) extras.push(planks);
+  const railcarts = railcartModule(project);
+  if (railcarts) extras.push(railcarts);
+  const brains = zombiesAteBrainsModule(project);
+  if (brains) extras.push(brains);
+  const jams = musicalJamsModule(project);
+  if (jams) extras.push(jams);
   const dropper = sunDropperModule(project);
   if (dropper) extras.push(dropper);
   const lastStand = lastStandModule(project);
@@ -479,6 +574,13 @@ export function buildLevel(project: Project): LevelCode {
     extras.push(waveObject(w, i));
     const g = gravestoneWaveObject(w, i);
     if (g) extras.push(g);
+    w.events.forEach((event, ordinal) => {
+      extras.push({
+        aliases: [waveEventAlias(i + 1, event, ordinal)],
+        objclass: event.objclass,
+        objdata: event.objdata,
+      });
+    });
   });
 
   objects.push(...extras);

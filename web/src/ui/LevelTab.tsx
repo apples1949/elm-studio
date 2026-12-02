@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { Card, Field, TextInput, NumberInput, Select, Toggle, Chip, IconPlus } from './primitives';
+import { Card, Field, TextInput, NumberInput, Select, Toggle, Chip, IconPlus, IconTrash } from './primitives';
 import { useEditor } from '../core/store';
 import { reference } from '../core/reference';
+import { createRailTrack, createRailcart } from '../core/defaults';
 import { zhFeature, zhLoot, zhMower, zhRewardParam, zhStage } from '../core/zh';
 import type { Dict } from '../i18n';
 import type { MusicType } from '../core/types';
@@ -259,6 +260,11 @@ export function LevelTab({ t }: { t: Dict }) {
           />
           <Toggle checked={level.forceWarpTunnel} onChange={(v) => set('forceWarpTunnel', v)} label={t.level.forceWarpTunnel} />
           <Toggle checked={level.disableRestart} onChange={(v) => set('disableRestart', v)} label={t.level.disableRestart} />
+          <Toggle
+            checked={level.gameOverDialogShowBrain}
+            onChange={(v) => set('gameOverDialogShowBrain', v)}
+            label={t.level.gameOverBrain}
+          />
         </div>
         <div className="divider" />
         <Field label={t.level.levelJam} hint="WaveManagerProperties.LevelJam（如 jam_eighties）">
@@ -307,6 +313,205 @@ export function LevelTab({ t }: { t: Dict }) {
           >
             {t.common.clear}
           </button>
+        </div>
+      </Card>
+
+      <Card title={t.level.planks}>
+        <div className="grid grid--3">
+          <Field label={t.level.enable}>
+            <Toggle
+              checked={level.planks.enabled}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.planks.enabled = v;
+                })
+              }
+              label={level.planks.enabled ? t.common.yes : t.common.no}
+            />
+          </Field>
+          <Field label={t.level.plankRows} hint="PiratePlankProperties.PlankRows">
+            <TextInput
+              mono
+              value={level.planks.rows.join(', ')}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.planks.rows = v
+                    .split(',')
+                    .map((x) => Number(x.trim()))
+                    .filter((n) => Number.isFinite(n));
+                }, 'planks.rows')
+              }
+            />
+          </Field>
+        </div>
+      </Card>
+
+      <Card title={t.level.railcarts}>
+        <div className="grid grid--3" style={{ marginBottom: 12 }}>
+          <Field label={t.level.enable}>
+            <Toggle
+              checked={level.railcarts.enabled}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.railcarts.enabled = v;
+                })
+              }
+              label={level.railcarts.enabled ? t.common.yes : t.common.no}
+            />
+          </Field>
+          <Field label={t.level.railcartType} hint="RailcartType">
+            <TextInput
+              mono
+              value={level.railcarts.type}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.railcarts.type = v;
+                }, 'rails.type')
+              }
+            />
+          </Field>
+        </div>
+        <div className="grid grid--2">
+          <div>
+            <div className="row row--tight" style={{ marginBottom: 6 }}>
+              <strong className="small">{t.level.carts}</strong>
+              <span style={{ flex: 1 }} />
+              <button
+                type="button"
+                className="btn btn--sm"
+                onClick={() =>
+                  update((p) => {
+                    p.level.railcarts.carts.push(createRailcart());
+                  })
+                }
+              >
+                <IconPlus size={13} />
+              </button>
+            </div>
+            {level.railcarts.carts.length === 0 && <span className="faint small">—</span>}
+            {level.railcarts.carts.map((cart) => (
+              <div key={cart.id} className="row row--tight" style={{ marginBottom: 4 }}>
+                <NumberInput
+                  value={cart.column}
+                  min={0}
+                  max={8}
+                  onChange={(v) =>
+                    update((p) => {
+                      const row = p.level.railcarts.carts.find((x) => x.id === cart.id);
+                      if (row) row.column = v ?? 0;
+                    }, `cart.${cart.id}.c`)
+                  }
+                />
+                <NumberInput
+                  value={cart.row}
+                  min={0}
+                  max={4}
+                  onChange={(v) =>
+                    update((p) => {
+                      const row = p.level.railcarts.carts.find((x) => x.id === cart.id);
+                      if (row) row.row = v ?? 0;
+                    }, `cart.${cart.id}.r`)
+                  }
+                />
+                <button
+                  type="button"
+                  className="btn btn--sm btn--ghost btn--icon"
+                  onClick={() =>
+                    update((p) => {
+                      p.level.railcarts.carts = p.level.railcarts.carts.filter((x) => x.id !== cart.id);
+                    })
+                  }
+                >
+                  <IconTrash size={13} />
+                </button>
+              </div>
+            ))}
+          </div>
+          <div>
+            <div className="row row--tight" style={{ marginBottom: 6 }}>
+              <strong className="small">{t.level.rails}</strong>
+              <span style={{ flex: 1 }} />
+              <button
+                type="button"
+                className="btn btn--sm"
+                onClick={() =>
+                  update((p) => {
+                    p.level.railcarts.rails.push(createRailTrack());
+                  })
+                }
+              >
+                <IconPlus size={13} />
+              </button>
+            </div>
+            {level.railcarts.rails.length === 0 && <span className="faint small">—</span>}
+            {level.railcarts.rails.map((track) => (
+              <div key={track.id} className="row row--tight" style={{ marginBottom: 4 }}>
+                <NumberInput
+                  value={track.column}
+                  min={0}
+                  max={8}
+                  onChange={(v) =>
+                    update((p) => {
+                      const row = p.level.railcarts.rails.find((x) => x.id === track.id);
+                      if (row) row.column = v ?? 0;
+                    }, `rail.${track.id}.c`)
+                  }
+                />
+                <NumberInput
+                  value={track.rowStart}
+                  min={0}
+                  max={4}
+                  onChange={(v) =>
+                    update((p) => {
+                      const row = p.level.railcarts.rails.find((x) => x.id === track.id);
+                      if (row) row.rowStart = v ?? 0;
+                    }, `rail.${track.id}.s`)
+                  }
+                />
+                <NumberInput
+                  value={track.rowEnd}
+                  min={0}
+                  max={4}
+                  onChange={(v) =>
+                    update((p) => {
+                      const row = p.level.railcarts.rails.find((x) => x.id === track.id);
+                      if (row) row.rowEnd = v ?? 4;
+                    }, `rail.${track.id}.e`)
+                  }
+                />
+                <button
+                  type="button"
+                  className="btn btn--sm btn--ghost btn--icon"
+                  onClick={() =>
+                    update((p) => {
+                      p.level.railcarts.rails = p.level.railcarts.rails.filter((x) => x.id !== track.id);
+                    })
+                  }
+                >
+                  <IconTrash size={13} />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Card>
+
+      <Card title={t.level.zombieWinX + ' / ' + t.level.musicalJams}>
+        <div className="grid grid--3">
+          <Field label={t.level.zombieWinX} hint="留空 = 不生成模块">
+            <NumberInput
+              value={level.zombieWinPositionX}
+              step={1}
+              onChange={(v) => set('zombieWinPositionX', v)}
+            />
+          </Field>
+          <Field label={t.level.musicalJams}>
+            <Toggle
+              checked={level.musicalJams}
+              onChange={(v) => set('musicalJams', v)}
+              label={level.musicalJams ? t.common.yes : t.common.no}
+            />
+          </Field>
         </div>
       </Card>
 

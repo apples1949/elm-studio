@@ -311,6 +311,147 @@ describe('version', () => {
   });
 });
 
+describe('wave events', () => {
+  it('emits event objects and references them from the wave action list', async () => {
+    const project = createProject('Events');
+    project.waveList = [createWave(0), createWave(1)];
+    project.waveList[0].zombies = [createSpawn('mummy')];
+    project.waveList[1].zombies = [createSpawn('pirate')];
+    project.waveList[1].events = [
+      { id: 'e1', kind: 'Storm', objclass: 'StormZombieSpawnerProps', objdata: { Type: 'sandstorm', GroupSize: 2 } },
+      { id: 'e2', kind: 'Tidal', objclass: 'TidalChangeWaveActionProps', objdata: { TidalChange: { ChangeAmount: 5, ChangeType: 'absolute' } } },
+    ];
+
+    const level = buildLevel(project);
+    const manager = level.objects.find((o) => o.objclass === 'WaveManagerProperties')!;
+    const waves = (manager.objdata as { Waves: string[][] }).Waves;
+    expect(waves[1]).toEqual([
+      'RTID(Wave2@CurrentLevel)',
+      'RTID(Wave2StormEvent0@CurrentLevel)',
+      'RTID(Wave2TidalEvent1@CurrentLevel)',
+    ]);
+    const storm = level.objects.find((o) => o.objclass === 'StormZombieSpawnerProps')!;
+    expect((storm.aliases as string[])[0]).toBe('Wave2StormEvent0');
+
+    const { project: back } = await importLevel(exportJson(project));
+    expect(back.waveList[1].events).toHaveLength(2);
+    expect(back.waveList[1].events[0].kind).toBe('Storm');
+    expect(back.waveList[1].events[1].objclass).toBe('TidalChangeWaveActionProps');
+  });
+
+  it('keeps the gravestone grid item type and per-wave forced condition', async () => {
+    const project = createProject('Graves');
+    project.waveList = [createWave(0)];
+    project.waveList[0].zombies = [createSpawn('mummy')];
+    project.waveList[0].gravestones = {
+      enabled: true,
+      count: 4,
+      columnStart: 1,
+      columnEnd: 5,
+      itemType: 'gravestone_egypt',
+    };
+    project.waveList[0].forcedCondition = 'shrunken';
+    project.waveList[0].notificationEvents = ['Play_Eighties_Genre_Transition_Rap'];
+
+    const level = buildLevel(project);
+    const graves = level.objects.find((o) => o.objclass === 'SpawnGravestonesWaveActionProps')!;
+    const pool = (graves.objdata as { GravestonePool: { Type: string }[] }).GravestonePool[0];
+    expect(pool.Type).toBe('RTID(gravestone_egypt@GridItemTypes)');
+
+    const spawn = level.objects.find(
+      (o) => o.objclass === 'SpawnZombiesJitteredWaveActionProps',
+    )!;
+    expect((spawn.objdata as { ForcedCondition: { Condition: string } }).ForcedCondition.Condition).toBe('shrunken');
+
+    const { project: back } = await importLevel(exportJson(project));
+    expect(back.waveList[0].gravestones.itemType).toBe('gravestone_egypt');
+    expect(back.waveList[0].forcedCondition).toBe('shrunken');
+    expect(back.waveList[0].notificationEvents).toEqual(['Play_Eighties_Genre_Transition_Rap']);
+  });
+});
+
+describe('board modules', () => {
+  it('round-trips power tiles, planks, mine carts, win position and jams', async () => {
+    const project = createProject('Board');
+    project.initial.powerTiles = [
+      { id: 't1', group: 'gamma', x: 2, y: 0, propagationDelay: 0.25 },
+      { id: 't2', group: 'alpha', x: 0, y: 1, propagationDelay: 0.5 },
+    ];
+    project.level.planks = { enabled: true, rows: [0, 1, 3, 4] };
+    project.level.railcarts = {
+      enabled: true,
+      type: 'railcart_tutorial',
+      carts: [{ id: 'c1', column: 6, row: 1 }],
+      rails: [{ id: 'r1', column: 6, rowStart: 0, rowEnd: 4 }],
+    };
+    project.level.zombieWinPositionX = -80;
+    project.level.musicalJams = true;
+
+    const level = buildLevel(project);
+    const modules = (level.objects.find((o) => o.objclass === 'LevelDefinition')!.objdata as {
+      Modules: string[];
+    }).Modules;
+    expect(modules).toContain('RTID(FutureLinkedTileGroups@CurrentLevel)');
+    expect(modules).toContain('RTID(PiratePlanks@CurrentLevel)');
+    expect(modules).toContain('RTID(Rails@CurrentLevel)');
+    expect(modules).toContain('RTID(ZA@CurrentLevel)');
+    expect(modules).toContain('RTID(MusicalJams@CurrentLevel)');
+
+    const { project: back } = await importLevel(exportJson(project));
+    expect(back.initial.powerTiles).toHaveLength(2);
+    expect(back.initial.powerTiles[0].group).toBe('gamma');
+    expect(back.level.planks.rows).toEqual([0, 1, 3, 4]);
+    expect(back.level.railcarts.carts[0].column).toBe(6);
+    expect(back.level.railcarts.rails[0].rowEnd).toBe(4);
+    expect(back.level.zombieWinPositionX).toBe(-80);
+    expect(back.level.musicalJams).toBe(true);
+  });
+
+  it('preserves custom zombie type objects added from the template', async () => {
+    const project = createProject('Custom Zombie');
+    project.extraObjects = [
+      {
+        aliases: ['NightZombie'],
+        objclass: 'ZombieType',
+        objdata: { TypeName: 'tutorial', ZombieClass: 'ZombieBasic', Properties: 'RTID(NightZombieProps@CurrentLevel)' },
+      },
+      {
+        aliases: ['NightZombieProps'],
+        objclass: 'ZombiePropertySheet',
+        objdata: { Hitpoints: 2100000000, EatDPS: 0 },
+      },
+    ];
+    const { project: back } = await importLevel(exportJson(project));
+    expect(back.extraObjects).toHaveLength(2);
+    expect(back.extraObjects.map((o) => o.objclass)).toEqual(['ZombieType', 'ZombiePropertySheet']);
+  });
+});
+
+describe('lenient JSON', () => {
+  it('imports a level written with # comments and trailing commas', async () => {
+    const project = createProject('Loose');
+    project.waveList = [createWave(0)];
+    project.waveList[0].zombies = [createSpawn('mummy')];
+    const pretty = exportJson(project, true);
+    const noisy = [
+      '# community export',
+      pretty
+        .replace(/\n\s*"version": 1/, '\n    "version": 1,')
+        .replace('{', '{\n  // leading comment'),
+    ].join('\n');
+    const { project: back } = await importLevel(noisy);
+    expect(back.level.name).toBe('Loose');
+    expect(back.waveList[0].zombies[0].type).toBe('mummy');
+  });
+
+  it('keeps # characters inside strings', async () => {
+    const { parseJsonLoose } = await import('./jsonLoose');
+    const value = parseJsonLoose('{"#comment": "level #1", "n": 2,}') as Record<string, unknown>;
+    expect(value['#comment']).toBe('level #1');
+    expect(value.n).toBe(2);
+  });
+});
+
 describe('validation', () => {
   it('reports empty waves and unknown codenames', () => {
     const project = createProject('Broken');
