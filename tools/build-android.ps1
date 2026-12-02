@@ -38,6 +38,9 @@ if (-not (Test-Path $AndroidJar)) {
 $Build = Join-Path $Root 'build\android'
 $Assets = Join-Path $Root 'android\assets\www'
 $Version = (Get-Content (Join-Path $Root 'package.json') -Raw | ConvertFrom-Json).version
+# Semver -> integer versionCode (1.2.0 -> 10200) so updates are ordered.
+$VersionParts = $Version.Split('.')
+$VersionCode = [int]$VersionParts[0] * 10000 + [int]$VersionParts[1] * 100 + [int]$VersionParts[2]
 
 foreach ($tool in @(
     (Join-Path $Java 'bin\javac.exe'),
@@ -85,7 +88,7 @@ try {
         -A (Join-Path $Root 'android\assets') `
         --java (Join-Path $Build 'gen') `
         --min-sdk-version 26 --target-sdk-version 34 `
-        --version-code 1 --version-name $Version `
+        --version-code $VersionCode --version-name $Version `
         --auto-add-overlay
     if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 
