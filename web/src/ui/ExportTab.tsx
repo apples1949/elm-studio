@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Card, Field, TextInput, Toggle, Badge, IconCopy, IconDownload, IconUpload, useToast } from './primitives';
+import { Card, Field, Toggle, Badge, IconCopy, IconDownload, IconUpload, useToast } from './primitives';
 import { useEditor } from '../core/store';
 import { exportJson } from '../core/export';
 import { importLevel } from '../core/import';
@@ -156,10 +156,14 @@ export function ExportTab({ t }: { t: Dict }) {
         </p>
         <div className="grid grid--2">
           <Field label={t.level.name}>
-            <TextInput value={project.level.name} onChange={() => undefined} />
+            <div className="mono small" style={{ padding: '8px 0' }}>
+              {project.level.name || '—'}
+            </div>
           </Field>
           <Field label="Stage">
-            <TextInput value={project.level.stageModule} onChange={() => undefined} />
+            <div className="mono small" style={{ padding: '8px 0' }}>
+              {project.level.stageModule}
+            </div>
           </Field>
         </div>
       </Card>

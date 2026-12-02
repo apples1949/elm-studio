@@ -103,10 +103,12 @@ export function InitialTab({ t }: { t: Dict }) {
       {pickerFor && (
         <PlantPicker
           t={t}
-          selected={[]}
+          selected={[...new Set(project.initial.plants.map((p) => p.type))]}
           onToggle={(code) => {
             update((p) => {
-              p.initial.plants.push({ id: uid('p'), type: code, x: 0, y: 0 });
+              const existing = p.initial.plants.findIndex((row) => row.type === code);
+              if (existing >= 0) p.initial.plants.splice(existing, 1);
+              else p.initial.plants.push({ id: uid('p'), type: code, x: 0, y: 0 });
             });
           }}
           onClose={() => setPickerFor(null)}
