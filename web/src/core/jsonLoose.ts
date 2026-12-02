@@ -89,7 +89,11 @@ export function stripJsonNoise(text: string): string {
 
 /** Parse community JSON; throws the original parse error when unrecoverable. */
 export function parseJsonLoose(text: string): unknown {
-  const cleaned = stripJsonNoise(text.replace(/^\uFEFF/, ''));
+  let cleaned = stripJsonNoise(text.replace(/^\uFEFF/, ''));
+  // Hand-edited files often leave an empty value behind (`"Number":  ,`).
+  cleaned = cleaned.replace(/:(\s*)([,}\]])/g, ': null$1$2');
+  // Common typos inside object literals.
+  cleaned = cleaned.replace(/\b(ture|Ture|TURE)\b/g, 'true').replace(/\b(flase|fasle|Fasle)\b/g, 'false');
   try {
     return JSON.parse(cleaned);
   } catch (first) {

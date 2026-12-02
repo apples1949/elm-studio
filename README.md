@@ -59,6 +59,11 @@ ELM Studio 依据两份资料实现：
 <img src="docs/preview-mobile.png" alt="手机端" width="49%"/>
 </div>
 
+<div align="center">
+<img src="docs/preview-events.png" alt="波次事件" width="49%"/>
+<img src="docs/preview-codex.png" alt="中文代号图鉴" width="49%"/>
+</div>
+
 ---
 
 ## 下载与安装

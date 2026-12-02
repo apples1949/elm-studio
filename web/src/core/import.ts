@@ -12,6 +12,7 @@ export interface ImportResult {
 const asObj = (v: unknown): Json => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Json) : {});
 const asArr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const asNum = (v: unknown, fallback: number): number => {
+  if (v === null || v === undefined || v === '') return fallback;
   const n = typeof v === 'number' ? v : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
@@ -336,6 +337,16 @@ export function importParsed(parsed: unknown): ImportResult {
   ];
   const parsedWaves = new Map<number, Wave>();
   const graveWaves = new Map<number, Json>();
+  // Gravestone actions live in their own object class; collect them by alias.
+  for (const obj of objects) {
+    for (const alias of aliasesOf(obj)) {
+      const graveMatch = /^Wave(\d+)Graves$/.exec(alias);
+      if (!graveMatch) continue;
+      graveWaves.set(Number(graveMatch[1]), asObj(obj.objdata));
+      break;
+    }
+  }
+
   // Wave event actions (storm / tide / conveyor / ...) attach to their wave by alias.
   const eventsByWave = new Map<number, { kind: string; objclass: string; objdata: Json }[]>();
   for (const obj of objects) {
@@ -356,11 +367,6 @@ export function importParsed(parsed: unknown): ImportResult {
   for (const obj of waveObjects) {
     const alias = aliasesOf(obj).find((a) => /^Wave(\d+)/.test(a));
     if (!alias) continue;
-    const graveMatch = /^Wave(\d+)Graves$/.exec(alias);
-    if (graveMatch) {
-      graveWaves.set(Number(graveMatch[1]), asObj(obj.objdata));
-      continue;
-    }
     const idx = Number(/^Wave(\d+)/.exec(alias)?.[1] ?? 0);
     if (idx <= 0) continue;
     const data = asObj(obj.objdata);
