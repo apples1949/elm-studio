@@ -55,9 +55,24 @@ internal sealed class MainForm : Form
         try
         {
             int enabled = 1;
-            if (DwmSetWindowAttribute(Handle, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, ref enabled, sizeof(int)) != 0)
+            bool ok = DwmSetWindowAttribute(Handle, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, ref enabled, sizeof(int)) == 0;
+            if (!ok)
             {
-                DwmSetWindowAttribute(Handle, 19 /* pre-20H1 build */, ref enabled, sizeof(int));
+                ok = DwmSetWindowAttribute(Handle, 19 /* pre-20H1 build */, ref enabled, sizeof(int)) == 0;
+            }
+
+            // Windows 11 also tints the caption with the system accent colour, so pin
+            // the caption/text colours to the app palette (COLORREF = 0x00BBGGRR).
+            if (ok)
+            {
+                int caption = 0x0020120B; // #0b1220
+                int text = 0x00F7EDE6;    // #e6edf7
+                if (DwmSetWindowAttribute(Handle, 35 /* DWMWA_CAPTION_COLOR */, ref caption, sizeof(int)) != 0)
+                {
+                    int border = 0x00202C1F; // #1f2c20-ish border for older builds
+                    DwmSetWindowAttribute(Handle, 34 /* DWMWA_BORDER_COLOR */, ref border, sizeof(int));
+                }
+                DwmSetWindowAttribute(Handle, 36 /* DWMWA_TEXT_COLOR */, ref text, sizeof(int));
             }
         }
         catch
