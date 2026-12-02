@@ -6,8 +6,8 @@
 
 [网页版](https://apples1949.github.io/elm-studio/) · [下载](https://github.com/apples1949/elm-studio/releases) · [关卡格式](docs/level-format.md) · [更新日志](CHANGELOG.md)
 
-[![build](https://github.com/apples1949/elm-studio/actions/workflows/build.yml/badge.svg)](https://github.com/apples1949/elm-studio/actions/workflows/build.yml)
 [![license](https://img.shields.io/badge/license-MIT-5bd35a.svg)](LICENSE)
+[![version](https://img.shields.io/badge/version-1.0.0-58a6ff.svg)](CHANGELOG.md)
 
 <img src="docs/preview-desktop.png" alt="ELM Studio 桌面版" width="100%"/>
 
@@ -167,30 +167,34 @@ elm-studio/
 ├─ desktop/              # Windows 外壳（.NET 10 + WebView2）
 ├─ android/              # 安卓外壳（Java WebView + aapt2/d8 构建）
 ├─ tools/                # 参考数据提取、图标生成、三平台构建脚本
-├─ docs/                 # 截图与格式说明
-└─ .github/workflows/    # CI：构建三平台并发布 Release
+├─ docs/                 # 截图、关卡格式说明、可选 CI 工作流模板
+└─ tools/                # 参考数据提取、图标、三平台构建 + 发布脚本
 ```
 
 ---
 
-## 如何用它改 GitHub 仓库
+## 维护与发布
 
 仓库本身就是标准的 git 项目，用电脑上的 git 即可维护：
 
 ```powershell
-# 发布脚本：构建网页并推送到 apples1949.github.io（GitHub Pages）
+# 1) 网页版：构建并推送到 apples1949.github.io 仓库的 elm-studio/ 子目录
 pwsh -File tools/deploy-pages.ps1
 
-# 或手动：提交改动
+# 2) 三平台打包 + 打 tag + 创建 GitHub Release（exe/zip/apk/web）
+pwsh -File tools/release.ps1
+
+# 3) 平常提交
 git add -A
 git commit -m "feat: ..."
 git push origin main
 ```
 
-- 网页版由本仓库的 `build.yml` 在 `main` 分支自动部署到 Pages（也可用 `deploy-pages.ps1` 推到 `apples1949.github.io` 仓库的子目录）。
-- 打 tag 即触发 Release：`git tag v1.0.1 && git push origin v1.0.1`，CI 会自动附带 exe/zip/apk。
-
-> 想换一个仓库？`git remote set-url origin <新仓库地址>` 后推送即可，CI 无需修改。
+- `tools/release.ps1` 通过 `git credential` 里已保存的凭据调用 GitHub REST API，无需额外填 token。
+- 想换一个仓库？`git remote set-url origin <新仓库地址>` 后推送并重跑发布脚本即可。
+- **可选 CI**：`docs/ci/build.yml` 是一份 GitHub Actions 工作流（三平台构建 + tag 自动发版）。
+  由于 GitHub 要求推送 `.github/workflows/**` 的令牌具备 `workflow` 权限，若你的 token 没有该权限，
+  可以在网页端 *Add file → Create new file* 粘贴该文件，或给 token 勾上 `workflow` 后推送。
 
 ---
 

@@ -1,7 +1,8 @@
 # Builds the Windows desktop app: web bundle -> wwwroot -> single-file exe -> portable zip.
-# Usage: pwsh -File tools/build-desktop.ps1 [-NoPublish]
+# Usage: pwsh -File tools/build-desktop.ps1 [-NoPublish] [-SkipWeb]
 param(
-    [switch]$NoPublish
+    [switch]$NoPublish,
+    [switch]$SkipWeb
 )
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
@@ -12,9 +13,11 @@ $Version = (Get-Content (Join-Path $Root 'package.json') -Raw | ConvertFrom-Json
 
 Push-Location $Root
 try {
-    Write-Host '==> building web bundle'
-    & npm run build
-    if ($LASTEXITCODE -ne 0) { throw 'web build failed' }
+    if (-not $SkipWeb) {
+        Write-Host '==> building web bundle'
+        & npm run build
+        if ($LASTEXITCODE -ne 0) { throw 'web build failed' }
+    }
 
     Write-Host '==> staging wwwroot'
     if (Test-Path $Www) { Remove-Item -Recurse -Force $Www }
