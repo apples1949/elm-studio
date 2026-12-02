@@ -1,7 +1,9 @@
 import type { Project, Wave } from './types';
 import { stage as stageRef, zombieCost } from './reference';
 
-export const APP_VERSION = '1.0.0';
+import { APP_VERSION } from './version';
+
+export { APP_VERSION };
 const RTID = (name: string, group: string) => `RTID(${name}@${group})`;
 
 type Json = Record<string, unknown>;

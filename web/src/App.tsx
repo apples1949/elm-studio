@@ -31,6 +31,7 @@ import { ReferenceTab } from './ui/ReferenceTab';
 import { ExportTab } from './ui/ExportTab';
 import { HelpTab } from './ui/HelpTab';
 import { createProject } from './core/defaults';
+import { APP_VERSION } from './core/version';
 import { exportJson } from './core/export';
 import { importLevel } from './core/import';
 import { validate, summarize } from './core/validate';
@@ -265,7 +266,7 @@ export default function App() {
         ))}
         <span className="nav__spacer" />
         <div className="nav__foot">
-          <span className="faint small mono">v1.0.0</span>
+          <span className="faint small mono">v{APP_VERSION}</span>
         </div>
       </nav>
 

@@ -303,6 +303,17 @@ describe('challenge templates and verified keys', () => {
   });
 });
 
+describe('version', () => {
+  it('APP_VERSION matches package.json', async () => {
+    const { readFileSync } = await import('node:fs');
+    const pkg = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')) as {
+      version: string;
+    };
+    const { APP_VERSION } = await import('./version');
+    expect(APP_VERSION).toBe(pkg.version);
+  });
+});
+
 describe('validation', () => {
   it('reports empty waves and unknown codenames', () => {
     const project = createProject('Broken');

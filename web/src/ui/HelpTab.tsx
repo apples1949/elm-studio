@@ -1,6 +1,6 @@
 import { Card, Badge } from './primitives';
 import { reference } from '../core/reference';
-import { APP_VERSION } from '../core/export';
+import { APP_VERSION } from '../core/version';
 import { platform } from '../core/platform';
 import type { Dict } from '../i18n';
 
