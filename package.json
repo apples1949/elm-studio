@@ -1,6 +1,6 @@
 {
   "name": "elm-studio",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "ELM Studio — a cross-platform Plants vs. Zombies 2 level editor (web / desktop / Android)",
   "license": "GPL-3.0-or-later",

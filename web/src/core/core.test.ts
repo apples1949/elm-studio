@@ -452,6 +452,42 @@ describe('lenient JSON', () => {
   });
 });
 
+describe('module library', () => {
+  it('exposes modes and settings with Chinese names', async () => {
+    const { modules } = await import('./moduleLibrary');
+    expect(modules.length).toBeGreaterThan(50);
+    const modes = modules.filter((m) => m.kind === 'mode');
+    const settings = modules.filter((m) => m.kind === 'setting');
+    expect(modes.length).toBeGreaterThan(30);
+    expect(settings.length).toBeGreaterThan(30);
+    for (const entry of modules.slice(0, 20)) {
+      expect(entry.nameZh.length).toBeGreaterThan(0);
+      expect(entry.group.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('instantiates a settings module and registers a mode', async () => {
+    const { modules, instantiateModule, modeRegistrations } = await import('./moduleLibrary');
+    const setting = modules.find((m) => m.kind === 'setting' && m.objclass);
+    expect(setting).toBeTruthy();
+    const object = instantiateModule(setting!);
+    expect(typeof object.objclass).toBe('string');
+    expect(Array.isArray(object.aliases)).toBe(true);
+    const mode = modules.find((m) => m.kind === 'mode');
+    expect(mode).toBeTruthy();
+    const regs = modeRegistrations(mode!);
+    expect(regs.length).toBeGreaterThan(0);
+    for (const rtid of regs) expect(rtid.startsWith('RTID(')).toBe(true);
+  });
+
+  it('has Chinese field labels for common keys', async () => {
+    const { fieldLabel } = await import('./fieldLabels');
+    expect(fieldLabel('ColumnStart')).toBe('起始列');
+    expect(fieldLabel('GroupSize')).not.toBe('GroupSize');
+    expect(fieldLabel('SomethingUnknown')).toBe('SomethingUnknown');
+  });
+});
+
 describe('validation', () => {
   it('reports empty waves and unknown codenames', () => {
     const project = createProject('Broken');

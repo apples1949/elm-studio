@@ -17,6 +17,8 @@ import { saveBytes } from '../core/platform';
 import type { Dict } from '../i18n';
 import { CHALLENGE_TEMPLATES, challengeGroups } from '../core/challenges';
 import { JsonBlock } from './JsonBlock';
+import { moduleLabel } from '../core/fieldLabels';
+import { ParamForm } from './ParamForm';
 
 export function AdvancedTab({ t }: { t: Dict }) {
   const { project, update } = useEditor();
@@ -181,23 +183,36 @@ export function AdvancedTab({ t }: { t: Dict }) {
         </p>
         {extras.length === 0 && <p className="dim small">{t.advanced.preservedEmpty}</p>}
         {extras.map((obj, index) => (
-          <JsonBlock
-            key={index}
-            t={t}
-            value={obj}
-            label={`#${index + 1}`}
-            height={120}
-            onChange={(next) =>
-              update((p) => {
-                p.extraObjects[index] = next;
-              })
-            }
-            onRemove={() =>
-              update((p) => {
-                p.extraObjects.splice(index, 1);
-              })
-            }
-          />
+          <div key={index} style={{ border: '1px solid var(--line)', borderRadius: 10, padding: 10, marginBottom: 10 }}>
+            <div className="row" style={{ gap: 8, marginBottom: 8 }}>
+              <Badge tone="muted">{typeof obj.objclass === 'string' ? obj.objclass : 'object'}</Badge>
+              <span style={{ flex: 1 }} />
+              <button
+                type="button"
+                className="btn btn--sm btn--ghost btn--icon"
+                onClick={() =>
+                  update((p) => {
+                    p.extraObjects.splice(index, 1);
+                  })
+                }
+              >
+                <IconTrash size={14} />
+              </button>
+            </div>
+            <ParamForm
+              t={t}
+              value={
+                obj.objdata && typeof obj.objdata === 'object' && !Array.isArray(obj.objdata)
+                  ? (obj.objdata as Record<string, unknown>)
+                  : {}
+              }
+              onChange={(next) =>
+                update((p) => {
+                  p.extraObjects[index].objdata = next;
+                })
+              }
+            />
+          </div>
         ))}
       </Card>
 
@@ -208,8 +223,8 @@ export function AdvancedTab({ t }: { t: Dict }) {
         <div className="chips" style={{ marginBottom: 10 }}>
           {project.level.extraModules.length === 0 && <span className="faint small">—</span>}
           {project.level.extraModules.map((mod) => (
-            <span className="chip" key={mod}>
-              {mod}
+            <span className="chip" key={mod} title={mod}>
+              {moduleLabel(mod)}
               <button
                 type="button"
                 className="chip__x"

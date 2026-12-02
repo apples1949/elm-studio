@@ -13,7 +13,7 @@ import {
 } from './primitives';
 import { ZombiePicker } from './pickers';
 import { GridItemPicker } from './GridItemPicker';
-import { JsonBlock } from './JsonBlock';
+import { ParamForm } from './ParamForm';
 import { useEditor } from '../core/store';
 import { waveCost } from '../core/export';
 import { reference } from '../core/reference';
@@ -614,12 +614,10 @@ export function WavesTab({ t }: { t: Dict }) {
                           </button>
                         </div>
                         {expanded && (
-                          <div style={{ marginTop: 6 }}>
-                            <JsonBlock
+                          <div style={{ marginTop: 6, padding: '0 4px' }}>
+                            <ParamForm
                               t={t}
                               value={event.objdata}
-                              height={140}
-                              label={`${event.objclass} · #${ordinal}`}
                               onChange={(next) =>
                                 update((p) => {
                                   const w = p.waveList[index];

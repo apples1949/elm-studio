@@ -190,6 +190,11 @@ export const IconTheme = svg(
   </>,
 );
 export const IconChevron = svg(<path d="M9 6l6 6-6 6" />);
+export const IconPuzzle = svg(
+  <>
+    <path d="M9 4.5a2 2 0 114 0V6h3a1.5 1.5 0 011.5 1.5v3H19a2 2 0 110 4h-1.5v3A1.5 1.5 0 0116 19h-3v-1.5a2 2 0 10-4 0V19H6a1.5 1.5 0 01-1.5-1.5v-3H3a2 2 0 110-4h1.5v-3A1.5 1.5 0 016 6h3V4.5z" />
+  </>,
+);
 
 /* ------------------------------------------------------------------ layout */
 export function Card({

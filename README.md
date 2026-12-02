@@ -7,7 +7,7 @@
 [网页版](https://apples1949.github.io/elm-studio/) · [下载](https://github.com/apples1949/elm-studio/releases) · [关卡格式](docs/level-format.md) · [更新日志](CHANGELOG.md)
 
 [![license](https://img.shields.io/badge/license-GPL--3.0-5bd35a.svg)](LICENSE)
-[![version](https://img.shields.io/badge/version-1.2.0-58a6ff.svg)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.3.0-58a6ff.svg)](CHANGELOG.md)
 
 <img src="docs/preview-desktop.png" alt="ELM Studio 桌面版" width="100%"/>
 
@@ -48,6 +48,8 @@ ELM Studio 依据两份资料实现：
 - **障碍物与状态代码** —— 79 个障碍物（中文名/备注）接入初始场景物、墓碑类型与「摧毁场景物」目标；
   65 个僵尸状态代码用于强制状态与目标条件，图鉴新增两个标签页。
 - **棋盘模块** —— 能量瓷砖（连线组）、海盗甲板、矿车/轨道、僵尸获胜位置、8 位节拍；**自定义僵尸**模板（ZombieType + 属性表）。
+- **模块库** —— 把社区代码库逐类拆开：**42 个关卡模式**（注册进模块表）、**48 个模块对象**（字段表单编辑）、
+  **16 种波次事件**、**79 个障碍物**、**65 个状态代码**；字段标签有中文说明。
 - **高级模块** —— 19 个目标挑战模板（阳光上限 / 限时击杀 / 摧毁场景物 / 保住小推车…）+ JSON 编辑、计分模块、多难度自动波、额外模块注册，以及**保留对象**：导入真实模组关卡时，编辑器不认识的对象（目标、花瓶、事件、僵尸类型…）原样保留并重新导出，不会丢模块。
 - **波次节奏** —— 首波延迟、自动波点数与递增、逐波 `DynamicPlantfood`、`DynamicZombies` 分难度配置。
 - **元数据** —— 中/英双语关卡名（`NameMultiLanguage`）、作者（`WrittenBy`）。
@@ -145,6 +147,8 @@ python tools/extract_reference.py "C:/path/to/ELM _ Ver-10.3（副本）.xlsx"
 | 小推车模块 | `Dictionary` | 14 |
 | 礼盒表 / 解锁功能 / 奖励参数 | `Dictionary` | — |
 | 中文名（僵尸 / 植物 / 舞台 / 设置项） | `pvz2代码大全`（社区代码大全）+ 两册大百科抽查 | 见 [docs/zh-names.md](docs/zh-names.md) |
+| 模块名 / 字段说明（106 + 100 条） | `pvz代码（已完整）` 逐字段注释 | `tools/extract_annotated_spec.py` |
+| 关卡模式 / 关卡设置（42 + 48） | `pvz2代码大全` 的「关卡模式/关卡设置」块 | `tools/extract_module_library.py` |
 
 ELM 版本升级后重跑一次即可，无需改代码。中文名用：
 

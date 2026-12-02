@@ -19,6 +19,7 @@ import {
   IconFolder,
   IconTheme,
   IconDownload,
+  IconPuzzle,
   useToast,
 } from './ui/primitives';
 import { OverviewTab } from './ui/OverviewTab';
@@ -27,6 +28,7 @@ import { SeedBankTab } from './ui/SeedBankTab';
 import { WavesTab } from './ui/WavesTab';
 import { InitialTab } from './ui/InitialTab';
 import { AdvancedTab } from './ui/AdvancedTab';
+import { ModuleLibraryTab } from './ui/ModuleLibraryTab';
 import { ReferenceTab } from './ui/ReferenceTab';
 import { ExportTab } from './ui/ExportTab';
 import { HelpTab } from './ui/HelpTab';
@@ -46,6 +48,7 @@ const TABS: { id: TabId; icon: (p: { size?: number }) => JSX.Element }[] = [
   { id: 'waves', icon: IconLayers },
   { id: 'initial', icon: IconTarget },
   { id: 'advanced', icon: IconCode },
+  { id: 'modules', icon: IconPuzzle },
   { id: 'reference', icon: IconBook },
   { id: 'export', icon: IconDownload },
   { id: 'help', icon: IconHelp },
@@ -157,6 +160,7 @@ export default function App() {
       : project.objectives.challenges.length
         ? String(project.objectives.challenges.length)
         : '',
+    modules: project.level.extraModules.length ? String(project.level.extraModules.length) : '',
     export: summary.errors ? String(summary.errors) : summary.warnings ? String(summary.warnings) : '✓',
   };
 
@@ -277,6 +281,7 @@ export default function App() {
         {tab === 'waves' && <WavesTab t={t} />}
         {tab === 'initial' && <InitialTab t={t} />}
         {tab === 'advanced' && <AdvancedTab t={t} />}
+        {tab === 'modules' && <ModuleLibraryTab t={t} />}
         {tab === 'reference' && <ReferenceTab t={t} />}
         {tab === 'export' && <ExportTab t={t} />}
         {tab === 'help' && <HelpTab t={t} />}

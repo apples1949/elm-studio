@@ -92,6 +92,7 @@ export function HelpTab({ t }: { t: Dict }) {
             社区代码库：《障碍物代码》《事件代码》《代码收录 v4.1》《Timesair Disorderly Flow V2.7》《天黑僵尸代码》
             —— 障碍物 / 状态 / 事件模板与棋盘模块的数据来源
           </li>
+          <li>模块库：42 个关卡模式 + 48 个模块对象（带中文字段表单）+ 16 种波次事件 + 79 个障碍物 + 状态代码</li>
           <li>React · Vite · Electron-free .NET WebView2 · Android WebView</li>
         </ul>
         <div className="divider" />

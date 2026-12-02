@@ -1,0 +1,3661 @@
+{
+ "modules": [
+  {
+   "aliases": [
+    "DefaultZombieWinCondition@LevelModules"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m000",
+   "kind": "mode",
+   "nameZh": "僵尸获胜"
+  },
+  {
+   "aliases": [
+    "ModernMowers@LevelModules"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m001",
+   "kind": "mode",
+   "nameZh": "保护小推车"
+  },
+  {
+   "aliases": [
+    "SaveMowers"
+   ],
+   "fields": [],
+   "group": "挑战与目标",
+   "id": "m002",
+   "kind": "setting",
+   "nameZh": "保护小推车",
+   "objclass": "StarChallengeSaveMowersProps",
+   "objdata": {}
+  },
+  {
+   "aliases": [
+    "Sun@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m003",
+   "kind": "mode",
+   "nameZh": "僵尸掉阳光"
+  },
+  {
+   "aliases": [
+    "Sun"
+   ],
+   "fields": [
+    {
+     "default": [
+      {
+       "LootOverride": "LargeSun",
+       "ZombieType": "RTID(tutorial_imp@ZombieTypes)"
+      },
+      {
+       "LootOverride": "SmallSun",
+       "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+      },
+      {
+       "LootOverride": "SmallSun",
+       "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+      },
+      {
+       "LootOverride": "SmallSun",
+       "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+      },
+      {
+       "LootOverride": "SmallSun",
+       "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+      },
+      {
+       "LootOverride": "SmallSun",
+       "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+      },
+      {
+       "LootOverride": "SmallSun",
+       "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+      },
+      {
+       "LootOverride": "LargeSun",
+       "ZombieType": "RTID(pirate_gargantuar@ZombieTypes)"
+      }
+     ],
+     "itemKeys": [
+      "LootOverride",
+      "ZombieType"
+     ],
+     "key": "Overrides",
+     "label": "掉落覆盖",
+     "type": "array"
+    }
+   ],
+   "group": "关卡与舞台",
+   "id": "m004",
+   "kind": "setting",
+   "nameZh": "僵尸掉阳光",
+   "objclass": "LootOverrideModuleProperties",
+   "objdata": {
+    "Overrides": [
+     {
+      "LootOverride": "LargeSun",
+      "ZombieType": "RTID(tutorial_imp@ZombieTypes)"
+     },
+     {
+      "LootOverride": "SmallSun",
+      "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+     },
+     {
+      "LootOverride": "SmallSun",
+      "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+     },
+     {
+      "LootOverride": "SmallSun",
+      "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+     },
+     {
+      "LootOverride": "SmallSun",
+      "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+     },
+     {
+      "LootOverride": "SmallSun",
+      "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+     },
+     {
+      "LootOverride": "SmallSun",
+      "ZombieType": "RTID(pirate_captain@ZombieTypes)"
+     },
+     {
+      "LootOverride": "LargeSun",
+      "ZombieType": "RTID(pirate_gargantuar@ZombieTypes)"
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "ZA@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m005",
+   "kind": "mode",
+   "nameZh": "脑子位置"
+  },
+  {
+   "aliases": [
+    "ZA"
+   ],
+   "fields": [
+    {
+     "default": -80.0,
+     "key": "ZombieWinPositionX",
+     "label": "僵尸获胜位置X",
+     "type": "number"
+    }
+   ],
+   "group": "僵尸与药水",
+   "id": "m006",
+   "kind": "setting",
+   "nameZh": "脑子位置",
+   "objclass": "ZombiesAteYourBrainsProperties",
+   "objdata": {
+    "ZombieWinPositionX": -80.0
+   }
+  },
+  {
+   "aliases": [
+    "SZ@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m007",
+   "kind": "mode",
+   "nameZh": "僵尸加速"
+  },
+  {
+   "aliases": [
+    "SZ"
+   ],
+   "fields": [
+    {
+     "default": true,
+     "key": "Speedy",
+     "label": "加速",
+     "type": "boolean"
+    }
+   ],
+   "group": "僵尸与药水",
+   "id": "m008",
+   "kind": "setting",
+   "nameZh": "僵尸加速",
+   "objclass": "ZombieModifierProperties",
+   "objdata": {
+    "Speedy": true
+   }
+  },
+  {
+   "aliases": [
+    "PortalsSpawn"
+   ],
+   "fields": [
+    {
+     "default": 0,
+     "key": "InitialPotionCount",
+     "label": "初始药水数",
+     "type": "number"
+    },
+    {
+     "default": 6,
+     "key": "MaxPotionCount",
+     "label": "药水上限",
+     "type": "number"
+    },
+    {
+     "default": {
+      "Max": 0,
+      "Min": 0
+     },
+     "key": "PotionSpawnTimer",
+     "label": "药水生成间隔",
+     "type": "object"
+    },
+    {
+     "default": [
+      "zombieportal_egypt",
+      "zombieportal_egypt_2",
+      "zombieportal_pirate",
+      "zombieportal_west",
+      "zombieportal_futrue_2",
+      "zombieportal_iceage",
+      "zombieportal_lostcity",
+      "zombieportal_dino",
+      "zombieportal_dangerroom_egypt",
+      "zombieportal_dangerroom_pirate",
+      "zombieportal_dangerroom_iceage",
+      "zombieportal_dangerroom_lostcity",
+      "zombieportal_dangerroom_eighties",
+      "zombieportal_dangerroom_dino"
+     ],
+     "key": "PotionTypes",
+     "label": "药水类型",
+     "type": "array"
+    }
+   ],
+   "group": "僵尸与药水",
+   "id": "m009",
+   "kind": "setting",
+   "nameZh": "时空裂缝",
+   "objclass": "ZombiePotionModuleProperties",
+   "objdata": {
+    "InitialPotionCount": 0,
+    "MaxPotionCount": 6,
+    "PotionSpawnTimer": {
+     "Max": 0,
+     "Min": 0
+    },
+    "PotionTypes": [
+     "zombieportal_egypt",
+     "zombieportal_egypt_2",
+     "zombieportal_pirate",
+     "zombieportal_west",
+     "zombieportal_futrue_2",
+     "zombieportal_iceage",
+     "zombieportal_lostcity",
+     "zombieportal_dino",
+     "zombieportal_dangerroom_egypt",
+     "zombieportal_dangerroom_pirate",
+     "zombieportal_dangerroom_iceage",
+     "zombieportal_dangerroom_lostcity",
+     "zombieportal_dangerroom_eighties",
+     "zombieportal_dangerroom_dino"
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "Stage@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m010",
+   "kind": "mode",
+   "nameZh": "节日背景"
+  },
+  {
+   "aliases": [
+    "Stage"
+   ],
+   "fields": [
+    {
+     "default": [
+      "DelayLoad_Background_FrontLawn_Paddys",
+      "Dirt_Spawn_Grass",
+      "Dirt_Spawn_Grass",
+      "AudioModern",
+      "AudioEighties",
+      "ModernGroansAudio",
+      "ModernLootPinatas",
+      "Tombstone_Dark_Base",
+      "Tombstone_Dark_Effects"
+     ],
+     "key": "ResourceGroupNames",
+     "label": "ResourceGroupNames",
+     "type": "array"
+    },
+    {
+     "default": [
+      "DelayLoad_Background_FrontLawn_Paddys"
+     ],
+     "key": "GroupsToUnloadForAds",
+     "label": "GroupsToUnloadForAds",
+     "type": "array"
+    },
+    {
+     "default": "eighties",
+     "key": "StagePrefix",
+     "label": "StagePrefix",
+     "type": "string"
+    },
+    {
+     "default": "DelayLoad_Background_FrontLawn_Paddys",
+     "key": "BackgroundResourceGroup",
+     "label": "BackgroundResourceGroup",
+     "type": "string"
+    },
+    {
+     "default": "IMAGE_BACKGROUNDS_FRONTLAWN_PADDYS",
+     "key": "BackgroundImagePrefix",
+     "label": "BackgroundImagePrefix",
+     "type": "string"
+    },
+    {
+     "default": "LevelPowerupsDefault",
+     "key": "LevelPowerupSet",
+     "label": "LevelPowerupSet",
+     "type": "string"
+    },
+    {
+     "default": "stpatrick",
+     "key": "BasicZombieTypeName",
+     "label": "BasicZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "tutorial_flag",
+     "key": "FlagZombieTypeName",
+     "label": "FlagZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "stpatrick_armor1",
+     "key": "Armor1ZombieTypeName",
+     "label": "Armor1ZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "stpatrick_armor2",
+     "key": "Armor2ZombieTypeName",
+     "label": "Armor2ZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "railcart_cowboy",
+     "key": "RailcartDefaultTypeName",
+     "label": "RailcartDefaultTypeName",
+     "type": "string"
+    },
+    {
+     "default": "gravestone_dark",
+     "key": "GravestoneDefaultTypeName",
+     "label": "GravestoneDefaultTypeName",
+     "type": "string"
+    },
+    {
+     "default": "POPANIM_EFFECTS_DIRT_SPAWN_GRASS",
+     "key": "DirtSpawnEffectName",
+     "label": "DirtSpawnEffectName",
+     "type": "string"
+    },
+    {
+     "default": "Modern",
+     "key": "MusicSuffix",
+     "label": "MusicSuffix",
+     "type": "string"
+    }
+   ],
+   "group": "关卡与舞台",
+   "id": "m011",
+   "kind": "setting",
+   "nameZh": "节日背景(圣帕里斯节)",
+   "objclass": "EightiesStageProperties",
+   "objdata": {
+    "Armor1ZombieTypeName": "stpatrick_armor1",
+    "Armor2ZombieTypeName": "stpatrick_armor2",
+    "BackgroundImagePrefix": "IMAGE_BACKGROUNDS_FRONTLAWN_PADDYS",
+    "BackgroundResourceGroup": "DelayLoad_Background_FrontLawn_Paddys",
+    "BasicZombieTypeName": "stpatrick",
+    "DirtSpawnEffectName": "POPANIM_EFFECTS_DIRT_SPAWN_GRASS",
+    "FlagZombieTypeName": "tutorial_flag",
+    "GravestoneDefaultTypeName": "gravestone_dark",
+    "GroupsToUnloadForAds": [
+     "DelayLoad_Background_FrontLawn_Paddys"
+    ],
+    "LevelPowerupSet": "LevelPowerupsDefault",
+    "MusicSuffix": "Modern",
+    "RailcartDefaultTypeName": "railcart_cowboy",
+    "ResourceGroupNames": [
+     "DelayLoad_Background_FrontLawn_Paddys",
+     "Dirt_Spawn_Grass",
+     "Dirt_Spawn_Grass",
+     "AudioModern",
+     "AudioEighties",
+     "ModernGroansAudio",
+     "ModernLootPinatas",
+     "Tombstone_Dark_Base",
+     "Tombstone_Dark_Effects"
+    ],
+    "StagePrefix": "eighties"
+   }
+  },
+  {
+   "aliases": [
+    "CrazyOlaf@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m012",
+   "kind": "mode",
+   "nameZh": "植物放大"
+  },
+  {
+   "aliases": [
+    "CrazyOlaf"
+   ],
+   "fields": [
+    {
+     "default": 5,
+     "key": "ActionTimer",
+     "label": "ActionTimer",
+     "type": "number"
+    },
+    {
+     "default": [
+      {
+       "Action": "Shovel",
+       "Weight": 0
+      },
+      {
+       "Action": "PlantSingle",
+       "Weight": 0
+      },
+      {
+       "Action": "PlantColumn",
+       "Weight": 0
+      },
+      {
+       "Action": "PlantfoodSingle",
+       "Weight": 250
+      }
+     ],
+     "itemKeys": [
+      "Action",
+      "Weight"
+     ],
+     "key": "Actions",
+     "label": "Actions",
+     "type": "array"
+    }
+   ],
+   "group": "其他",
+   "id": "m013",
+   "kind": "setting",
+   "nameZh": "植物放大",
+   "objclass": "CrazyOlafTestProperties",
+   "objdata": {
+    "ActionTimer": 5,
+    "Actions": [
+     {
+      "Action": "Shovel",
+      "Weight": 0
+     },
+     {
+      "Action": "PlantSingle",
+      "Weight": 0
+     },
+     {
+      "Action": "PlantColumn",
+      "Weight": 0
+     },
+     {
+      "Action": "PlantfoodSingle",
+      "Weight": 250
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "Stage"
+   ],
+   "fields": [
+    {
+     "default": "feastivus",
+     "key": "BasicZombieTypeName",
+     "label": "BasicZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "feastivus_flag",
+     "key": "FlagZombieTypeName",
+     "label": "FlagZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "feastivus_armor1",
+     "key": "Armor1ZombieTypeName",
+     "label": "Armor1ZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "feastivus_armor2",
+     "key": "Armor2ZombieTypeName",
+     "label": "Armor2ZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "iceage",
+     "key": "StagePrefix",
+     "label": "StagePrefix",
+     "type": "string"
+    },
+    {
+     "default": "eighties",
+     "key": "MusicSuffix",
+     "label": "MusicSuffix",
+     "type": "string"
+    },
+    {
+     "default": "POPANIM_EFFECTS_DIRT_SPAWN_GRASS",
+     "key": "DirtSpawnEffectName",
+     "label": "DirtSpawnEffectName",
+     "type": "string"
+    },
+    {
+     "default": "DelayLoad_Background_FrontLawn_Xmas",
+     "key": "BackgroundResourceGroup",
+     "label": "BackgroundResourceGroup",
+     "type": "string"
+    },
+    {
+     "default": "IMAGE_BACKGROUNDS_FRONTLAWN_XMAS",
+     "key": "BackgroundImagePrefix",
+     "label": "BackgroundImagePrefix",
+     "type": "string"
+    },
+    {
+     "default": [
+      "DelayLoad_Background_FrontLawn_Xmas"
+     ],
+     "key": "GroupsToUnloadForAds",
+     "label": "GroupsToUnloadForAds",
+     "type": "array"
+    },
+    {
+     "default": [
+      "AudioTutorial",
+      "TutorialGroansAudio",
+      "Dirt_Spawn_Grass",
+      "DelayLoad_Background_FrontLawn_Xmas",
+      "DelayLoad_Background_Modern_Xmas",
+      "Eighties_Background_Effects"
+     ],
+     "key": "ResourceGroupNames",
+     "label": "ResourceGroupNames",
+     "type": "array"
+    },
+    {
+     "default": "LevelPowerupsFlameThrower",
+     "key": "LevelPowerupSet",
+     "label": "LevelPowerupSet",
+     "type": "string"
+    }
+   ],
+   "group": "关卡与舞台",
+   "id": "m014",
+   "kind": "setting",
+   "nameZh": "背景圣诞节",
+   "objclass": "EightiesStageProperties",
+   "objdata": {
+    "Armor1ZombieTypeName": "feastivus_armor1",
+    "Armor2ZombieTypeName": "feastivus_armor2",
+    "BackgroundImagePrefix": "IMAGE_BACKGROUNDS_FRONTLAWN_XMAS",
+    "BackgroundResourceGroup": "DelayLoad_Background_FrontLawn_Xmas",
+    "BasicZombieTypeName": "feastivus",
+    "DirtSpawnEffectName": "POPANIM_EFFECTS_DIRT_SPAWN_GRASS",
+    "FlagZombieTypeName": "feastivus_flag",
+    "GroupsToUnloadForAds": [
+     "DelayLoad_Background_FrontLawn_Xmas"
+    ],
+    "LevelPowerupSet": "LevelPowerupsFlameThrower",
+    "MusicSuffix": "eighties",
+    "ResourceGroupNames": [
+     "AudioTutorial",
+     "TutorialGroansAudio",
+     "Dirt_Spawn_Grass",
+     "DelayLoad_Background_FrontLawn_Xmas",
+     "DelayLoad_Background_Modern_Xmas",
+     "Eighties_Background_Effects"
+    ],
+    "StagePrefix": "iceage"
+   }
+  },
+  {
+   "aliases": [
+    "Stage"
+   ],
+   "fields": [
+    {
+     "default": "summer_basic",
+     "key": "BasicZombieTypeName",
+     "label": "BasicZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "summer_flag",
+     "key": "FlagZombieTypeName",
+     "label": "FlagZombieTypeName",
+     "type": "string"
+    },
+    {
+     "default": "modern",
+     "key": "StagePrefix",
+     "label": "StagePrefix",
+     "type": "string"
+    },
+    {
+     "default": "Eighties",
+     "key": "MusicSuffix",
+     "label": "MusicSuffix",
+     "type": "string"
+    },
+    {
+     "default": "POPANIM_EFFECTS_DIRT_SPAWN_DIRT",
+     "key": "DirtSpawnEffectName",
+     "label": "DirtSpawnEffectName",
+     "type": "string"
+    },
+    {
+     "default": "DelayLoad_Background_FrontLanw_SummerNights",
+     "key": "BackgroundResourceGroup",
+     "label": "BackgroundResourceGroup",
+     "type": "string"
+    },
+    {
+     "default": "IMAGE_BACKGROUNDS_BACKGROUND_LOD_SUMMERNIGHTS",
+     "key": "BackgroundImagePrefix",
+     "label": "BackgroundImagePrefix",
+     "type": "string"
+    },
+    {
+     "default": [
+      "DelayLoad_Background_FrontLawn_SummerNights",
+      "DelayLoad_Background_Beach_Compressed"
+     ],
+     "key": "GroupsToUnloadForAds",
+     "label": "GroupsToUnloadForAds",
+     "type": "array"
+    },
+    {
+     "default": [
+      "AudioModern",
+      "FrostbiteIceBlockPlantGroup",
+      "Dirt_Spawn_Dirt",
+      "AudioBeach",
+      "Tombstone_Dark_Special",
+      "Tombstone_Dark_Effects",
+      "BeghouledGroup",
+      "BeachGroansAudio",
+      "ModernGroansAudio",
+      "Eighties_Background_Effects",
+      "Dirt_Spawn_Modern",
+      "DelayLoad_Background_FrontLawn_SummerNights",
+      "PlantHolonut",
+      "PlantInfinutAudio",
+      "DelayLoad_Background_Beach",
+      "DelayLoad_Background_Beach_Compressed",
+      "Dirt_Spawn_Dirt",
+      "AudioBeach",
+      "BeachGroansAudio"
+     ],
+     "key": "ResourceGroupNames",
+     "label": "ResourceGroupNames",
+     "type": "array"
+    },
+    {
+     "default": "LevelPowerupsDisabled",
+     "key": "LevelPowerupSet",
+     "label": "LevelPowerupSet",
+     "type": "string"
+    }
+   ],
+   "group": "关卡与舞台",
+   "id": "m015",
+   "kind": "setting",
+   "nameZh": "背景夏夜",
+   "objclass": "EightiesStageProperties",
+   "objdata": {
+    "BackgroundImagePrefix": "IMAGE_BACKGROUNDS_BACKGROUND_LOD_SUMMERNIGHTS",
+    "BackgroundResourceGroup": "DelayLoad_Background_FrontLanw_SummerNights",
+    "BasicZombieTypeName": "summer_basic",
+    "DirtSpawnEffectName": "POPANIM_EFFECTS_DIRT_SPAWN_DIRT",
+    "FlagZombieTypeName": "summer_flag",
+    "GroupsToUnloadForAds": [
+     "DelayLoad_Background_FrontLawn_SummerNights",
+     "DelayLoad_Background_Beach_Compressed"
+    ],
+    "LevelPowerupSet": "LevelPowerupsDisabled",
+    "MusicSuffix": "Eighties",
+    "ResourceGroupNames": [
+     "AudioModern",
+     "FrostbiteIceBlockPlantGroup",
+     "Dirt_Spawn_Dirt",
+     "AudioBeach",
+     "Tombstone_Dark_Special",
+     "Tombstone_Dark_Effects",
+     "BeghouledGroup",
+     "BeachGroansAudio",
+     "ModernGroansAudio",
+     "Eighties_Background_Effects",
+     "Dirt_Spawn_Modern",
+     "DelayLoad_Background_FrontLawn_SummerNights",
+     "PlantHolonut",
+     "PlantInfinutAudio",
+     "DelayLoad_Background_Beach",
+     "DelayLoad_Background_Beach_Compressed",
+     "Dirt_Spawn_Dirt",
+     "AudioBeach",
+     "BeachGroansAudio"
+    ],
+    "StagePrefix": "modern"
+   }
+  },
+  {
+   "aliases": [
+    "FrozenPlantPlacement@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m016",
+   "kind": "mode",
+   "nameZh": "提前放置植物"
+  },
+  {
+   "aliases": [
+    "FrozenPlantPlacement"
+   ],
+   "fields": [
+    {
+     "default": [
+      {
+       "GridX": 2,
+       "GridY": 1,
+       "Level": "-1",
+       "TypeName": "twinsunflower"
+      },
+      {
+       "GridX": 2,
+       "GridY": 2,
+       "Level": "-1",
+       "TypeName": "twinsunflower"
+      },
+      {
+       "GridX": 2,
+       "GridY": 3,
+       "Level": "-1",
+       "TypeName": "twinsunflower"
+      }
+     ],
+     "itemKeys": [
+      "GridX",
+      "GridY",
+      "Level",
+      "TypeName"
+     ],
+     "key": "InitialPlantPlacements",
+     "label": "InitialPlantPlacements",
+     "type": "array"
+    }
+   ],
+   "group": "卡槽与植物",
+   "id": "m017",
+   "kind": "setting",
+   "nameZh": "提前放置植物",
+   "objclass": "InitialPlantProperties",
+   "objdata": {
+    "InitialPlantPlacements": [
+     {
+      "GridX": 2,
+      "GridY": 1,
+      "Level": "-1",
+      "TypeName": "twinsunflower"
+     },
+     {
+      "GridX": 2,
+      "GridY": 2,
+      "Level": "-1",
+      "TypeName": "twinsunflower"
+     },
+     {
+      "GridX": 2,
+      "GridY": 3,
+      "Level": "-1",
+      "TypeName": "twinsunflower"
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "SeedBank@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m018",
+   "kind": "mode",
+   "nameZh": "选植物"
+  },
+  {
+   "aliases": [
+    "SeedBank"
+   ],
+   "fields": [
+    {
+     "default": "chooser",
+     "key": "SelectionMethod",
+     "label": "SelectionMethod",
+     "type": "string"
+    }
+   ],
+   "group": "卡槽与植物",
+   "id": "m019",
+   "kind": "setting",
+   "nameZh": "选植物",
+   "objclass": "SeedBankProperties",
+   "objdata": {
+    "SelectionMethod": "chooser"
+   }
+  },
+  {
+   "aliases": [
+    "RailcartTutorial@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m020",
+   "kind": "mode",
+   "nameZh": "矿车"
+  },
+  {
+   "aliases": [
+    "Gravestones@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m021",
+   "kind": "mode",
+   "nameZh": "障碍物"
+  },
+  {
+   "aliases": [
+    "Gravestones"
+   ],
+   "fields": [
+    {
+     "default": [
+      {
+       "GridX": 4,
+       "GridY": 0,
+       "TypeName": "gravestone_dark"
+      },
+      {
+       "GridX": 5,
+       "GridY": 1,
+       "TypeName": "gravestone_dark"
+      },
+      {
+       "GridX": 2,
+       "GridY": 1,
+       "TypeName": "gravestone_dark"
+      },
+      {
+       "GridX": 3,
+       "GridY": 2,
+       "TypeName": "gravestone_dark"
+      },
+      {
+       "GridX": 3,
+       "GridY": 3,
+       "TypeName": "gravestonePlantfoodOnDestruction"
+      },
+      {
+       "GridX": 4,
+       "GridY": 4,
+       "TypeName": "gravestone_dark"
+      },
+      {
+       "GridX": 2,
+       "GridY": 4,
+       "TypeName": "gravestone_dark"
+      }
+     ],
+     "itemKeys": [
+      "GridX",
+      "GridY",
+      "TypeName"
+     ],
+     "key": "ForceSpawnData",
+     "label": "ForceSpawnData",
+     "type": "array"
+    }
+   ],
+   "group": "其他",
+   "id": "m022",
+   "kind": "setting",
+   "nameZh": "障碍物",
+   "objclass": "GravestoneProperties",
+   "objdata": {
+    "ForceSpawnData": [
+     {
+      "GridX": 4,
+      "GridY": 0,
+      "TypeName": "gravestone_dark"
+     },
+     {
+      "GridX": 5,
+      "GridY": 1,
+      "TypeName": "gravestone_dark"
+     },
+     {
+      "GridX": 2,
+      "GridY": 1,
+      "TypeName": "gravestone_dark"
+     },
+     {
+      "GridX": 3,
+      "GridY": 2,
+      "TypeName": "gravestone_dark"
+     },
+     {
+      "GridX": 3,
+      "GridY": 3,
+      "TypeName": "gravestonePlantfoodOnDestruction"
+     },
+     {
+      "GridX": 4,
+      "GridY": 4,
+      "TypeName": "gravestone_dark"
+     },
+     {
+      "GridX": 2,
+      "GridY": 4,
+      "TypeName": "gravestone_dark"
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "ZombiePotions@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m023",
+   "kind": "mode",
+   "nameZh": "僵尸药水"
+  },
+  {
+   "aliases": [
+    "ZombiePotions"
+   ],
+   "fields": [
+    {
+     "default": 10,
+     "key": "InitialPotionCount",
+     "label": "初始药水数",
+     "type": "number"
+    },
+    {
+     "default": 60,
+     "key": "MaxPotionCount",
+     "label": "药水上限",
+     "type": "number"
+    },
+    {
+     "default": {
+      "Max": 16,
+      "Min": 12
+     },
+     "key": "PotionSpawnTimer",
+     "label": "药水生成间隔",
+     "type": "object"
+    },
+    {
+     "default": [
+      "zombiepotion_speed",
+      "zombiepotion_toughness"
+     ],
+     "key": "PotionTypes",
+     "label": "药水类型",
+     "type": "array"
+    }
+   ],
+   "group": "僵尸与药水",
+   "id": "m024",
+   "kind": "setting",
+   "nameZh": "僵尸药水",
+   "objclass": "ZombiePotionModuleProperties",
+   "objdata": {
+    "InitialPotionCount": 10,
+    "MaxPotionCount": 60,
+    "PotionSpawnTimer": {
+     "Max": 16,
+     "Min": 12
+    },
+    "PotionTypes": [
+     "zombiepotion_speed",
+     "zombiepotion_toughness"
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "ZombossBattle@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m025",
+   "kind": "mode",
+   "nameZh": "僵王"
+  },
+  {
+   "aliases": [
+    "ZombossBattle"
+   ],
+   "fields": [
+    {
+     "default": 3,
+     "key": "ReservedColumnCount",
+     "label": "ReservedColumnCount",
+     "type": "number"
+    },
+    {
+     "default": 5,
+     "key": "ZombossDeathColumn",
+     "label": "ZombossDeathColumn",
+     "type": "number"
+    },
+    {
+     "default": 3,
+     "key": "ZombossDeathRow",
+     "label": "ZombossDeathRow",
+     "type": "number"
+    },
+    {
+     "default": "zombossmech_dark",
+     "key": "ZombossMechType",
+     "label": "ZombossMechType",
+     "type": "string"
+    },
+    {
+     "default": {
+      "mX": 5,
+      "mY": 3
+     },
+     "key": "ZombossSpawnGridPosition",
+     "label": "ZombossSpawnGridPosition",
+     "type": "object"
+    }
+   ],
+   "group": "其他",
+   "id": "m026",
+   "kind": "setting",
+   "nameZh": "僵王",
+   "objclass": "ZombossBattleModuleProperties",
+   "objdata": {
+    "ReservedColumnCount": 3,
+    "ZombossDeathColumn": 5,
+    "ZombossDeathRow": 3,
+    "ZombossMechType": "zombossmech_dark",
+    "ZombossSpawnGridPosition": {
+     "mX": 5,
+     "mY": 3
+    }
+   }
+  },
+  {
+   "aliases": [
+    "Tide@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m027",
+   "kind": "mode",
+   "nameZh": "潮汐"
+  },
+  {
+   "aliases": [
+    "Tide"
+   ],
+   "fields": [
+    {
+     "default": 5,
+     "key": "StartingWaveLocation",
+     "label": "StartingWaveLocation",
+     "type": "number"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m028",
+   "kind": "setting",
+   "nameZh": "潮汐",
+   "objclass": "TideProperties",
+   "objdata": {
+    "StartingWaveLocation": 5
+   }
+  },
+  {
+   "aliases": [
+    "BowlingBulbMinigame@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m029",
+   "kind": "mode",
+   "nameZh": "保龄球"
+  },
+  {
+   "aliases": [
+    "ChallengeModule@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m030",
+   "kind": "mode",
+   "nameZh": "阳光限制"
+  },
+  {
+   "aliases": [
+    "ChallengeModule"
+   ],
+   "fields": [
+    {
+     "default": [
+      [
+       "RTID(SunUsed@CurrentLevel)"
+      ]
+     ],
+     "key": "Challenges",
+     "label": "Challenges",
+     "type": "array"
+    },
+    {
+     "default": true,
+     "key": "ChallengesAlwaysAvailable",
+     "label": "ChallengesAlwaysAvailable",
+     "type": "boolean"
+    }
+   ],
+   "group": "挑战与目标",
+   "id": "m031",
+   "kind": "setting",
+   "nameZh": "阳光限制",
+   "objclass": "StarChallengeModuleProperties",
+   "objdata": {
+    "Challenges": [
+     [
+      "RTID(SunUsed@CurrentLevel)"
+     ]
+    ],
+    "ChallengesAlwaysAvailable": true
+   }
+  },
+  {
+   "aliases": [
+    "SimultaneousPlants@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m032",
+   "kind": "mode",
+   "nameZh": "植物数量限制"
+  },
+  {
+   "aliases": [
+    "SimultaneousPlants"
+   ],
+   "fields": [
+    {
+     "default": 15,
+     "key": "MaximumPlants",
+     "label": "植物上限",
+     "type": "number"
+    }
+   ],
+   "group": "挑战与目标",
+   "id": "m033",
+   "kind": "setting",
+   "nameZh": "植物数量限制",
+   "objclass": "StarChallengeSimultaneousPlantsProps",
+   "objdata": {
+    "MaximumPlants": 15
+   }
+  },
+  {
+   "aliases": [
+    "SeedBank@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m034",
+   "kind": "mode",
+   "nameZh": "固定植物"
+  },
+  {
+   "aliases": [
+    "SeedBank"
+   ],
+   "fields": [
+    {
+     "default": [
+      {
+       "Level": -1,
+       "PlantType": "sunflower"
+      },
+      {
+       "Level": -1,
+       "PlantType": "twinsunflower"
+      },
+      {
+       "Level": -1,
+       "PlantType": "wallnut"
+      },
+      {
+       "Level": -1,
+       "PlantType": "potatomine"
+      },
+      {
+       "Level": -1,
+       "PlantType": "peashooter"
+      },
+      {
+       "Level": -1,
+       "PlantType": "bloomerang"
+      }
+     ],
+     "itemKeys": [
+      "Level",
+      "PlantType"
+     ],
+     "key": "PresetPlantList",
+     "label": "PresetPlantList",
+     "type": "array"
+    },
+    {
+     "default": "preset",
+     "key": "SelectionMethod",
+     "label": "SelectionMethod",
+     "type": "string"
+    }
+   ],
+   "group": "卡槽与植物",
+   "id": "m035",
+   "kind": "setting",
+   "nameZh": "固定植物",
+   "objclass": "SeedBankProperties",
+   "objdata": {
+    "PresetPlantList": [
+     {
+      "Level": -1,
+      "PlantType": "sunflower"
+     },
+     {
+      "Level": -1,
+      "PlantType": "twinsunflower"
+     },
+     {
+      "Level": -1,
+      "PlantType": "wallnut"
+     },
+     {
+      "Level": -1,
+      "PlantType": "potatomine"
+     },
+     {
+      "Level": -1,
+      "PlantType": "peashooter"
+     },
+     {
+      "Level": -1,
+      "PlantType": "bloomerang"
+     }
+    ],
+    "SelectionMethod": "preset"
+   }
+  },
+  {
+   "aliases": [
+    "ProtectThePlant@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m036",
+   "kind": "mode",
+   "nameZh": "保护植物"
+  },
+  {
+   "aliases": [
+    "ProtectThePlant"
+   ],
+   "fields": [
+    {
+     "default": 2,
+     "key": "MustProtectCount",
+     "label": "保护数量",
+     "type": "number"
+    },
+    {
+     "default": [
+      {
+       "GridX": 4,
+       "GridY": 1,
+       "PlantType": "bonkchoy"
+      },
+      {
+       "GridX": 4,
+       "GridY": 3,
+       "PlantType": "bonkchoy"
+      }
+     ],
+     "itemKeys": [
+      "GridX",
+      "GridY",
+      "PlantType"
+     ],
+     "key": "Plants",
+     "label": "植物",
+     "type": "array"
+    }
+   ],
+   "group": "挑战与目标",
+   "id": "m037",
+   "kind": "setting",
+   "nameZh": "保护植物",
+   "objclass": "ProtectThePlantChallengeProperties",
+   "objdata": {
+    "MustProtectCount": 2,
+    "Plants": [
+     {
+      "GridX": 4,
+      "GridY": 1,
+      "PlantType": "bonkchoy"
+     },
+     {
+      "GridX": 4,
+      "GridY": 3,
+      "PlantType": "bonkchoy"
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "LastStand@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m038",
+   "kind": "mode",
+   "nameZh": "坚不可摧"
+  },
+  {
+   "aliases": [
+    "LastStand"
+   ],
+   "fields": [
+    {
+     "default": 3,
+     "key": "StartingPlantfood",
+     "label": "初始能量豆",
+     "type": "number"
+    },
+    {
+     "default": 2250,
+     "key": "StartingSun",
+     "label": "初始阳光",
+     "type": "number"
+    }
+   ],
+   "group": "关卡与舞台",
+   "id": "m039",
+   "kind": "setting",
+   "nameZh": "坚不可摧",
+   "objclass": "LastStandMinigameProperties",
+   "objdata": {
+    "StartingPlantfood": 3,
+    "StartingSun": 2250
+   }
+  },
+  {
+   "aliases": [
+    "ChallengeModule@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m040",
+   "kind": "mode",
+   "nameZh": "限时击杀僵尸"
+  },
+  {
+   "aliases": [
+    "ChallengeModule"
+   ],
+   "fields": [
+    {
+     "default": [
+      [
+       "RTID(KillZombies@CurrentLevel)"
+      ]
+     ],
+     "key": "Challenges",
+     "label": "Challenges",
+     "type": "array"
+    },
+    {
+     "default": true,
+     "key": "ChallengesAlwaysAvailable",
+     "label": "ChallengesAlwaysAvailable",
+     "type": "boolean"
+    }
+   ],
+   "group": "挑战与目标",
+   "id": "m041",
+   "kind": "setting",
+   "nameZh": "限时击杀僵尸",
+   "objclass": "StarChallengeModuleProperties",
+   "objdata": {
+    "Challenges": [
+     [
+      "RTID(KillZombies@CurrentLevel)"
+     ]
+    ],
+    "ChallengesAlwaysAvailable": true
+   }
+  },
+  {
+   "aliases": [
+    "CamelMinigame@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m042",
+   "kind": "mode",
+   "nameZh": "骆驼牌"
+  },
+  {
+   "aliases": [
+    "CamelMinigame"
+   ],
+   "fields": [
+    {
+     "default": 0,
+     "key": "# Delay time between adjacent camels when a chain rises from the ground",
+     "label": "# Delay time between adjacent camels when a chain rises from the ground",
+     "type": "number"
+    },
+    {
+     "default": 50,
+     "key": "AdditionalXBufferBetweenChains",
+     "label": "AdditionalXBufferBetweenChains",
+     "type": "number"
+    },
+    {
+     "default": 0.33,
+     "key": "CamelSegmentRiseStagger",
+     "label": "CamelSegmentRiseStagger",
+     "type": "number"
+    },
+    {
+     "default": 0,
+     "key": "CardMatchTime",
+     "label": "CardMatchTime",
+     "type": "number"
+    },
+    {
+     "default": 0.5,
+     "key": "CardMatchingTime",
+     "label": "CardMatchingTime",
+     "type": "number"
+    },
+    {
+     "default": 1.5,
+     "key": "CardNoMatchTime",
+     "label": "CardNoMatchTime",
+     "type": "number"
+    },
+    {
+     "default": 4,
+     "key": "CardTypesUsed",
+     "label": "CardTypesUsed",
+     "type": "number"
+    },
+    {
+     "default": 2,
+     "key": "InitialTutorialZombieRiseDelay",
+     "label": "InitialTutorialZombieRiseDelay",
+     "type": "number"
+    },
+    {
+     "default": 600,
+     "key": "MaxSpawnX",
+     "label": "MaxSpawnX",
+     "type": "number"
+    },
+    {
+     "default": 300,
+     "key": "MinSpawnXEnd",
+     "label": "MinSpawnXEnd",
+     "type": "number"
+    },
+    {
+     "default": 500,
+     "key": "MinSpawnXStart",
+     "label": "MinSpawnXStart",
+     "type": "number"
+    }
+   ],
+   "group": "关卡与舞台",
+   "id": "m043",
+   "kind": "setting",
+   "nameZh": "骆驼牌",
+   "objclass": "CamelMinigameProperties",
+   "objdata": {
+    "# Delay time between adjacent camels when a chain rises from the ground": 0,
+    "AdditionalXBufferBetweenChains": 50,
+    "CamelSegmentRiseStagger": 0.33,
+    "CardMatchTime": 0,
+    "CardMatchingTime": 0.5,
+    "CardNoMatchTime": 1.5,
+    "CardTypesUsed": 4,
+    "InitialTutorialZombieRiseDelay": 2,
+    "MaxSpawnX": 600,
+    "MinSpawnXEnd": 300,
+    "MinSpawnXStart": 500
+   }
+  },
+  {
+   "aliases": [
+    "ChallengeModule@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m044",
+   "kind": "mode",
+   "nameZh": "发霉地"
+  },
+  {
+   "aliases": [
+    "ChallengeModule"
+   ],
+   "fields": [
+    {
+     "default": [
+      [
+       "RTID(DoNotPlantBeforeLine@CurrentLevel)"
+      ]
+     ],
+     "key": "Challenges",
+     "label": "Challenges",
+     "type": "array"
+    },
+    {
+     "default": true,
+     "key": "ChallengesAlwaysAvailable",
+     "label": "ChallengesAlwaysAvailable",
+     "type": "boolean"
+    }
+   ],
+   "group": "挑战与目标",
+   "id": "m045",
+   "kind": "setting",
+   "nameZh": "发霉地",
+   "objclass": "StarChallengeModuleProperties",
+   "objdata": {
+    "Challenges": [
+     [
+      "RTID(DoNotPlantBeforeLine@CurrentLevel)"
+     ]
+    ],
+    "ChallengesAlwaysAvailable": true
+   }
+  },
+  {
+   "aliases": [
+    "ChallengeModule@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m046",
+   "kind": "mode",
+   "nameZh": "植物损失限制"
+  },
+  {
+   "aliases": [
+    "ChallengeModule"
+   ],
+   "fields": [
+    {
+     "default": [
+      [
+       "RTID(PlantsLost@CurrentLevel)"
+      ]
+     ],
+     "key": "Challenges",
+     "label": "Challenges",
+     "type": "array"
+    },
+    {
+     "default": true,
+     "key": "ChallengesAlwaysAvailable",
+     "label": "ChallengesAlwaysAvailable",
+     "type": "boolean"
+    }
+   ],
+   "group": "挑战与目标",
+   "id": "m047",
+   "kind": "setting",
+   "nameZh": "植物损失限制",
+   "objclass": "StarChallengeModuleProperties",
+   "objdata": {
+    "Challenges": [
+     [
+      "RTID(PlantsLost@CurrentLevel)"
+     ]
+    ],
+    "ChallengesAlwaysAvailable": true
+   }
+  },
+  {
+   "aliases": [
+    "FutureLinkedTileGroups@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m048",
+   "kind": "mode",
+   "nameZh": "强化砖"
+  },
+  {
+   "aliases": [
+    "FutrueLinkedTileGroups"
+   ],
+   "fields": [
+    {
+     "default": [
+      {
+       "Group": "gamma",
+       "Location": {
+        "mX": 2,
+        "mY": 0
+       },
+       "PropagationDelay": 0.25
+      },
+      {
+       "Group": "alpha",
+       "Location": {
+        "mX": 0,
+        "mY": 1
+       },
+       "PropagationDelay": 0.25
+      },
+      {
+       "Group": "alpha",
+       "Location": {
+        "mX": 6,
+        "mY": 1
+       },
+       "PropagationDelay": 0.25
+      },
+      {
+       "Group": "gamma",
+       "Location": {
+        "mX": 2,
+        "mY": 2
+       },
+       "PropagationDelay": 0.25
+      },
+      {
+       "Group": "beta",
+       "Location": {
+        "mX": 0,
+        "mY": 3
+       },
+       "PropagationDelay": 0.25
+      },
+      {
+       "Group": "beta",
+       "Location": {
+        "mX": 6,
+        "mY": 3
+       },
+       "PropagationDelay": 0.25
+      },
+      {
+       "Group": "gamma",
+       "Location": {
+        "mX": 2,
+        "mY": 4
+       },
+       "PropagationDelay": 0.25
+      }
+     ],
+     "itemKeys": [
+      "Group",
+      "Location",
+      "PropagationDelay"
+     ],
+     "key": "LinkedTiles",
+     "label": "LinkedTiles",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m049",
+   "kind": "setting",
+   "nameZh": "强化砖",
+   "objclass": "PowerTileProperties",
+   "objdata": {
+    "LinkedTiles": [
+     {
+      "Group": "gamma",
+      "Location": {
+       "mX": 2,
+       "mY": 0
+      },
+      "PropagationDelay": 0.25
+     },
+     {
+      "Group": "alpha",
+      "Location": {
+       "mX": 0,
+       "mY": 1
+      },
+      "PropagationDelay": 0.25
+     },
+     {
+      "Group": "alpha",
+      "Location": {
+       "mX": 6,
+       "mY": 1
+      },
+      "PropagationDelay": 0.25
+     },
+     {
+      "Group": "gamma",
+      "Location": {
+       "mX": 2,
+       "mY": 2
+      },
+      "PropagationDelay": 0.25
+     },
+     {
+      "Group": "beta",
+      "Location": {
+       "mX": 0,
+       "mY": 3
+      },
+      "PropagationDelay": 0.25
+     },
+     {
+      "Group": "beta",
+      "Location": {
+       "mX": 6,
+       "mY": 3
+      },
+      "PropagationDelay": 0.25
+     },
+     {
+      "Group": "gamma",
+      "Location": {
+       "mX": 2,
+       "mY": 4
+      },
+      "PropagationDelay": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "SeedBank@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m050",
+   "kind": "mode",
+   "nameZh": "禁用植物"
+  },
+  {
+   "aliases": [
+    "SeedBank"
+   ],
+   "fields": [
+    {
+     "default": [
+      "blover",
+      "powerlily",
+      "squash",
+      "torchwood",
+      "imitater",
+      "jalapeno",
+      "starfruit",
+      "chomper",
+      "homingthistle",
+      "sweetpotato",
+      "toadstool",
+      "strawburst",
+      "cactus",
+      "electricblueberry",
+      "jackolantern",
+      "grapeshot",
+      "coldsnapdragon",
+      "imitater",
+      "hypnoshroom",
+      "peanut",
+      "sapfling",
+      "ghostpepper",
+      "shrinkingviolet",
+      "firepeashooter",
+      "dandelion",
+      "armamintpeashooter",
+      "burnade",
+      "electriccurrant",
+      "lavaguava",
+      "bloominghearts",
+      "escaperoot",
+      "wasabiwhip",
+      "explodeonut",
+      "kiwibeast",
+      "applemortar",
+      "bombegranate",
+      "witchhazel",
+      "parsnip",
+      "missiletoe",
+      "hotdate",
+      "caulipower",
+      "electricpeashooter",
+      "solartomato",
+      "hollyknight",
+      "snowpea",
+      "filamint",
+      "peppermint",
+      "wintermint",
+      "enlightenmint",
+      "reinforcemint",
+      "reinforcemint",
+      "bombardmint",
+      "ailmint",
+      "enchantmint",
+      "containmint",
+      "enforcemint",
+      "armamint",
+      "concealmint",
+      "spearmint",
+      "appeasemint",
+      "shadowpeashooter",
+      "poisonpeashooter",
+      "armamintpeashooter",
+      "minipeashooter",
+      "snappea"
+     ],
+     "key": "PlantBlackList",
+     "label": "PlantBlackList",
+     "type": "array"
+    },
+    {
+     "default": "chooser",
+     "key": "SelectionMethod",
+     "label": "SelectionMethod",
+     "type": "string"
+    }
+   ],
+   "group": "卡槽与植物",
+   "id": "m051",
+   "kind": "setting",
+   "nameZh": "禁用植物",
+   "objclass": "SeedBankProperties",
+   "objdata": {
+    "PlantBlackList": [
+     "blover",
+     "powerlily",
+     "squash",
+     "torchwood",
+     "imitater",
+     "jalapeno",
+     "starfruit",
+     "chomper",
+     "homingthistle",
+     "sweetpotato",
+     "toadstool",
+     "strawburst",
+     "cactus",
+     "electricblueberry",
+     "jackolantern",
+     "grapeshot",
+     "coldsnapdragon",
+     "imitater",
+     "hypnoshroom",
+     "peanut",
+     "sapfling",
+     "ghostpepper",
+     "shrinkingviolet",
+     "firepeashooter",
+     "dandelion",
+     "armamintpeashooter",
+     "burnade",
+     "electriccurrant",
+     "lavaguava",
+     "bloominghearts",
+     "escaperoot",
+     "wasabiwhip",
+     "explodeonut",
+     "kiwibeast",
+     "applemortar",
+     "bombegranate",
+     "witchhazel",
+     "parsnip",
+     "missiletoe",
+     "hotdate",
+     "caulipower",
+     "electricpeashooter",
+     "solartomato",
+     "hollyknight",
+     "snowpea",
+     "filamint",
+     "peppermint",
+     "wintermint",
+     "enlightenmint",
+     "reinforcemint",
+     "reinforcemint",
+     "bombardmint",
+     "ailmint",
+     "enchantmint",
+     "containmint",
+     "enforcemint",
+     "armamint",
+     "concealmint",
+     "spearmint",
+     "appeasemint",
+     "shadowpeashooter",
+     "poisonpeashooter",
+     "armamintpeashooter",
+     "minipeashooter",
+     "snappea"
+    ],
+    "SelectionMethod": "chooser"
+   }
+  },
+  {
+   "aliases": [
+    "SunBombs@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m052",
+   "kind": "mode",
+   "nameZh": "阳光炸弹"
+  },
+  {
+   "aliases": [
+    "SunBombs"
+   ],
+   "fields": [
+    {
+     "default": 25,
+     "key": "PlantBombExplosionRadius",
+     "label": "PlantBombExplosionRadius",
+     "type": "number"
+    },
+    {
+     "default": 1000,
+     "key": "PlantDamage",
+     "label": "PlantDamage",
+     "type": "number"
+    },
+    {
+     "default": 80,
+     "key": "ZombieBombExplosionRadius",
+     "label": "ZombieBombExplosionRadius",
+     "type": "number"
+    },
+    {
+     "default": 500,
+     "key": "ZombieDamage",
+     "label": "ZombieDamage",
+     "type": "number"
+    }
+   ],
+   "group": "挑战与目标",
+   "id": "m053",
+   "kind": "setting",
+   "nameZh": "阳光炸弹",
+   "objclass": "SunBombChallengeProperties",
+   "objdata": {
+    "PlantBombExplosionRadius": 25,
+    "PlantDamage": 1000,
+    "ZombieBombExplosionRadius": 80,
+    "ZombieDamage": 500
+   }
+  },
+  {
+   "aliases": [
+    "SunDropper@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m054",
+   "kind": "mode",
+   "nameZh": "阳光掉落"
+  },
+  {
+   "aliases": [
+    "SunDropper"
+   ],
+   "fields": [
+    {
+     "default": 2,
+     "key": "InitialSunDropDelay",
+     "label": "InitialSunDropDelay",
+     "type": "number"
+    },
+    {
+     "default": 4,
+     "key": "SunCountdownBase",
+     "label": "SunCountdownBase",
+     "type": "number"
+    },
+    {
+     "default": 0,
+     "key": "SunCountdownIncreasePerSun",
+     "label": "SunCountdownIncreasePerSun",
+     "type": "number"
+    },
+    {
+     "default": 4,
+     "key": "SunCountdownMax",
+     "label": "SunCountdownMax",
+     "type": "number"
+    },
+    {
+     "default": 0,
+     "key": "SunCountdownRange",
+     "label": "SunCountdownRange",
+     "type": "number"
+    }
+   ],
+   "group": "卡槽与植物",
+   "id": "m055",
+   "kind": "setting",
+   "nameZh": "阳光掉落",
+   "objclass": "SunDropperProperties",
+   "objdata": {
+    "InitialSunDropDelay": 2,
+    "SunCountdownBase": 4,
+    "SunCountdownIncreasePerSun": 0,
+    "SunCountdownMax": 4,
+    "SunCountdownRange": 0
+   }
+  },
+  {
+   "aliases": [
+    "ConveyorBelt@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m056",
+   "kind": "mode",
+   "nameZh": "传送带"
+  },
+  {
+   "aliases": [
+    "ConveyorBelt"
+   ],
+   "fields": [
+    {
+     "default": [
+      {
+       "Delay": 2,
+       "MaxPackets": 0
+      },
+      {
+       "Delay": 3,
+       "MaxPackets": 2
+      },
+      {
+       "Delay": 5,
+       "MaxPackets": 4
+      },
+      {
+       "Delay": 8,
+       "MaxPackets": 8
+      }
+     ],
+     "itemKeys": [
+      "Delay",
+      "MaxPackets"
+     ],
+     "key": "DropDelayConditions",
+     "label": "DropDelayConditions",
+     "type": "array"
+    },
+    {
+     "default": [
+      {
+       "ForceBoosted": true,
+       "MaxCount": 6,
+       "MaxWeightFactor": 0.0,
+       "MinCount": 3,
+       "MinWeightFactor": 2.5,
+       "PlantType": "lilypad",
+       "Weight": 10
+      },
+      {
+       "MaxCount": 4,
+       "MaxWeightFactor": 0,
+       "MinCount": 2,
+       "MinWeightFactor": 3,
+       "PlantType": "tanglekelp",
+       "Weight": 10
+      },
+      {
+       "MaxCount": 8,
+       "MaxWeightFactor": 0,
+       "MinCount": 5,
+       "MinWeightFactor": 3,
+       "PlantType": "bowlingbulb",
+       "Weight": 8
+      },
+      {
+       "MaxCount": 10,
+       "MaxWeightFactor": 0.1,
+       "MinCount": 5,
+       "MinWeightFactor": 2,
+       "PlantType": "guacodile",
+       "Weight": 10
+      },
+      {
+       "MaxCount": 5,
+       "MaxWeightFactor": 0,
+       "PlantType": "homingthistle",
+       "Weight": 15
+      },
+      {
+       "MaxCount": 2,
+       "MaxWeightFactor": 0,
+       "MinCount": 1,
+       "MinWeightFactor": 3,
+       "PlantType": "banana",
+       "Weight": 20
+      }
+     ],
+     "itemKeys": [
+      "ForceBoosted",
+      "MaxCount",
+      "MaxWeightFactor",
+      "MinCount",
+      "MinWeightFactor",
+      "PlantType",
+      "Weight"
+     ],
+     "key": "InitialPlantList",
+     "label": "InitialPlantList",
+     "type": "array"
+    },
+    {
+     "default": [
+      {
+       "MaxPackets": 0,
+       "Speed": 100
+      }
+     ],
+     "itemKeys": [
+      "MaxPackets",
+      "Speed"
+     ],
+     "key": "SpeedConditions",
+     "label": "SpeedConditions",
+     "type": "array"
+    }
+   ],
+   "group": "卡槽与植物",
+   "id": "m057",
+   "kind": "setting",
+   "nameZh": "传送带",
+   "objclass": "ConveyorSeedBankProperties",
+   "objdata": {
+    "DropDelayConditions": [
+     {
+      "Delay": 2,
+      "MaxPackets": 0
+     },
+     {
+      "Delay": 3,
+      "MaxPackets": 2
+     },
+     {
+      "Delay": 5,
+      "MaxPackets": 4
+     },
+     {
+      "Delay": 8,
+      "MaxPackets": 8
+     }
+    ],
+    "InitialPlantList": [
+     {
+      "ForceBoosted": true,
+      "MaxCount": 6,
+      "MaxWeightFactor": 0.0,
+      "MinCount": 3,
+      "MinWeightFactor": 2.5,
+      "PlantType": "lilypad",
+      "Weight": 10
+     },
+     {
+      "MaxCount": 4,
+      "MaxWeightFactor": 0,
+      "MinCount": 2,
+      "MinWeightFactor": 3,
+      "PlantType": "tanglekelp",
+      "Weight": 10
+     },
+     {
+      "MaxCount": 8,
+      "MaxWeightFactor": 0,
+      "MinCount": 5,
+      "MinWeightFactor": 3,
+      "PlantType": "bowlingbulb",
+      "Weight": 8
+     },
+     {
+      "MaxCount": 10,
+      "MaxWeightFactor": 0.1,
+      "MinCount": 5,
+      "MinWeightFactor": 2,
+      "PlantType": "guacodile",
+      "Weight": 10
+     },
+     {
+      "MaxCount": 5,
+      "MaxWeightFactor": 0,
+      "PlantType": "homingthistle",
+      "Weight": 15
+     },
+     {
+      "MaxCount": 2,
+      "MaxWeightFactor": 0,
+      "MinCount": 1,
+      "MinWeightFactor": 3,
+      "PlantType": "banana",
+      "Weight": 20
+     }
+    ],
+    "SpeedConditions": [
+     {
+      "MaxPackets": 0,
+      "Speed": 100
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "PiratePlanks@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m058",
+   "kind": "mode",
+   "nameZh": "甲板"
+  },
+  {
+   "aliases": [
+    "PiratePlanks"
+   ],
+   "fields": [
+    {
+     "default": [
+      0,
+      1,
+      3,
+      4
+     ],
+     "key": "PlankRows",
+     "label": "甲板行",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m059",
+   "kind": "setting",
+   "nameZh": "甲板",
+   "objclass": "PiratePlankProperties",
+   "objdata": {
+    "PlankRows": [
+     0,
+     1,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "Wave1"
+   ],
+   "fields": [
+    {
+     "default": [
+      "jam_pop"
+     ],
+     "key": "NotificationEvents",
+     "label": "NotificationEvents",
+     "type": "array"
+    },
+    {
+     "default": [
+      {
+       "Type": "RTID(eighties_punk@ZombieTypes)"
+      }
+     ],
+     "itemKeys": [
+      "Type"
+     ],
+     "key": "Zombies",
+     "label": "僵尸",
+     "type": "array"
+    }
+   ],
+   "group": "波次事件",
+   "id": "m060",
+   "kind": "setting",
+   "nameZh": "音乐",
+   "objclass": "SpawnZombiesJitteredWaveActionProps",
+   "objdata": {
+    "NotificationEvents": [
+     "jam_pop"
+    ],
+    "Zombies": [
+     {
+      "Type": "RTID(eighties_punk@ZombieTypes)"
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "Message1"
+   ],
+   "fields": [
+    {
+     "default": 9,
+     "key": "ColumnEnd",
+     "label": "结束列",
+     "type": "number"
+    },
+    {
+     "default": 8,
+     "key": "ColumnStart",
+     "label": "起始列",
+     "type": "number"
+    },
+    {
+     "default": 0,
+     "key": "GroupSize",
+     "label": "每组数量",
+     "type": "number"
+    },
+    {
+     "default": 0.5,
+     "key": "TimeBeforeFullSpawn",
+     "label": "完全出现前时间",
+     "type": "number"
+    },
+    {
+     "default": 0.25,
+     "key": "TimeBetweenGroups",
+     "label": "组间间隔(秒)",
+     "type": "number"
+    },
+    {
+     "default": "Yourself: How brave the grass is",
+     "key": "WaveStartMessage",
+     "label": "波次提示语",
+     "type": "string"
+    },
+    {
+     "default": 0,
+     "key": "ZombieCount",
+     "label": "僵尸数量",
+     "type": "number"
+    },
+    {
+     "default": "ra",
+     "key": "ZombieName",
+     "label": "僵尸代号",
+     "type": "string"
+    }
+   ],
+   "group": "波次事件",
+   "id": "m061",
+   "kind": "setting",
+   "nameZh": "信息",
+   "objclass": "BeachStageEventZombieSpawnerProps",
+   "objdata": {
+    "ColumnEnd": 9,
+    "ColumnStart": 8,
+    "GroupSize": 0,
+    "TimeBeforeFullSpawn": 0.5,
+    "TimeBetweenGroups": 0.25,
+    "WaveStartMessage": "Yourself: How brave the grass is",
+    "ZombieCount": 0,
+    "ZombieName": "ra"
+   }
+  },
+  {
+   "aliases": [
+    "GridItems@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m062",
+   "kind": "mode",
+   "nameZh": "黑暗"
+  },
+  {
+   "aliases": [
+    "GridItems"
+   ],
+   "fields": [
+    {
+     "default": [
+      {
+       "GridX": 6,
+       "GridY": 6,
+       "TypeName": "railcart_cowboy"
+      },
+      {
+       "GridX": 6,
+       "GridY": 7,
+       "TypeName": "railcart_cowboy"
+      },
+      {
+       "GridX": 6,
+       "GridY": 8,
+       "TypeName": "railcart_cowboy"
+      },
+      {
+       "GridX": 6,
+       "GridY": 9,
+       "TypeName": "railcart_cowboy"
+      },
+      {
+       "GridX": 6,
+       "GridY": 10,
+       "TypeName": "railcart_cowboy"
+      },
+      {
+       "GridX": 6,
+       "GridY": 11,
+       "TypeName": "railcart_cowboy"
+      },
+      {
+       "GridX": 19,
+       "GridY": 2,
+       "TypeName": "holoshield"
+      },
+      {
+       "GridX": 40,
+       "GridY": 2,
+       "TypeName": "crater"
+      }
+     ],
+     "itemKeys": [
+      "GridX",
+      "GridY",
+      "TypeName"
+     ],
+     "key": "InitialGridItemPlacements",
+     "label": "InitialGridItemPlacements",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m063",
+   "kind": "setting",
+   "nameZh": "黑暗",
+   "objclass": "InitialGridItemProperties",
+   "objdata": {
+    "InitialGridItemPlacements": [
+     {
+      "GridX": 6,
+      "GridY": 6,
+      "TypeName": "railcart_cowboy"
+     },
+     {
+      "GridX": 6,
+      "GridY": 7,
+      "TypeName": "railcart_cowboy"
+     },
+     {
+      "GridX": 6,
+      "GridY": 8,
+      "TypeName": "railcart_cowboy"
+     },
+     {
+      "GridX": 6,
+      "GridY": 9,
+      "TypeName": "railcart_cowboy"
+     },
+     {
+      "GridX": 6,
+      "GridY": 10,
+      "TypeName": "railcart_cowboy"
+     },
+     {
+      "GridX": 6,
+      "GridY": 11,
+      "TypeName": "railcart_cowboy"
+     },
+     {
+      "GridX": 19,
+      "GridY": 2,
+      "TypeName": "holoshield"
+     },
+     {
+      "GridX": 40,
+      "GridY": 2,
+      "TypeName": "crater"
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "BeachMowers@LevelModules"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m064",
+   "kind": "mode",
+   "nameZh": "关卡名"
+  },
+  {
+   "aliases": [
+    "BeachMowers@LevelModules"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m065",
+   "kind": "mode",
+   "nameZh": "小推车"
+  },
+  {
+   "aliases": [
+    "Wave1@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m066",
+   "kind": "mode",
+   "nameZh": "钻莲叶"
+  },
+  {
+   "aliases": [
+    "Grid"
+   ],
+   "fields": [
+    {
+     "default": [
+      {
+       "Count": 5,
+       "Type": "RTID(lilypad@GridItemTypes)"
+      }
+     ],
+     "itemKeys": [
+      "Count",
+      "Type"
+     ],
+     "key": "GravestonePool",
+     "label": "障碍物池",
+     "type": "array"
+    },
+    {
+     "default": "",
+     "key": "SpawnEffectAnimID",
+     "label": "出现动画",
+     "type": "string"
+    },
+    {
+     "default": [
+      {
+       "mX": 6,
+       "mY": 0
+      },
+      {
+       "mX": 6,
+       "mY": 1
+      },
+      {
+       "mX": 6,
+       "mY": 2
+      },
+      {
+       "mX": 6,
+       "mY": 3
+      },
+      {
+       "mX": 6,
+       "mY": 4
+      }
+     ],
+     "itemKeys": [
+      "mX",
+      "mY"
+     ],
+     "key": "SpawnPositionsPool",
+     "label": "生成位置",
+     "type": "array"
+    },
+    {
+     "default": "",
+     "key": "SpawnSoundID",
+     "label": "出现音效",
+     "type": "string"
+    }
+   ],
+   "group": "波次事件",
+   "id": "m067",
+   "kind": "setting",
+   "nameZh": "钻莲叶",
+   "objclass": "SpawnGravestonesWaveActionProps",
+   "objdata": {
+    "GravestonePool": [
+     {
+      "Count": 5,
+      "Type": "RTID(lilypad@GridItemTypes)"
+     }
+    ],
+    "SpawnEffectAnimID": "",
+    "SpawnPositionsPool": [
+     {
+      "mX": 6,
+      "mY": 0
+     },
+     {
+      "mX": 6,
+      "mY": 1
+     },
+     {
+      "mX": 6,
+      "mY": 2
+     },
+     {
+      "mX": 6,
+      "mY": 3
+     },
+     {
+      "mX": 6,
+      "mY": 4
+     }
+    ],
+    "SpawnSoundID": ""
+   }
+  },
+  {
+   "aliases": [
+    "Wave1@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m068",
+   "kind": "mode",
+   "nameZh": "时空裂缝"
+  },
+  {
+   "aliases": [
+    "Wave1PortalsEvent0"
+   ],
+   "fields": [
+    {
+     "default": "5",
+     "key": "PortalColumn",
+     "label": "传送门列",
+     "type": "string"
+    },
+    {
+     "default": 1,
+     "key": "PortalRow",
+     "label": "传送门行",
+     "type": "number"
+    },
+    {
+     "default": "pirate",
+     "key": "PortalType",
+     "label": "传送门类型",
+     "type": "string"
+    },
+    {
+     "default": "",
+     "key": "SpawnEffectAnimID",
+     "label": "出现动画",
+     "type": "string"
+    },
+    {
+     "default": "",
+     "key": "SpawnSoundID",
+     "label": "出现音效",
+     "type": "string"
+    }
+   ],
+   "group": "波次事件",
+   "id": "m069",
+   "kind": "setting",
+   "nameZh": "时空裂缝",
+   "objclass": "SpawnModernPortalsWaveActionProps",
+   "objdata": {
+    "PortalColumn": "5",
+    "PortalRow": 1,
+    "PortalType": "pirate",
+    "SpawnEffectAnimID": "",
+    "SpawnSoundID": ""
+   }
+  },
+  {
+   "aliases": [
+    "Wave1@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m070",
+   "kind": "mode",
+   "nameZh": "莲叶钻僵尸"
+  },
+  {
+   "aliases": [
+    "HelpfulSpawn"
+   ],
+   "fields": [
+    {
+     "default": "0",
+     "key": "AdditionalPlantfood",
+     "label": "额外能量豆",
+     "type": "string"
+    },
+    {
+     "default": [
+      "RTID(lilypad@GridItemTypes)"
+     ],
+     "key": "GridTypes",
+     "label": "GridTypes",
+     "type": "array"
+    },
+    {
+     "default": true,
+     "key": "SuppressActionIfNoGridItemsFound",
+     "label": "SuppressActionIfNoGridItemsFound",
+     "type": "boolean"
+    },
+    {
+     "default": "Kill them or you will die!",
+     "key": "WaveStartMessage",
+     "label": "波次提示语",
+     "type": "string"
+    },
+    {
+     "default": "1",
+     "key": "ZombieSpawnWaitTime",
+     "label": "僵尸出现等待",
+     "type": "string"
+    },
+    {
+     "default": [
+      {
+       "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+      },
+      {
+       "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+      },
+      {
+       "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+      },
+      {
+       "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+      },
+      {
+       "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+      }
+     ],
+     "itemKeys": [
+      "Type"
+     ],
+     "key": "Zombies",
+     "label": "僵尸",
+     "type": "array"
+    }
+   ],
+   "group": "波次事件",
+   "id": "m071",
+   "kind": "setting",
+   "nameZh": "莲叶钻僵尸",
+   "objclass": "SpawnZombiesFromGridItemSpawnerProps",
+   "objdata": {
+    "AdditionalPlantfood": "0",
+    "GridTypes": [
+     "RTID(lilypad@GridItemTypes)"
+    ],
+    "SuppressActionIfNoGridItemsFound": true,
+    "WaveStartMessage": "Kill them or you will die!",
+    "ZombieSpawnWaitTime": "1",
+    "Zombies": [
+     {
+      "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+     },
+     {
+      "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+     },
+     {
+      "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+     },
+     {
+      "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+     },
+     {
+      "Type": "RTID(lostcity_crystalskull@ZombieTypes)"
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "Wave1@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m072",
+   "kind": "mode",
+   "nameZh": "放植物钻僵尸"
+  },
+  {
+   "aliases": [
+    "Grid4"
+   ],
+   "fields": [
+    {
+     "default": [
+      {
+       "Count": 5,
+       "Type": "RTID(lilypad@GridItemTypes)"
+      }
+     ],
+     "itemKeys": [
+      "Count",
+      "Type"
+     ],
+     "key": "GravestonePool",
+     "label": "障碍物池",
+     "type": "array"
+    },
+    {
+     "default": "",
+     "key": "SpawnEffectAnimID",
+     "label": "出现动画",
+     "type": "string"
+    },
+    {
+     "default": [
+      {
+       "mX": 2,
+       "mY": 0
+      },
+      {
+       "mX": 2,
+       "mY": 1
+      },
+      {
+       "mX": 2,
+       "mY": 2
+      },
+      {
+       "mX": 2,
+       "mY": 3
+      },
+      {
+       "mX": 2,
+       "mY": 4
+      }
+     ],
+     "itemKeys": [
+      "mX",
+      "mY"
+     ],
+     "key": "SpawnPositionsPool",
+     "label": "生成位置",
+     "type": "array"
+    },
+    {
+     "default": "",
+     "key": "SpawnSoundID",
+     "label": "出现音效",
+     "type": "string"
+    }
+   ],
+   "group": "波次事件",
+   "id": "m073",
+   "kind": "setting",
+   "nameZh": "放植物钻僵尸",
+   "objclass": "SpawnGravestonesWaveActionProps",
+   "objdata": {
+    "GravestonePool": [
+     {
+      "Count": 5,
+      "Type": "RTID(lilypad@GridItemTypes)"
+     }
+    ],
+    "SpawnEffectAnimID": "",
+    "SpawnPositionsPool": [
+     {
+      "mX": 2,
+      "mY": 0
+     },
+     {
+      "mX": 2,
+      "mY": 1
+     },
+     {
+      "mX": 2,
+      "mY": 2
+     },
+     {
+      "mX": 2,
+      "mY": 3
+     },
+     {
+      "mX": 2,
+      "mY": 4
+     }
+    ],
+    "SpawnSoundID": ""
+   }
+  },
+  {
+   "aliases": [
+    "SaveMowers@LevelModules"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m074",
+   "kind": "mode",
+   "nameZh": "保护小推车"
+  },
+  {
+   "aliases": [
+    "CannonMinigame@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m075",
+   "kind": "mode",
+   "nameZh": "打炮"
+  },
+  {
+   "aliases": [
+    "SunProduced"
+   ],
+   "fields": [
+    {
+     "default": 66666666666666,
+     "key": "TargetSun",
+     "label": "目标阳光",
+     "type": "number"
+    }
+   ],
+   "group": "挑战与目标",
+   "id": "m076",
+   "kind": "setting",
+   "nameZh": "生产阳光",
+   "objclass": "StarChallengeSunProducedProps",
+   "objdata": {
+    "TargetSun": 66666666666666
+   }
+  },
+  {
+   "aliases": [
+    "ZombossIntro@LevelModules"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m077",
+   "kind": "mode",
+   "nameZh": "多个僵王"
+  },
+  {
+   "aliases": [
+    "ZombossBattle"
+   ],
+   "fields": [
+    {
+     "default": 3,
+     "key": "ReservedColumnCount",
+     "label": "ReservedColumnCount",
+     "type": "number"
+    },
+    {
+     "default": 5,
+     "key": "ZombossDeathColumn",
+     "label": "ZombossDeathColumn",
+     "type": "number"
+    },
+    {
+     "default": 3,
+     "key": "ZombossDeathRow",
+     "label": "ZombossDeathRow",
+     "type": "number"
+    },
+    {
+     "default": "zombossmech_beach",
+     "key": "ZombossMechType",
+     "label": "ZombossMechType",
+     "type": "string"
+    },
+    {
+     "default": {
+      "mX": 5,
+      "mY": 3
+     },
+     "key": "ZombossSpawnGridPosition",
+     "label": "ZombossSpawnGridPosition",
+     "type": "object"
+    }
+   ],
+   "group": "其他",
+   "id": "m078",
+   "kind": "setting",
+   "nameZh": "多个僵王",
+   "objclass": "ZombossBattleModuleProperties",
+   "objdata": {
+    "ReservedColumnCount": 3,
+    "ZombossDeathColumn": 5,
+    "ZombossDeathRow": 3,
+    "ZombossMechType": "zombossmech_beach",
+    "ZombossSpawnGridPosition": {
+     "mX": 5,
+     "mY": 3
+    }
+   }
+  },
+  {
+   "aliases": [
+    "Wave1@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m079",
+   "kind": "mode",
+   "nameZh": "落僵尸"
+  },
+  {
+   "aliases": [
+    "Wave1JetpackSpawnEvent0"
+   ],
+   "fields": [
+    {
+     "default": 7,
+     "key": "ColumnEnd",
+     "label": "结束列",
+     "type": "number"
+    },
+    {
+     "default": 3,
+     "key": "ColumnStart",
+     "label": "起始列",
+     "type": "number"
+    },
+    {
+     "default": "[WARNING_JETPACKRAIN]",
+     "key": "WaveStartMessage",
+     "label": "波次提示语",
+     "type": "string"
+    },
+    {
+     "default": [
+      {
+       "Type": "RTID(futrue_jetpack@ZombieTypes)"
+      },
+      {
+       "Type": "RTID(futrue_jetpack@ZombieTypes)"
+      },
+      {
+       "Type": "RTID(futrue_jetpack@ZombieTypes)"
+      },
+      {
+       "Type": "RTID(futrue_jetpack@ZombieTypes)"
+      }
+     ],
+     "itemKeys": [
+      "Type"
+     ],
+     "key": "Zombies",
+     "label": "僵尸",
+     "type": "array"
+    }
+   ],
+   "group": "波次事件",
+   "id": "m080",
+   "kind": "setting",
+   "nameZh": "落僵尸",
+   "objclass": "SpawnZombiesFromGroundSpawnerProps",
+   "objdata": {
+    "ColumnEnd": 7,
+    "ColumnStart": 3,
+    "WaveStartMessage": "[WARNING_JETPACKRAIN]",
+    "Zombies": [
+     {
+      "Type": "RTID(futrue_jetpack@ZombieTypes)"
+     },
+     {
+      "Type": "RTID(futrue_jetpack@ZombieTypes)"
+     },
+     {
+      "Type": "RTID(futrue_jetpack@ZombieTypes)"
+     },
+     {
+      "Type": "RTID(futrue_jetpack@ZombieTypes)"
+     }
+    ]
+   }
+  },
+  {
+   "aliases": [
+    "Wave1@CurrentLevel"
+   ],
+   "arrays": [],
+   "fields": [],
+   "group": "关卡模式",
+   "id": "m081",
+   "kind": "mode",
+   "nameZh": "自定义药水"
+  },
+  {
+   "aliases": [
+    "zombiepotion_icecubed"
+   ],
+   "fields": [
+    {
+     "default": "zombiepotion_icecubed",
+     "key": "TypeName",
+     "label": "TypeName",
+     "type": "string"
+    },
+    {
+     "default": "GridItemZombiePotion",
+     "key": "GridItemClass",
+     "label": "GridItemClass",
+     "type": "string"
+    },
+    {
+     "default": "RTID(ZombiePotionIceCubedDefault@CurrentLevel)",
+     "key": "Properties",
+     "label": "Properties",
+     "type": "string"
+    },
+    {
+     "default": [
+      "FrostbiteIceBlockZombieGroup",
+      "GridItemZombiePotion"
+     ],
+     "key": "ResourceGroups",
+     "label": "ResourceGroups",
+     "type": "array"
+    },
+    {
+     "default": [
+      "GridItemZombiePotionAudio"
+     ],
+     "key": "AudioGroups",
+     "label": "AudioGroups",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m082",
+   "kind": "setting",
+   "nameZh": "自定义药水（冰块）",
+   "objclass": "GridItemType",
+   "objdata": {
+    "AudioGroups": [
+     "GridItemZombiePotionAudio"
+    ],
+    "GridItemClass": "GridItemZombiePotion",
+    "Properties": "RTID(ZombiePotionIceCubedDefault@CurrentLevel)",
+    "ResourceGroups": [
+     "FrostbiteIceBlockZombieGroup",
+     "GridItemZombiePotion"
+    ],
+    "TypeName": "zombiepotion_icecubed"
+   }
+  },
+  {
+   "aliases": [
+    "zombiepotion_bleeding"
+   ],
+   "fields": [
+    {
+     "default": "zombiepotion_bleeding",
+     "key": "TypeName",
+     "label": "TypeName",
+     "type": "string"
+    },
+    {
+     "default": "GridItemZombiePotion",
+     "key": "GridItemClass",
+     "label": "GridItemClass",
+     "type": "string"
+    },
+    {
+     "default": "RTID(ZombiePotionBleedingDefault@CurrentLevel)",
+     "key": "Properties",
+     "label": "Properties",
+     "type": "string"
+    },
+    {
+     "default": [
+      "GridItemZombiePotion"
+     ],
+     "key": "ResourceGroups",
+     "label": "ResourceGroups",
+     "type": "array"
+    },
+    {
+     "default": [
+      "GridItemZombiePotionAudio"
+     ],
+     "key": "AudioGroups",
+     "label": "AudioGroups",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m083",
+   "kind": "setting",
+   "nameZh": "自定义药水（出血）",
+   "objclass": "GridItemType",
+   "objdata": {
+    "AudioGroups": [
+     "GridItemZombiePotionAudio"
+    ],
+    "GridItemClass": "GridItemZombiePotion",
+    "Properties": "RTID(ZombiePotionBleedingDefault@CurrentLevel)",
+    "ResourceGroups": [
+     "GridItemZombiePotion"
+    ],
+    "TypeName": "zombiepotion_bleeding"
+   }
+  },
+  {
+   "aliases": [
+    "zombiepotion_invincible"
+   ],
+   "fields": [
+    {
+     "default": "zombiepotion_invincible",
+     "key": "TypeName",
+     "label": "TypeName",
+     "type": "string"
+    },
+    {
+     "default": "GridItemZombiePotion",
+     "key": "GridItemClass",
+     "label": "GridItemClass",
+     "type": "string"
+    },
+    {
+     "default": "RTID(ZombiePotionInviDefault@CurrentLevel)",
+     "key": "Properties",
+     "label": "Properties",
+     "type": "string"
+    },
+    {
+     "default": [
+      "GridItemZombiePotion"
+     ],
+     "key": "ResourceGroups",
+     "label": "ResourceGroups",
+     "type": "array"
+    },
+    {
+     "default": [
+      "GridItemZombiePotionAudio"
+     ],
+     "key": "AudioGroups",
+     "label": "AudioGroups",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m084",
+   "kind": "setting",
+   "nameZh": "自定义药水（无敌）",
+   "objclass": "GridItemType",
+   "objdata": {
+    "AudioGroups": [
+     "GridItemZombiePotionAudio"
+    ],
+    "GridItemClass": "GridItemZombiePotion",
+    "Properties": "RTID(ZombiePotionInviDefault@CurrentLevel)",
+    "ResourceGroups": [
+     "GridItemZombiePotion"
+    ],
+    "TypeName": "zombiepotion_invincible"
+   }
+  },
+  {
+   "aliases": [
+    "zombiepotion_sspeed"
+   ],
+   "fields": [
+    {
+     "default": "zombiepotion_sspeed",
+     "key": "TypeName",
+     "label": "TypeName",
+     "type": "string"
+    },
+    {
+     "default": "GridItemZombiePotion",
+     "key": "GridItemClass",
+     "label": "GridItemClass",
+     "type": "string"
+    },
+    {
+     "default": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+     "key": "Properties",
+     "label": "Properties",
+     "type": "string"
+    },
+    {
+     "default": [
+      "GridItemZombiePotion"
+     ],
+     "key": "ResourceGroups",
+     "label": "ResourceGroups",
+     "type": "array"
+    },
+    {
+     "default": [
+      "GridItemZombiePotionAudio"
+     ],
+     "key": "AudioGroups",
+     "label": "AudioGroups",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m085",
+   "kind": "setting",
+   "nameZh": "自定义药水（恐惧）",
+   "objclass": "GridItemType",
+   "objdata": {
+    "AudioGroups": [
+     "GridItemZombiePotionAudio"
+    ],
+    "GridItemClass": "GridItemZombiePotion",
+    "Properties": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+    "ResourceGroups": [
+     "GridItemZombiePotion"
+    ],
+    "TypeName": "zombiepotion_sspeed"
+   }
+  },
+  {
+   "aliases": [
+    "zombiepotion_sspeed"
+   ],
+   "fields": [
+    {
+     "default": "zombiepotion_sspeed",
+     "key": "TypeName",
+     "label": "TypeName",
+     "type": "string"
+    },
+    {
+     "default": "GridItemZombiePotion",
+     "key": "GridItemClass",
+     "label": "GridItemClass",
+     "type": "string"
+    },
+    {
+     "default": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+     "key": "Properties",
+     "label": "Properties",
+     "type": "string"
+    },
+    {
+     "default": [
+      "GridItemZombiePotion"
+     ],
+     "key": "ResourceGroups",
+     "label": "ResourceGroups",
+     "type": "array"
+    },
+    {
+     "default": [
+      "GridItemZombiePotionAudio"
+     ],
+     "key": "AudioGroups",
+     "label": "AudioGroups",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m086",
+   "kind": "setting",
+   "nameZh": "自定义药水（缩小）",
+   "objclass": "GridItemType",
+   "objdata": {
+    "AudioGroups": [
+     "GridItemZombiePotionAudio"
+    ],
+    "GridItemClass": "GridItemZombiePotion",
+    "Properties": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+    "ResourceGroups": [
+     "GridItemZombiePotion"
+    ],
+    "TypeName": "zombiepotion_sspeed"
+   }
+  },
+  {
+   "aliases": [
+    "zombiepotion_sspeed"
+   ],
+   "fields": [
+    {
+     "default": "zombiepotion_sspeed",
+     "key": "TypeName",
+     "label": "TypeName",
+     "type": "string"
+    },
+    {
+     "default": "GridItemZombiePotion",
+     "key": "GridItemClass",
+     "label": "GridItemClass",
+     "type": "string"
+    },
+    {
+     "default": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+     "key": "Properties",
+     "label": "Properties",
+     "type": "string"
+    },
+    {
+     "default": [
+      "GridItemZombiePotion"
+     ],
+     "key": "ResourceGroups",
+     "label": "ResourceGroups",
+     "type": "array"
+    },
+    {
+     "default": [
+      "GridItemZombiePotionAudio"
+     ],
+     "key": "AudioGroups",
+     "label": "AudioGroups",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m087",
+   "kind": "setting",
+   "nameZh": "自定义药水（中毒）",
+   "objclass": "GridItemType",
+   "objdata": {
+    "AudioGroups": [
+     "GridItemZombiePotionAudio"
+    ],
+    "GridItemClass": "GridItemZombiePotion",
+    "Properties": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+    "ResourceGroups": [
+     "GridItemZombiePotion"
+    ],
+    "TypeName": "zombiepotion_sspeed"
+   }
+  },
+  {
+   "aliases": [
+    "zombiepotion_sspeed"
+   ],
+   "fields": [
+    {
+     "default": "zombiepotion_sspeed",
+     "key": "TypeName",
+     "label": "TypeName",
+     "type": "string"
+    },
+    {
+     "default": "GridItemZombiePotion",
+     "key": "GridItemClass",
+     "label": "GridItemClass",
+     "type": "string"
+    },
+    {
+     "default": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+     "key": "Properties",
+     "label": "Properties",
+     "type": "string"
+    },
+    {
+     "default": [
+      "GridItemZombiePotion"
+     ],
+     "key": "ResourceGroups",
+     "label": "ResourceGroups",
+     "type": "array"
+    },
+    {
+     "default": [
+      "GridItemZombiePotionAudio"
+     ],
+     "key": "AudioGroups",
+     "label": "AudioGroups",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m088",
+   "kind": "setting",
+   "nameZh": "自定义药水（黄油）",
+   "objclass": "GridItemType",
+   "objdata": {
+    "AudioGroups": [
+     "GridItemZombiePotionAudio"
+    ],
+    "GridItemClass": "GridItemZombiePotion",
+    "Properties": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+    "ResourceGroups": [
+     "GridItemZombiePotion"
+    ],
+    "TypeName": "zombiepotion_sspeed"
+   }
+  },
+  {
+   "aliases": [
+    "zombiepotion_sspeed"
+   ],
+   "fields": [
+    {
+     "default": "zombiepotion_sspeed",
+     "key": "TypeName",
+     "label": "TypeName",
+     "type": "string"
+    },
+    {
+     "default": "GridItemZombiePotion",
+     "key": "GridItemClass",
+     "label": "GridItemClass",
+     "type": "string"
+    },
+    {
+     "default": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+     "key": "Properties",
+     "label": "Properties",
+     "type": "string"
+    },
+    {
+     "default": [
+      "GridItemZombiePotion"
+     ],
+     "key": "ResourceGroups",
+     "label": "ResourceGroups",
+     "type": "array"
+    },
+    {
+     "default": [
+      "GridItemZombiePotionAudio"
+     ],
+     "key": "AudioGroups",
+     "label": "AudioGroups",
+     "type": "array"
+    }
+   ],
+   "group": "棋盘与地面",
+   "id": "m089",
+   "kind": "setting",
+   "nameZh": "减速",
+   "objclass": "GridItemType",
+   "objdata": {
+    "AudioGroups": [
+     "GridItemZombiePotionAudio"
+    ],
+    "GridItemClass": "GridItemZombiePotion",
+    "Properties": "RTID(ZombiePotionSSpeedDefault@CurrentLevel)",
+    "ResourceGroups": [
+     "GridItemZombiePotion"
+    ],
+    "TypeName": "zombiepotion_sspeed"
+   }
+  }
+ ],
+ "source": "社区代码库 pvz2代码大全（关卡模式 / 关卡设置）"
+}

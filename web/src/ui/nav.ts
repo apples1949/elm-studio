@@ -5,6 +5,7 @@ export type TabId =
   | 'waves'
   | 'initial'
   | 'advanced'
+  | 'modules'
   | 'reference'
   | 'export'
   | 'help';
