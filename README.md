@@ -109,6 +109,8 @@ pwsh -File tools/build-android.ps1
 ```
 
 > 安卓构建刻意不依赖 Gradle：清单/资源用 `aapt2` 编译链接，Java 用 `javac`，再用 `d8` 生成 dex，`zipalign` + `apksigner` 签名。整个流程 10 秒内完成。
+>
+> 仓库里的 `android/elm-studio.keystore` 是**公开的签名密钥**（口令 `elmstudio`），用于让任何人复现出可覆盖安装的同签名 APK；它不用于上架应用商店。
 
 ---
 
