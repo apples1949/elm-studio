@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react';
 import { Card, Field, Toggle, Badge, IconCopy, IconDownload, IconUpload, useToast } from './primitives';
 import { useEditor } from '../core/store';
 import { exportJson } from '../core/export';
+import { encodeRton } from '../core/rton';
+import { saveBytes } from '../core/platform';
 import { importLevel } from '../core/import';
 import { validate, summarize } from '../core/validate';
-import { copyToClipboard, openTextFile, saveTextFile, platform } from '../core/platform';
+import { copyToClipboard, openFile, saveTextFile, platform } from '../core/platform';
 import type { Dict } from '../i18n';
 
 export function ExportTab({ t }: { t: Dict }) {
@@ -38,9 +40,23 @@ export function ExportTab({ t }: { t: Dict }) {
     else toast(t.common.importFailed, 'err');
   };
 
-  const doImport = (text: string) => {
+  const downloadRton = async () => {
     try {
-      const result = importLevel(text);
+      const bytes = encodeRton(JSON.parse(exportJson(project, false)) as unknown);
+      const name = fileName.replace(/\.json$/i, '.rton');
+      const result = await saveBytes(name, bytes);
+      toast(
+        result.ok ? `${t.advanced.exported}: ${result.path ?? name} (${bytes.length} B)` : t.common.importFailed,
+        result.ok ? 'ok' : 'err',
+      );
+    } catch (err) {
+      toast(`${t.common.importFailed}: ${(err as Error).message}`, 'err');
+    }
+  };
+
+  const doImport = async (text: string) => {
+    try {
+      const result = await importLevel(text);
       replace(result.project);
       setWarnings(result.warnings);
       setError('');
@@ -53,10 +69,16 @@ export function ExportTab({ t }: { t: Dict }) {
   };
 
   const importFile = async () => {
-    const file = await openTextFile();
+    const file = await openFile();
     if (!file) return;
-    setImportText(file.content);
-    doImport(file.content);
+    const isBinary = file.name.toLowerCase().endsWith('.rton');
+    if (!isBinary) {
+      const text = new TextDecoder('utf-8').decode(file.bytes);
+      setImportText(text.length > 200_000 ? text.slice(0, 200_000) : text);
+    } else {
+      setImportText(`[RTON 二进制文件: ${file.name}]`);
+    }
+    await doImport(file.bytes as unknown as string);
   };
 
   return (
@@ -88,6 +110,9 @@ export function ExportTab({ t }: { t: Dict }) {
             <button type="button" className="btn btn--sm btn--primary" onClick={download}>
               <IconDownload size={14} /> {t.export.downloadJson}
             </button>
+            <button type="button" className="btn btn--sm" onClick={downloadRton} title={t.advanced.rtonHint}>
+              <IconDownload size={14} /> .rton
+            </button>
           </>
         }
       >
@@ -107,19 +132,21 @@ export function ExportTab({ t }: { t: Dict }) {
       <Card title={t.export.importTitle}>
         <p className="dim small" style={{ marginTop: 0 }}>
           {t.export.importHint}
+          <br />
+          {t.advanced.rtonHint}
         </p>
         <Field label={t.export.importTitle} hint="EQ: 支持 ELM 导出的单行 JSON、带引号的表格单元格，或完整 {objects:[…]}">
           <textarea
             className="code-area"
             style={{ minHeight: 160 }}
-            placeholder='{"#comment": "...", "objects": [...]}'
+            placeholder='{"#comment": "...", "objects": [...]}  或直接把 .rton 拖进「从文件导入」'
             value={importText}
             spellCheck={false}
             onChange={(e) => setImportText(e.target.value)}
           />
         </Field>
         <div className="btn-row" style={{ marginTop: 10 }}>
-          <button type="button" className="btn btn--primary" disabled={!importText.trim()} onClick={() => doImport(importText)}>
+          <button type="button" className="btn btn--primary" disabled={!importText.trim()} onClick={() => void doImport(importText)}>
             <IconUpload size={14} /> {t.export.importButton}
           </button>
           <button type="button" className="btn" onClick={importFile}>

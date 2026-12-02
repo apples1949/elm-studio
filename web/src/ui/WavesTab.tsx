@@ -140,6 +140,18 @@ export function WavesTab({ t }: { t: Dict }) {
               }
             />
           </Field>
+          <Field label={t.waves.firstWaveDelay} hint="ZombieCountdownFirstWaveSecs">
+            <NumberInput
+              value={project.waves.zombieCountdownFirstWaveSecs}
+              step={0.5}
+              min={0}
+              onChange={(v) =>
+                update((p) => {
+                  p.waves.zombieCountdownFirstWaveSecs = v ?? 0;
+                }, 'waves.firstDelay')
+              }
+            />
+          </Field>
           <Field label={t.waves.minHp}>
             <NumberInput
               value={project.waves.minNextWaveHealthPercentage}
@@ -208,6 +220,32 @@ export function WavesTab({ t }: { t: Dict }) {
                 })
               }
               label={project.escalation.enabled ? 'Escalation' : t.common.none}
+            />
+          </Field>
+        </div>
+
+        <div className="divider" />
+        <div className="grid grid--3">
+          <Field label={t.waves.autoWavePoints} hint="WaveSpendingPoints">
+            <NumberInput
+              value={project.waves.waveSpendingPoints}
+              min={0}
+              onChange={(v) =>
+                update((p) => {
+                  p.waves.waveSpendingPoints = v ?? 0;
+                }, 'waves.autoPoints')
+              }
+            />
+          </Field>
+          <Field label={t.waves.autoWaveIncrement} hint="WaveSpendingPointIncrement">
+            <NumberInput
+              value={project.waves.waveSpendingPointIncrement}
+              min={0}
+              onChange={(v) =>
+                update((p) => {
+                  p.waves.waveSpendingPointIncrement = v ?? 0;
+                }, 'waves.autoInc')
+              }
             />
           </Field>
         </div>
@@ -415,6 +453,25 @@ export function WavesTab({ t }: { t: Dict }) {
                       />
                     </span>
                   )}
+                  <input
+                    className="input input--mono"
+                    style={{ width: 150 }}
+                    placeholder={t.waves.dynamicPlantfood}
+                    title={t.waves.dynamicPlantfood}
+                    value={wave.dynamicPlantfood.join(', ')}
+                    onChange={(e) =>
+                      mutateWave(
+                        index,
+                        (w) => {
+                          w.dynamicPlantfood = e.target.value
+                            .split(',')
+                            .map((x) => Number(x.trim()))
+                            .filter((n) => Number.isFinite(n));
+                        },
+                        `wave.dpf.${index}`,
+                      )
+                    }
+                  />
                   <input
                     className="input"
                     style={{ flex: 1, minWidth: 120 }}

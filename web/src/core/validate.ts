@@ -8,7 +8,7 @@ export interface Issue {
   severity: Severity;
   title: string;
   detail?: string;
-  tab?: 'level' | 'seedbank' | 'waves' | 'initial' | 'export';
+  tab?: 'level' | 'seedbank' | 'waves' | 'initial' | 'advanced' | 'export';
 }
 
 /** Human-readable, actionable diagnostics for the current project. */
@@ -137,6 +137,73 @@ export function validate(project: Project): Issue[] {
       title: '单波僵尸数量很多',
       detail: '超过 60 只可能导致卡顿或掉帧',
       tab: 'waves',
+    });
+  }
+
+  if (project.objectives.enabled && project.objectives.challenges.length === 0) {
+    issues.push({
+      severity: 'warning',
+      title: '启用了目标模块但没有挑战',
+      detail: 'StarChallengeModuleProperties 的空 Challenges 可能让关卡不显示目标',
+      tab: 'advanced',
+    });
+  }
+
+  if (project.seedBank.selectionMethod === 'preset' && project.seedBank.presetPlants.length === 0) {
+    issues.push({
+      severity: 'warning',
+      title: '选择方式为「固定预设」但预设植物为空',
+      detail: '游戏会没有卡槽可选，请添加植物或改回 chooser',
+      tab: 'seedbank',
+    });
+  }
+  if (project.seedBank.selectionMethod === 'include' && project.seedBank.includeList.length === 0) {
+    issues.push({
+      severity: 'warning',
+      title: '选择方式为「白名单」但白名单为空',
+      detail: '这通常会让种子包为空，请添加植物',
+      tab: 'seedbank',
+    });
+  }
+
+  if (project.level.scoring.enabled) {
+    const hasScore = project.objectives.challenges.some(
+      (c) => typeof c === 'object' && c !== null && String((c as Record<string, unknown>).objclass ?? '').includes('TargetScore'),
+    );
+    if (!hasScore) {
+      issues.push({
+        severity: 'info',
+        title: '开启了计分模块但没有「达到分数」目标',
+        detail: '计分通常配合 StarChallengeTargetScoreProps 使用',
+        tab: 'advanced',
+      });
+    }
+  }
+
+  if (project.meta.nameZh && !project.meta.nameEn) {
+    issues.push({
+      severity: 'info',
+      title: '只填了中文关卡名',
+      detail: 'NameMultiLanguage 缺 en，海外分发时建议补英文名',
+      tab: 'level',
+    });
+  }
+
+  if (project.level.minigames.notOKCorral && !project.level.minigames.notOKCorralBeginString) {
+    issues.push({
+      severity: 'info',
+      title: 'Not OK Corral 没有开场提示语',
+      detail: '会使用默认值 "Plant the plant to begin"',
+      tab: 'level',
+    });
+  }
+
+  if (project.extraObjects.length > 0) {
+    issues.push({
+      severity: 'info',
+      title: `保留了 ${project.extraObjects.length} 个未建模对象`,
+      detail: '这些对象会原样导出；可在「高级模块」中编辑或删除',
+      tab: 'advanced',
     });
   }
 

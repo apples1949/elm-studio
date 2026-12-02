@@ -18,7 +18,7 @@ declare global {
       toast?: (msg: string) => void;
     };
     __elmNativeReply?: (requestId: string, ok: boolean, payload: string) => void;
-    __elmFilePicked?: (name: string, content: string) => void;
+    __elmFilePicked?: (name: string, base64: string) => void;
   }
 }
 
@@ -90,7 +90,19 @@ export async function saveTextFile(name: string, content: string): Promise<{ ok:
   return { ok: true, path: name };
 }
 
-function pickWithInput(accept: string): Promise<{ name: string; content: string } | null> {
+export interface PickedFile {
+  name: string;
+  bytes: Uint8Array;
+}
+
+function base64ToBytes(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function pickWithInput(accept: string): Promise<PickedFile | null> {
   return new Promise((resolve) => {
     const input = document.createElement('input');
     input.type = 'file';
@@ -100,21 +112,25 @@ function pickWithInput(accept: string): Promise<{ name: string; content: string 
       const file = input.files?.[0];
       input.remove();
       if (!file) return resolve(null);
-      resolve({ name: file.name, content: await file.text() });
+      resolve({ name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
     };
     document.body.appendChild(input);
     input.click();
   });
 }
 
-/** Open a text file chosen by the user. Resolves `null` when cancelled. */
-export async function openTextFile(): Promise<{ name: string; content: string } | null> {
+/**
+ * Open any level file (JSON text or binary RTON). Resolves `null` on cancel.
+ * Every shell transfers bytes: the desktop host sends base64, Android sends
+ * base64 through the JS bridge, the browser reads the File directly.
+ */
+export async function openFile(): Promise<PickedFile | null> {
   if (isDesktop) {
     const r = await desktopRequest('open-file');
     if (!r.ok || !r.payload) return null;
     try {
-      const parsed = JSON.parse(r.payload) as { name: string; content: string };
-      return parsed;
+      const parsed = JSON.parse(r.payload) as { name: string; base64: string };
+      return { name: parsed.name, bytes: base64ToBytes(parsed.base64) };
     } catch {
       return null;
     }
@@ -122,12 +138,53 @@ export async function openTextFile(): Promise<{ name: string; content: string } 
   const bridge = window.AndroidBridge;
   if (isAndroid && bridge?.pickTextFile) {
     return new Promise((resolve) => {
-      window.__elmFilePicked = (name, content) => resolve({ name, content });
+      window.__elmFilePicked = (name, base64) => resolve({ name, bytes: base64ToBytes(base64) });
       bridge.pickTextFile?.();
       setTimeout(() => resolve(null), 300000);
     });
   }
-  return pickWithInput('.json,application/json,.txt,text/plain');
+  return pickWithInput('.json,.rton,.txt,application/json,application/octet-stream,text/plain');
+}
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+/** Save a binary file (.rton). Desktop/Android write through their native file APIs. */
+export async function saveBytes(name: string, bytes: Uint8Array): Promise<{ ok: boolean; path?: string }> {
+  const base64 = bytesToBase64(bytes);
+  if (isDesktop) {
+    const r = await desktopRequest('save-binary', { name, base64 });
+    return r.ok ? { ok: true, path: r.payload } : { ok: false };
+  }
+  if (isAndroid) {
+    const bridge = window.AndroidBridge as unknown as { saveBinaryFile?: (n: string, b: string) => string };
+    if (bridge?.saveBinaryFile) {
+      try {
+        return { ok: true, path: bridge.saveBinaryFile(name, base64) };
+      } catch (err) {
+        toast(`保存失败：${(err as Error).message}`);
+        return { ok: false };
+      }
+    }
+    return { ok: false };
+  }
+  const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+  const blob = new Blob([copy], { type: 'application/octet-stream' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return { ok: true, path: name };
 }
 
 export async function copyToClipboard(text: string): Promise<boolean> {

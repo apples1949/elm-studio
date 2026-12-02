@@ -2,33 +2,40 @@ import { useState } from 'react';
 import { Card, Field, NumberInput, Select, Toggle, Chip, IconPlus, IconTrash } from './primitives';
 import { PlantPicker } from './pickers';
 import { useEditor } from '../core/store';
+import { createConveyorPlant } from '../core/defaults';
 import type { Dict } from '../i18n';
-import type { SeedSelectionMethod } from '../core/types';
+import type { ConveyorPlant, SeedSelectionMethod } from '../core/types';
 
-type ListKey = 'presetPlants' | 'includeList' | 'excludeList' | 'conveyor';
+type PlantListKey = 'presetPlants' | 'includeList' | 'excludeList';
 
 export function SeedBankTab({ t }: { t: Dict }) {
   const { project, update } = useEditor();
-  const [picker, setPicker] = useState<ListKey | null>(null);
+  const [picker, setPicker] = useState<PlantListKey | 'conveyor' | null>(null);
   const sb = project.seedBank;
+  const cv = sb.conveyor;
 
-  const listFor = (key: ListKey): string[] => (key === 'conveyor' ? sb.conveyor.plants : sb[key]);
-
-  const toggleIn = (key: ListKey, code: string) => {
+  const removeFrom = (key: PlantListKey, code: string) => {
     update((p) => {
-      const target = key === 'conveyor' ? p.seedBank.conveyor.plants : p.seedBank[key];
+      const target = p.seedBank[key];
+      const i = target.indexOf(code);
+      if (i >= 0) target.splice(i, 1);
+    });
+  };
+
+  const togglePlant = (key: PlantListKey, code: string) => {
+    update((p) => {
+      const target = p.seedBank[key];
       const i = target.indexOf(code);
       if (i >= 0) target.splice(i, 1);
       else target.push(code);
     });
   };
 
-  const removeFrom = (key: ListKey, code: string) => {
+  const patchConveyor = (id: string, patch: Partial<ConveyorPlant>, coalesce?: string) => {
     update((p) => {
-      const target = key === 'conveyor' ? p.seedBank.conveyor.plants : p.seedBank[key];
-      const i = target.indexOf(code);
-      if (i >= 0) target.splice(i, 1);
-    });
+      const item = p.seedBank.conveyor.plants.find((x) => x.id === id);
+      if (item) Object.assign(item, patch);
+    }, coalesce);
   };
 
   return (
@@ -137,19 +144,19 @@ export function SeedBankTab({ t }: { t: Dict }) {
         <div className="grid grid--3" style={{ marginBottom: 14 }}>
           <Field label={t.seedbank.conveyor}>
             <Toggle
-              checked={sb.conveyor.enabled}
+              checked={cv.enabled}
               onChange={(v) =>
                 update((p) => {
                   p.seedBank.conveyor.enabled = v;
                   if (v) p.seedBank.enabled = true;
                 })
               }
-              label={sb.conveyor.enabled ? t.common.yes : t.common.no}
+              label={cv.enabled ? t.common.yes : t.common.no}
             />
           </Field>
           <Field label={t.seedbank.conveyorSpeed}>
             <NumberInput
-              value={sb.conveyor.speed}
+              value={cv.speed}
               step={0.1}
               min={0.1}
               onChange={(v) =>
@@ -161,7 +168,7 @@ export function SeedBankTab({ t }: { t: Dict }) {
           </Field>
           <Field label={t.seedbank.conveyorPackets}>
             <NumberInput
-              value={sb.conveyor.maxPackets}
+              value={cv.maxPackets}
               min={1}
               onChange={(v) =>
                 update((p) => {
@@ -171,24 +178,132 @@ export function SeedBankTab({ t }: { t: Dict }) {
             />
           </Field>
         </div>
-        <div className="chips">
-          {sb.conveyor.plants.length === 0 && <span className="faint small">{t.seedbank.empty}</span>}
-          {sb.conveyor.plants.map((p, i) => (
-            <span className="chip" key={`${p}-${i}`}>
-              <span className="faint">{i + 1}.</span> {p}
-              <button type="button" className="chip__x" onClick={() => removeFrom('conveyor', p)}>
-                <IconTrash size={12} />
-              </button>
-            </span>
-          ))}
-        </div>
+
+        {cv.plants.length === 0 && <span className="faint small">{t.seedbank.empty}</span>}
+
+        {cv.plants.length > 0 && (
+          <div className="table-wrap" style={{ maxHeight: 'none' }}>
+            <table className="table">
+              <thead>
+                <tr>
+                  <th style={{ width: 30 }}>#</th>
+                  <th>{t.reference.plants}</th>
+                  <th style={{ width: 90 }}>Weight</th>
+                  <th style={{ width: 90 }}>Max</th>
+                  <th style={{ width: 90 }} title="MaxCountCooldownSeconds">
+                    CD (s)
+                  </th>
+                  <th style={{ width: 100 }} title="MaxWeightFactor">
+                    W.Factor
+                  </th>
+                  <th style={{ width: 90 }} title="MaxDelivered">
+                    Max 总
+                  </th>
+                  <th style={{ width: 70 }} title="ForceBoosted">
+                    强化
+                  </th>
+                  <th style={{ width: 40 }} />
+                </tr>
+              </thead>
+              <tbody>
+                {cv.plants.map((plant, index) => (
+                  <tr key={plant.id} style={{ cursor: 'default' }}>
+                    <td className="num faint">{index + 1}</td>
+                    <td className="mono">{plant.type}</td>
+                    <td>
+                      <NumberInput
+                        value={plant.weight}
+                        min={0}
+                        onChange={(v) => patchConveyor(plant.id, { weight: v }, `cv.w.${plant.id}`)}
+                      />
+                    </td>
+                    <td>
+                      <NumberInput
+                        value={plant.maxCount}
+                        min={0}
+                        onChange={(v) => patchConveyor(plant.id, { maxCount: v }, `cv.m.${plant.id}`)}
+                      />
+                    </td>
+                    <td>
+                      <NumberInput
+                        value={plant.maxCountCooldownSeconds}
+                        min={0}
+                        step={0.5}
+                        onChange={(v) =>
+                          patchConveyor(plant.id, { maxCountCooldownSeconds: v }, `cv.cd.${plant.id}`)
+                        }
+                      />
+                    </td>
+                    <td>
+                      <NumberInput
+                        value={plant.maxWeightFactor}
+                        min={0}
+                        step={0.1}
+                        onChange={(v) =>
+                          patchConveyor(plant.id, { maxWeightFactor: v }, `cv.wf.${plant.id}`)
+                        }
+                      />
+                    </td>
+                    <td>
+                      <NumberInput
+                        value={plant.maxDelivered}
+                        min={0}
+                        onChange={(v) => patchConveyor(plant.id, { maxDelivered: v }, `cv.md.${plant.id}`)}
+                      />
+                    </td>
+                    <td>
+                      <Toggle
+                        checked={plant.forceBoosted}
+                        onChange={(v) => patchConveyor(plant.id, { forceBoosted: v })}
+                      />
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        className="btn btn--sm btn--ghost btn--icon"
+                        onClick={() =>
+                          update((p) => {
+                            p.seedBank.conveyor.plants = p.seedBank.conveyor.plants.filter(
+                              (x) => x.id !== plant.id,
+                            );
+                          })
+                        }
+                      >
+                        <IconTrash size={14} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="faint small" style={{ marginBottom: 0, marginTop: 8 }}>
+          留空 = 使用引擎默认值（Weight 1 / MaxCount 0 / 不强化）
+        </p>
       </Card>
 
-      {picker && (
+      {picker === 'conveyor' && (
         <PlantPicker
           t={t}
-          selected={listFor(picker)}
-          onToggle={(code) => toggleIn(picker, code)}
+          selected={cv.plants.map((p) => p.type)}
+          onToggle={(code) =>
+            update((p) => {
+              const list = p.seedBank.conveyor.plants;
+              const i = list.findIndex((x) => x.type === code);
+              if (i >= 0) list.splice(i, 1);
+              else list.push(createConveyorPlant(code));
+            })
+          }
+          onClose={() => setPicker(null)}
+        />
+      )}
+
+      {picker && picker !== 'conveyor' && (
+        <PlantPicker
+          t={t}
+          selected={sb[picker]}
+          onToggle={(code) => togglePlant(picker, code)}
           onClose={() => setPicker(null)}
         />
       )}

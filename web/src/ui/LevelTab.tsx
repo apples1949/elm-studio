@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Card, Field, TextInput, NumberInput, Select, Toggle, Chip, IconPlus } from './primitives';
 import { useEditor } from '../core/store';
 import { reference } from '../core/reference';
+import { zhFeature, zhLoot, zhMower, zhRewardParam, zhStage } from '../core/zh';
 import type { Dict } from '../i18n';
 import type { MusicType } from '../core/types';
 
@@ -10,11 +11,14 @@ export function LevelTab({ t }: { t: Dict }) {
   const level = project.level;
 
   const stageOptions = useMemo(
-    () => reference.stages.map((s) => ({ value: s.name, label: s.name })),
+    () => reference.stages.map((s) => ({ value: s.name, label: zhStage(s.name) ? `${zhStage(s.name)} · ${s.name}` : s.name })),
     [],
   );
   const mowerOptions = useMemo(
-    () => [{ value: '', label: t.common.none }, ...reference.mowers.map((m) => ({ value: m, label: m }))],
+    () => [
+      { value: '', label: t.common.none },
+      ...reference.mowers.map((m) => ({ value: m, label: zhMower(m) ? `${zhMower(m)} · ${m}` : m })),
+    ],
     [t],
   );
   const presentOptions = useMemo(() => {
@@ -125,12 +129,10 @@ export function LevelTab({ t }: { t: Dict }) {
             <Select
               value={level.loot}
               onChange={(v) => set('loot', v)}
-              options={[
-                { value: 'DefaultLoot', label: 'DefaultLoot' },
-                { value: 'NoLoot', label: 'NoLoot' },
-                { value: 'DangerRoomLoot', label: 'DangerRoomLoot' },
-                { value: 'WhackLoot', label: 'WhackLoot' },
-              ]}
+              options={['DefaultLoot', 'NoLoot', 'DangerRoomLoot', 'WhackLoot'].map((v) => ({
+                value: v,
+                label: zhLoot(v) ? `${zhLoot(v)} · ${v}` : v,
+              }))}
             />
           </Field>
           <div />
@@ -143,7 +145,7 @@ export function LevelTab({ t }: { t: Dict }) {
         </div>
         <datalist id="reward-params">
           {rewardParams.map((r) => (
-            <option key={r} value={r} />
+            <option key={r} value={r} label={zhRewardParam(r) ?? r} />
           ))}
         </datalist>
         <datalist id="reward-types">
@@ -271,13 +273,14 @@ export function LevelTab({ t }: { t: Dict }) {
             <Chip
               key={f}
               accent
+              title={f}
               onRemove={() =>
                 update((p) => {
                   p.level.gameFeatures = p.level.gameFeatures.filter((x) => x !== f);
                 })
               }
             >
-              {f}
+              {zhFeature(f) ?? f}
             </Chip>
           ))}
         </div>
@@ -304,6 +307,130 @@ export function LevelTab({ t }: { t: Dict }) {
           >
             {t.common.clear}
           </button>
+        </div>
+      </Card>
+
+      <Card title={t.level.narratives}>
+        <div className="grid grid--2">
+          <Field label={t.level.firstIntro}>
+            <TextInput mono value={level.firstIntroNarrative} onChange={(v) => set('firstIntroNarrative', v)} placeholder="egypt_intro" />
+          </Field>
+          <Field label={t.level.repeatIntro}>
+            <TextInput mono value={level.repeatIntroNarrative} onChange={(v) => set('repeatIntroNarrative', v)} />
+          </Field>
+          <Field label={t.level.firstOutro}>
+            <TextInput mono value={level.firstOutroNarrative} onChange={(v) => set('firstOutroNarrative', v)} />
+          </Field>
+          <Field label={t.level.repeatOutro}>
+            <TextInput mono value={level.repeatOutroNarrative} onChange={(v) => set('repeatOutroNarrative', v)} />
+          </Field>
+          <Field label={t.level.forceNextLevel} hint="ForceNextLevel">
+            <TextInput mono value={level.forceNextLevel} onChange={(v) => set('forceNextLevel', v)} />
+          </Field>
+          <Field label={t.level.powerupSet} hint="LevelPowerupSet">
+            <TextInput mono value={level.levelPowerupSet} onChange={(v) => set('levelPowerupSet', v)} />
+          </Field>
+        </div>
+        <div className="divider" />
+        <div className="grid grid--3">
+          <Toggle checked={level.suppressAwardScreen} onChange={(v) => set('suppressAwardScreen', v)} label={t.level.suppressAwardScreen} />
+          <Toggle checked={level.disableSaveGame} onChange={(v) => set('disableSaveGame', v)} label={t.level.disableSaveGame} />
+          <Toggle checked={level.suppressPlantfoodPurchase} onChange={(v) => set('suppressPlantfoodPurchase', v)} label={t.level.suppressPlantfoodPurchase} />
+          <Toggle checked={level.disablePlantBoosts} onChange={(v) => set('disablePlantBoosts', v)} label={t.level.disablePlantBoosts} />
+          <Toggle checked={level.suppressSunSpawn} onChange={(v) => set('suppressSunSpawn', v)} label={t.level.suppressSunSpawn} />
+        </div>
+      </Card>
+
+      <Card title={t.level.cooldown}>
+        <div className="grid grid--2">
+          <Field label={t.level.cooldown} hint="留空 = 不生成模块 (植物冷却不变)">
+            <NumberInput
+              value={level.cooldownMultiplier}
+              step={0.05}
+              min={0}
+              max={2}
+              onChange={(v) => set('cooldownMultiplier', v)}
+            />
+          </Field>
+          <Field label={t.level.cooldownHomeworld} hint="HomeworldToExcludeFromOverride">
+            <TextInput mono value={level.cooldownHomeworldExclude} onChange={(v) => set('cooldownHomeworldExclude', v)} />
+          </Field>
+          <Field label={t.level.difficulty} hint="DifficultyRulesType（例如 RiftDifficulty）">
+            <TextInput mono value={level.difficultyRulesType} onChange={(v) => set('difficultyRulesType', v)} />
+          </Field>
+        </div>
+      </Card>
+
+      <Card title={t.level.minigames}>
+        <div className="grid grid--3">
+          <Toggle
+            checked={level.minigames.boosterama}
+            onChange={(v) =>
+              update((p) => {
+                p.level.minigames.boosterama = v;
+              })
+            }
+            label={t.level.boosterama}
+          />
+          <Toggle
+            checked={level.minigames.invisighoul}
+            onChange={(v) =>
+              update((p) => {
+                p.level.minigames.invisighoul = v;
+              })
+            }
+            label={t.level.invisighoul}
+          />
+          <Toggle
+            checked={level.minigames.columnMinigame}
+            onChange={(v) =>
+              update((p) => {
+                p.level.minigames.columnMinigame = v;
+              })
+            }
+            label={t.level.columnMinigame}
+          />
+          <Toggle
+            checked={level.minigames.bowlingLine}
+            onChange={(v) =>
+              update((p) => {
+                p.level.minigames.bowlingLine = v;
+              })
+            }
+            label={t.level.bowlingLine}
+          />
+          <Field label={t.level.bowlingFoulLine}>
+            <NumberInput
+              value={level.minigames.bowlingFoulLine}
+              min={0}
+              max={8}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.minigames.bowlingFoulLine = v;
+                }, 'mini.bowl')
+              }
+            />
+          </Field>
+          <Toggle
+            checked={level.minigames.notOKCorral}
+            onChange={(v) =>
+              update((p) => {
+                p.level.minigames.notOKCorral = v;
+              })
+            }
+            label={t.level.notOKCorral}
+          />
+          <Field label={t.level.notOKCorralBegin}>
+            <TextInput
+              mono
+              value={level.minigames.notOKCorralBeginString}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.minigames.notOKCorralBeginString = v;
+                }, 'mini.corral')
+              }
+            />
+          </Field>
         </div>
       </Card>
 

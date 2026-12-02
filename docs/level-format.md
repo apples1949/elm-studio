@@ -75,6 +75,38 @@ ELM Studio 的「旗标」因此是按间隔推导出来的；点某个非旗标
 **点数.** ELM 表格 `Codenames` 里的成本是相对值，实际升级点数是 `cost × 100`。
 编辑器里的"点数"直接显示 `Codenames` 值之和，预算条也用同一单位，便于和 ELM 表格对照。
 
+## RTON 二进制
+
+游戏里编译后的关卡是 `.rton`（Reflection Template Object Notation），结构：
+
+```
+u32  magic   "RTON"（小端 0x4E4F5452）
+u32  version 1
+unit root    通常是 object（类型 0x85）
+u32  done    "DONE"（0x454E4F44）
+```
+
+unit 由一个类型字节 + 负载组成，主要类型：
+
+| 类型字节 | 含义 | 负载 |
+| --- | --- | --- |
+| `0x00` / `0x01` | false / true | — |
+| `0x08/0x09` `0x0A/0x0B` `0x10/0x11` `0x12/0x13` `0x20/0x21` `0x26/0x27` | int8/uint8/int16/uint16/int32/uint32（带 "zero" 变体） | 定长小端，zero 变体无负载 |
+| `0x40/0x41` `0x46/0x47` | int64/uint64 | 8 字节小端 |
+| `0x22/0x23` `0x42/0x43` | float32/float64 | 4/8 字节 |
+| `0x24/0x28/0x44/0x48` | 变长无符号 | LEB128 |
+| `0x25/0x45` | 变长有符号 | zig-zag + LEB128 |
+| `0x81` `0x90` `0x91` | 原生字符串 / 带索引 / 引用索引 | 长度 + 单字节字符 |
+| `0x82` `0x92` `0x93` | Unicode 字符串 / 带索引 / 引用索引 | 字符数 + 字节数 + UTF-8 |
+| `0x83` `0x84` | 对象引用 `RTID(alias@sheet)` / 空引用 | 见下 |
+| `0x85` | 对象 | 循环 `key-type key value-type value`，`0xFF` 结束 |
+| `0x86` | 数组 | `0xFD` + 元素数，随后 `unit…`，`0xFE` 结束 |
+
+引用（0x83）的负载：`0x00` → `RTID(0)`；`0x02` → sheet + 数字 id；`0x03` → sheet + alias。
+
+ELM Studio 的 `web/src/core/rton.ts` 实现了完整解码，并附一个用于测试/实验导出的编码器。
+导入时若文件是 zlib 包装（`78 01/9C/DA` 开头）会先解压再解析。
+
 ## 安装到游戏
 
 1. 把 `objects` 数组写进模组 `leveldef` 文件（或通过 ELM 表格导入）；

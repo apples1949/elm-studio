@@ -10,6 +10,12 @@ function cloneJson<T>(v: T): T {
   return JSON.parse(JSON.stringify(v)) as T;
 }
 
+function asAliasList(obj: Json): string[] {
+  const aliases = obj.aliases;
+  if (!Array.isArray(aliases)) return [];
+  return aliases.filter((a): a is string => typeof a === 'string');
+}
+
 function stageObject(name: string): Json | null {
   const ref = stageRef(name);
   if (!ref) return null;
@@ -63,11 +69,12 @@ function seedBankModule(project: Project): Json | null {
   const sb = project.seedBank;
   if (!sb.enabled) return null;
   const objdata: Json = {
-    PresetPlantList: sb.presetPlants.map((p) => ({ PlantType: p })),
+    // `Level: -1` means "follow the player's plant level".
+    PresetPlantList: sb.presetPlants.map((p) => ({ Level: -1, PlantType: p })),
     // The include list only matters for the chooser; keep keys stable like ELM.
     PlantIncludeList: sb.includeList,
     PlantExcludeList: sb.excludeList,
-    SelectionMethod: sb.selectionMethod === 'preset' ? 'chooser' : sb.selectionMethod,
+    SelectionMethod: sb.selectionMethod,
   };
   return { aliases: ['SeedBank'], objclass: 'SeedBankProperties', objdata };
 }
@@ -81,7 +88,16 @@ function conveyorModule(project: Project): Json | null {
     objdata: {
       ManualPacketSpawning: false,
       SpeedConditions: [{ Speed: cv.speed, MaxPackets: cv.maxPackets }],
-      InitialPlantList: cv.plants.map((p) => ({ PlantType: p, Weight: 1 })),
+      InitialPlantList: cv.plants.map((p) => {
+        const entry: Json = { PlantType: p.type };
+        if (p.weight !== null) entry.Weight = p.weight;
+        if (p.maxCount !== null) entry.MaxCount = p.maxCount;
+        if (p.maxWeightFactor !== null) entry.MaxWeightFactor = p.maxWeightFactor;
+        if (p.maxCountCooldownSeconds !== null) entry.MaxCountCooldownSeconds = p.maxCountCooldownSeconds;
+        if (p.maxDelivered !== null) entry.MaxDelivered = p.maxDelivered;
+        if (p.forceBoosted) entry.ForceBoosted = true;
+        return entry;
+      }),
     },
   };
 }
@@ -111,6 +127,7 @@ function initialPlantsModule(project: Project): Json | null {
         GridX: p.x,
         GridY: p.y,
         TypeName: p.type,
+        Level: -1,
       })),
     },
   };
@@ -192,6 +209,7 @@ function waveObject(wave: Wave, index: number): Json {
     return entry;
   });
   const objdata: Json = { AdditionalPlantfood: wave.plantfood, Zombies: zombies };
+  if (wave.dynamicPlantfood.length > 0) objdata.DynamicPlantfood = wave.dynamicPlantfood;
   return {
     aliases: [`Wave${index + 1}`],
     objclass: 'SpawnZombiesJitteredWaveActionProps',
@@ -240,9 +258,26 @@ export function buildLevel(project: Project): LevelCode {
   if (level.sunDropper) modules.push(RTID(level.sunDropper, 'LevelModules'));
   if (level.lastStand.enabled) modules.push(RTID('LastStand', 'CurrentLevel'));
   if (level.startingPlantfood > 0) modules.push(RTID('StartingPF', 'CurrentLevel'));
+  if (project.objectives.enabled && project.objectives.challenges.length > 0) {
+    modules.push(RTID('ChallengeModule', 'CurrentLevel'));
+  }
+  if (level.cooldownMultiplier !== null && level.cooldownMultiplier >= 0) {
+    modules.push(RTID('CooldownMultiplier', 'CurrentLevel'));
+  }
+  if (level.difficultyRulesType) modules.push(RTID('LevelDifficultyScaling', 'CurrentLevel'));
+  if (level.minigames.boosterama) modules.push(RTID('Boosterama', 'CurrentLevel'));
+  if (level.minigames.invisighoul) modules.push(RTID('InvisiGhoul', 'CurrentLevel'));
+  if (level.minigames.bowlingLine) modules.push(RTID('BowlingLine', 'CurrentLevel'));
+  if (level.minigames.columnMinigame) modules.push(RTID('ColumnMinigame', 'CurrentLevel'));
+  if (level.minigames.notOKCorral) modules.push(RTID('NotOKCorral', 'CurrentLevel'));
+  if (level.scoring.enabled) modules.push(RTID('LevelScoring', 'CurrentLevel'));
   modules.push(RTID('ZombiesDeadWinCon', 'LevelModules'));
   modules.push(RTID('DefaultZombieWinCondition', 'LevelModules'));
   if (waveList.length) modules.push(RTID('NewWaves', 'CurrentLevel'));
+  // Keep module registrations from an imported level that we do not generate.
+  for (const extra of level.extraModules) {
+    if (!modules.includes(extra)) modules.push(extra);
+  }
 
   const definition: Json = {
     StartingSun: level.startingSun,
@@ -252,8 +287,19 @@ export function buildLevel(project: Project): LevelCode {
     StageModule: RTID(level.stageModule, 'LevelModules'),
     ResourceGroupNames: resourceGroups(project),
     Modules: modules,
-    AddBonusStartingSun: level.addBonusStartingSun,
   };
+  if (!level.addBonusStartingSun) definition.AddBonusStartingSun = false;
+  const nameZh = project.meta.nameZh || (project.level.name.match(/[\u4e00-\u9fff]/) ? project.level.name : '');
+  const nameEn = project.meta.nameEn || (/[\u4e00-\u9fff]/.test(project.level.name) ? '' : project.level.name);
+  if (nameZh || nameEn) {
+    definition.NameMultiLanguage = {
+      ...(nameEn ? { en: nameEn } : {}),
+      ...(nameZh ? { zh: nameZh } : {}),
+    };
+  }
+  if (project.meta.writenBy) definition.WrittenBy = project.meta.writenBy;
+  else if (project.meta.author) definition.WrittenBy = project.meta.author;
+  if (project.meta.uuid) definition.LevelUUID = project.meta.uuid;
   if (level.music === 'ultimate') definition.MusicType = 'MiniGame_A';
   if (level.music === 'minigame') {
     definition.MusicType = 'MiniGame_B';
@@ -269,6 +315,17 @@ export function buildLevel(project: Project): LevelCode {
   if (level.plantLevel !== 1) definition.PlantLevel = level.plantLevel;
   if (level.zombieLevel !== 1) definition.ZombieLevel = level.zombieLevel;
   if (level.gridItemLevel !== 1) definition.GridItemLevel = level.gridItemLevel;
+  if (level.levelPowerupSet) definition.LevelPowerupSet = level.levelPowerupSet;
+  if (level.forceNextLevel) definition.ForceNextLevel = level.forceNextLevel;
+  if (level.firstIntroNarrative) definition.FirstIntroNarrative = level.firstIntroNarrative;
+  if (level.repeatIntroNarrative) definition.ReplayIntroNarrative = level.repeatIntroNarrative;
+  if (level.firstOutroNarrative) definition.FirstOutroNarrative = level.firstOutroNarrative;
+  if (level.repeatOutroNarrative) definition.ReplayOutroNarrative = level.repeatOutroNarrative;
+  if (level.suppressAwardScreen) definition.SuppressAwardScreen = true;
+  if (level.disableSaveGame) definition.DisableSaveGame = true;
+  if (level.suppressPlantfoodPurchase) definition.SuppressPlantfoodPurchase = true;
+  if (level.disablePlantBoosts) definition.DisablePlantBoosts = true;
+  if (level.suppressSunSpawn) definition.SuppressSunSpawn = true;
   if (level.forceToWorldMap) definition.ForceToWorldMap = true;
   if (level.repeatPlayForceToWorldMap) definition.RepeatPlayForceToWorldMap = true;
   if (level.forceWarpTunnel) definition.ForceWarpTunnel = true;
@@ -289,6 +346,7 @@ export function buildLevel(project: Project): LevelCode {
   });
 
   const waveManager: Json = {
+    ZombieCountdownFirstWaveSecs: waves.zombieCountdownFirstWaveSecs,
     FlagWaveInterval: waves.flagWaveInterval,
     WaveCount: waveList.length,
     SuppressFlagZombie: waves.suppressFlagZombie,
@@ -302,6 +360,10 @@ export function buildLevel(project: Project): LevelCode {
   }
   if (waves.maxNextWaveHealthPercentage !== 1) {
     waveManager.MaxNextWaveHealthPercentage = waves.maxNextWaveHealthPercentage;
+  }
+  if (waves.waveSpendingPoints > 0) waveManager.WaveSpendingPoints = waves.waveSpendingPoints;
+  if (waves.waveSpendingPointIncrement > 0) {
+    waveManager.WaveSpendingPointIncrement = waves.waveSpendingPointIncrement;
   }
   if (waves.wavesAlwaysRandomized) waveManager.WavesAlwaysRandomized = true;
   if (level.levelJam) waveManager.LevelJam = level.levelJam;
@@ -326,6 +388,69 @@ export function buildLevel(project: Project): LevelCode {
   const pf = startingPlantfoodModule(project);
   if (pf) extras.push(pf);
 
+  // Objective challenges (StarChallenge module).
+  if (project.objectives.enabled && project.objectives.challenges.length > 0) {
+    extras.push({
+      aliases: ['ChallengeModule'],
+      objclass: 'StarChallengeModuleProperties',
+      objdata: {
+        Challenges: [project.objectives.challenges.filter((c) => typeof c === 'string' || (c && typeof c === 'object'))],
+        ChallengesAlwaysAvailable: project.objectives.challengesAlwaysAvailable,
+      },
+    });
+  }
+
+  // Advanced level modules from the ELM "Advanced Settings" panel.
+  if (level.cooldownMultiplier !== null && level.cooldownMultiplier >= 0) {
+    const objdata: Json = { CooldownMultiplier: level.cooldownMultiplier };
+    if (level.cooldownHomeworldExclude) {
+      objdata.HomeworldToExcludeFromOverride = level.cooldownHomeworldExclude;
+    }
+    extras.push({ aliases: ['CooldownMultiplier'], objclass: 'PlantCooldownModifierProperties', objdata });
+  }
+  if (level.difficultyRulesType) {
+    extras.push({
+      aliases: ['LevelDifficultyScaling'],
+      objclass: 'LevelDifficultyScalingModuleProperties',
+      objdata: { DifficultyRulesType: level.difficultyRulesType },
+    });
+  }
+  if (level.minigames.boosterama) {
+    extras.push({ aliases: ['Boosterama'], objclass: 'BoosteramaModuleProperties', objdata: {} });
+  }
+  if (level.minigames.invisighoul) {
+    extras.push({ aliases: ['InvisiGhoul'], objclass: 'InvisighoulMinigameProperties', objdata: {} });
+  }
+  if (level.minigames.bowlingLine) {
+    extras.push({
+      aliases: ['BowlingLine'],
+      objclass: 'BowlingMinigameProperties',
+      objdata: { BowlingFoulLine: level.minigames.bowlingFoulLine ?? 20 },
+    });
+  }
+  if (level.minigames.columnMinigame) {
+    extras.push({ aliases: ['ColumnMinigame'], objclass: 'ColumnMinigameProperties', objdata: {} });
+  }
+  if (level.minigames.notOKCorral) {
+    extras.push({
+      aliases: ['NotOKCorral'],
+      objclass: 'CowboyMinigameProperties',
+      objdata: { BeginString: level.minigames.notOKCorralBeginString || 'Plant the plant to begin' },
+    });
+  }
+  if (level.scoring.enabled) {
+    extras.push({
+      aliases: ['LevelScoring'],
+      objclass: 'LevelScoringModuleProperties',
+      objdata: {
+        PlantBonusMultiplier: level.scoring.plantBonusMultiplier,
+        PlantBonuses: [],
+        ScoringRulesType: level.scoring.scoringRulesType || 'Rift',
+        StartingPlantfood: level.scoring.startingPlantfood,
+      },
+    });
+  }
+
   if (escalation.enabled) {
     extras.push({
       aliases: ['Escalation'],
@@ -342,11 +467,11 @@ export function buildLevel(project: Project): LevelCode {
     });
   }
 
-  extras.push({
-    aliases: ['NewWaves'],
-    objclass: 'WaveManagerModuleProperties',
-    objdata: escalation.enabled ? { WaveManagerProps: RTID('WaveManager', 'CurrentLevel') } : {},
-  });
+  const newWavesData: Json = escalation.enabled
+    ? { WaveManagerProps: RTID('WaveManager', 'CurrentLevel') }
+    : {};
+  if (escalation.dynamicZombies.length > 0) newWavesData.DynamicZombies = escalation.dynamicZombies;
+  extras.push({ aliases: ['NewWaves'], objclass: 'WaveManagerModuleProperties', objdata: newWavesData });
   extras.push({ aliases: ['WaveManager'], objclass: 'WaveManagerProperties', objdata: waveManager });
   waveList.forEach((w, i) => {
     extras.push(waveObject(w, i));
@@ -355,6 +480,16 @@ export function buildLevel(project: Project): LevelCode {
   });
 
   objects.push(...extras);
+
+  // Re-emit objects from an imported level that the editor does not model.
+  const usedAliases = new Set<string>();
+  for (const obj of objects) for (const a of asAliasList(obj)) usedAliases.add(a);
+  for (const obj of project.extraObjects) {
+    const aliases = asAliasList(obj);
+    if (aliases.some((a) => usedAliases.has(a))) continue;
+    objects.push(cloneJson(obj));
+    for (const a of aliases) usedAliases.add(a);
+  }
 
   return {
     '#comment': `${project.meta.name} | ELM: ${project.meta.elmVersion} | ELM Studio ${APP_VERSION}`,

@@ -18,6 +18,7 @@ import {
   IconFilePlus,
   IconFolder,
   IconTheme,
+  IconDownload,
   useToast,
 } from './ui/primitives';
 import { OverviewTab } from './ui/OverviewTab';
@@ -25,6 +26,7 @@ import { LevelTab } from './ui/LevelTab';
 import { SeedBankTab } from './ui/SeedBankTab';
 import { WavesTab } from './ui/WavesTab';
 import { InitialTab } from './ui/InitialTab';
+import { AdvancedTab } from './ui/AdvancedTab';
 import { ReferenceTab } from './ui/ReferenceTab';
 import { ExportTab } from './ui/ExportTab';
 import { HelpTab } from './ui/HelpTab';
@@ -32,7 +34,7 @@ import { createProject } from './core/defaults';
 import { exportJson } from './core/export';
 import { importLevel } from './core/import';
 import { validate, summarize } from './core/validate';
-import { openTextFile, saveTextFile } from './core/platform';
+import { openFile, saveTextFile } from './core/platform';
 import type { TabId } from './ui/nav';
 import './styles.css';
 
@@ -42,8 +44,9 @@ const TABS: { id: TabId; icon: (p: { size?: number }) => JSX.Element }[] = [
   { id: 'seedbank', icon: IconSprout },
   { id: 'waves', icon: IconLayers },
   { id: 'initial', icon: IconTarget },
+  { id: 'advanced', icon: IconCode },
   { id: 'reference', icon: IconBook },
-  { id: 'export', icon: IconCode },
+  { id: 'export', icon: IconDownload },
   { id: 'help', icon: IconHelp },
 ];
 
@@ -91,10 +94,10 @@ export default function App() {
   };
 
   const open = async () => {
-    const file = await openTextFile();
+    const file = await openFile();
     if (!file) return;
     try {
-      const result = importLevel(file.content);
+      const result = await importLevel(file.bytes);
       replace(result.project);
       toast(`${file.name} ✓`, 'ok');
     } catch (err) {
@@ -148,6 +151,11 @@ export default function App() {
   const badges: Partial<Record<TabId, string>> = {
     waves: String(project.waveList.length),
     seedbank: project.seedBank.conveyor.enabled ? 'CV' : project.seedBank.enabled ? 'SB' : '—',
+    advanced: project.extraObjects.length
+      ? String(project.extraObjects.length)
+      : project.objectives.challenges.length
+        ? String(project.objectives.challenges.length)
+        : '',
     export: summary.errors ? String(summary.errors) : summary.warnings ? String(summary.warnings) : '✓',
   };
 
@@ -267,6 +275,7 @@ export default function App() {
         {tab === 'seedbank' && <SeedBankTab t={t} />}
         {tab === 'waves' && <WavesTab t={t} />}
         {tab === 'initial' && <InitialTab t={t} />}
+        {tab === 'advanced' && <AdvancedTab t={t} />}
         {tab === 'reference' && <ReferenceTab t={t} />}
         {tab === 'export' && <ExportTab t={t} />}
         {tab === 'help' && <HelpTab t={t} />}

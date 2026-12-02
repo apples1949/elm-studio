@@ -10,6 +10,9 @@
 
 export type Row = 0 | 1 | 2 | 3 | 4;
 
+/** A raw JSON object (level definition entry). */
+export type Json = Record<string, unknown>;
+
 export interface ZombieSpawn {
   id: string;
   /** Zombie codename, e.g. `mummy_armor1`. */
@@ -37,6 +40,8 @@ export interface Wave {
   randomiseRows: boolean;
   zombies: ZombieSpawn[];
   gravestones: GravestoneWave;
+  /** Per-difficulty plant food array written as `DynamicPlantfood`. */
+  dynamicPlantfood: number[];
   comment: string;
 }
 
@@ -52,13 +57,31 @@ export interface SeedBankSettings {
   /** These plants are removed ("exclude"). */
   excludeList: string[];
   /** Conveyor-belt bank instead of a chooser. */
-  conveyor: {
-    enabled: boolean;
-    speed: number;
-    maxPackets: number;
-    /** Plants on the belt, in order. */
-    plants: string[];
-  };
+  conveyor: ConveyorSettings;
+}
+
+export interface ConveyorPlant {
+  id: string;
+  type: string;
+  /** Relative drop weight (empty = engine default). */
+  weight: number | null;
+  /** Maximum simultaneously present packets. */
+  maxCount: number | null;
+  /** Weight factor once `maxCount` is reached. */
+  maxWeightFactor: number | null;
+  /** Cooldown override once `maxCount` is reached, in seconds. */
+  maxCountCooldownSeconds: number | null;
+  /** Total packets this plant may ever deliver. */
+  maxDelivered: number | null;
+  forceBoosted: boolean;
+}
+
+export interface ConveyorSettings {
+  enabled: boolean;
+  speed: number;
+  maxPackets: number;
+  /** Plants on the belt, in order. */
+  plants: ConveyorPlant[];
 }
 
 export type MusicType = 'normal' | 'ultimate' | 'minigame';
@@ -105,6 +128,52 @@ export interface LevelSettings {
   resourceGroups: string[];
   /** Suffix for RTID targets; `CurrentLevel` for most modules. */
   levelJam: string;
+  /* ---- level definition extras (ELM "Advanced Settings") ---- */
+  firstIntroNarrative: string;
+  repeatIntroNarrative: string;
+  firstOutroNarrative: string;
+  repeatOutroNarrative: string;
+  forceNextLevel: string;
+  suppressAwardScreen: boolean;
+  disableSaveGame: boolean;
+  suppressPlantfoodPurchase: boolean;
+  disablePlantBoosts: boolean;
+  suppressSunSpawn: boolean;
+  levelPowerupSet: string;
+  /** Plant cooldown multiplier (0 disables the module). */
+  cooldownMultiplier: number | null;
+  /** Homeworld excluded from the cooldown override. */
+  cooldownHomeworldExclude: string;
+  /** LevelDifficultyScalingModuleProperties.DifficultyRulesType. */
+  difficultyRulesType: string;
+  /** Module RTIDs from an imported level that this editor does not generate. */
+  extraModules: string[];
+  /** LevelScoringModuleProperties (score objectives). */
+  scoring: {
+    enabled: boolean;
+    scoringRulesType: string;
+    plantBonusMultiplier: number;
+    startingPlantfood: number;
+  };
+  minigames: {
+    boosterama: boolean;
+    invisighoul: boolean;
+    /** "Replace plants with bowling wallnuts along this column" minigame. */
+    bowlingLine: boolean;
+    bowlingFoulLine: number | null;
+    columnMinigame: boolean;
+    /** Not OK Corral (cowboy minigame) begin message. */
+    notOKCorral: boolean;
+    notOKCorralBeginString: string;
+  };
+}
+
+/** Objectives live in a StarChallengeModuleProperties module. */
+export interface ObjectiveSettings {
+  enabled: boolean;
+  /** Raw challenge objects, or bare RTID strings such as SaveMowers. */
+  challenges: (Json | string)[];
+  challengesAlwaysAvailable: boolean;
 }
 
 export interface EscalationSettings {
@@ -118,10 +187,20 @@ export interface EscalationSettings {
   plantfoodToSpawn: number;
   /** Zombie pool written into the escalation module. */
   pool: string[];
+  /**
+   * Per-difficulty auto-wave tables (`DynamicZombies`), kept as raw objects:
+   * `{ PointIncrementPerWave, StartingPoints, StartingWave, ZombiePool }`.
+   */
+  dynamicZombies: Json[];
 }
 
 export interface WaveSettings {
   flagWaveInterval: number;
+  /** Seconds before the first wave (pvsz2.ru always exports this). */
+  zombieCountdownFirstWaveSecs: number;
+  /** Auto wave point budget (`WaveSpendingPoints` / `...Increment`). */
+  waveSpendingPoints: number;
+  waveSpendingPointIncrement: number;
   minNextWaveHealthPercentage: number;
   maxNextWaveHealthPercentage: number;
   suppressFlagZombie: boolean;
@@ -152,11 +231,17 @@ export interface ProjectMeta {
   author: string;
   /** ELM revision the reference data came from. */
   elmVersion: string;
+  /** `NameMultiLanguage` — Chinese/English distribution names. */
+  nameZh: string;
+  nameEn: string;
+  /** `WritenBy` in the game format (the misspelling is official). */
+  writenBy: string;
+  uuid: string;
 }
 
 export interface Project {
   /** Schema version of this editor's own format. */
-  schema: 1;
+  schema: 2;
   meta: ProjectMeta;
   level: LevelSettings;
   escalation: EscalationSettings;
@@ -164,6 +249,13 @@ export interface Project {
   waveList: Wave[];
   seedBank: SeedBankSettings;
   initial: InitialSettings;
+  objectives: ObjectiveSettings;
+  /**
+   * Objects the editor does not model itself (imported from an existing level,
+   * or authored by hand). They are re-emitted verbatim so opening and saving a
+   * real level never drops modules such as vasebreaker, zomboss or events.
+   */
+  extraObjects: Json[];
 }
 
 /* ------------------------------------------------------------------ */

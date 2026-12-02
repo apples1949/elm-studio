@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Modal, IconSearch, TextInput } from './primitives';
 import { reference, zombiesBySection } from '../core/reference';
+import { plantLabel, zhSection, zhZombie } from '../core/zh';
 import type { ZombieRef } from '../core/types';
 import type { Dict } from '../i18n';
 
@@ -23,9 +24,17 @@ export function ZombiePicker({
     return all
       .map((g) => ({
         section: g.section,
-        items: g.items.filter(
-          (z) => z.code.includes(q) || z.name.toLowerCase().includes(q) || z.world.toLowerCase().includes(q),
-        ),
+        items: g.items.filter((z) => {
+          const zh = zhZombie(z.code);
+          const zhWorld = zhSection(z.world);
+          return (
+            z.code.includes(q) ||
+            z.name.toLowerCase().includes(q) ||
+            z.world.toLowerCase().includes(q) ||
+            (zh ? zh.toLowerCase().includes(q) : false) ||
+            (zhWorld ? zhWorld.toLowerCase().includes(q) : false)
+          );
+        }),
       }))
       .filter((g) => g.items.length > 0);
   }, [query]);
@@ -51,12 +60,18 @@ export function ZombiePicker({
       {groups.map((g) => (
         <div className="picker-group" key={g.section}>
           <div className="picker-group__title">
-            {g.section} <span className="faint">· {g.items.length}</span>
+            {zhSection(g.section) ?? g.section} <span className="faint">· {g.items.length}</span>
           </div>
           <div className="picker-list">
             {g.items.map((z) => (
-              <button type="button" className="picker-item" key={z.code} onClick={() => onPick(z.code)}>
-                <span>{z.name}</span>
+              <button
+                type="button"
+                className="picker-item"
+                key={z.code}
+                onClick={() => onPick(z.code)}
+                title={z.name}
+              >
+                <span>{zhZombie(z.code) ?? z.name}</span>
                 <span className="picker-item__code">{z.code}</span>
                 <span className="picker-item__cost">{z.cost ?? '—'}</span>
               </button>
@@ -85,7 +100,10 @@ export function PlantPicker({
   const [query, setQuery] = useState('');
   const plants = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? reference.plants.filter((p) => p.includes(q)) : reference.plants;
+    if (!q) return reference.plants;
+    return reference.plants.filter(
+      (p) => p.toLowerCase().includes(q) || plantLabel(p).toLowerCase().includes(q),
+    );
   }, [query]);
 
   return (
@@ -103,8 +121,8 @@ export function PlantPicker({
       </div>
       <div className="chips" style={{ marginBottom: 12 }}>
         {selected.map((p) => (
-          <span className="chip chip--accent" key={p}>
-            {p}
+          <span className="chip chip--accent" key={p} title={p}>
+            <span style={{ fontFamily: 'var(--font)' }}>{plantLabel(p)}</span>
             <button type="button" className="chip__x" onClick={() => onToggle(p)}>
               ×
             </button>
@@ -118,8 +136,10 @@ export function PlantPicker({
             key={p}
             className={selected.includes(p) ? 'picker-item picker-item--active' : 'picker-item'}
             onClick={() => onToggle(p)}
+            title={p}
           >
-            <span className="mono">{p}</span>
+            <span>{plantLabel(p)}</span>
+            <span className="mono faint small">{p}</span>
             {selected.includes(p) && <span style={{ marginLeft: 'auto', color: 'var(--accent)' }}>✓</span>}
           </button>
         ))}
@@ -141,5 +161,5 @@ export function StageInfo({ stageName }: { stageName: string }) {
 
 export function zombieName(code: string): string {
   const z: ZombieRef | undefined = reference.zombies.find((x) => x.code === code);
-  return z?.name ?? code;
+  return zhZombie(code) ?? z?.name ?? code;
 }

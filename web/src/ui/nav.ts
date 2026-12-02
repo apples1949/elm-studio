@@ -4,6 +4,7 @@ export type TabId =
   | 'seedbank'
   | 'waves'
   | 'initial'
+  | 'advanced'
   | 'reference'
   | 'export'
   | 'help';

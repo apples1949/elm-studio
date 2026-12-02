@@ -6,8 +6,8 @@
 
 [网页版](https://apples1949.github.io/elm-studio/) · [下载](https://github.com/apples1949/elm-studio/releases) · [关卡格式](docs/level-format.md) · [更新日志](CHANGELOG.md)
 
-[![license](https://img.shields.io/badge/license-MIT-5bd35a.svg)](LICENSE)
-[![version](https://img.shields.io/badge/version-1.0.0-58a6ff.svg)](CHANGELOG.md)
+[![license](https://img.shields.io/badge/license-GPL--3.0-5bd35a.svg)](LICENSE)
+[![version](https://img.shields.io/badge/version-1.1.0-58a6ff.svg)](CHANGELOG.md)
 
 <img src="docs/preview-desktop.png" alt="ELM Studio 桌面版" width="100%"/>
 
@@ -27,8 +27,8 @@ ELM Studio 依据两份资料实现：
 | 平台 | 形态 | 说明 |
 | --- | --- | --- |
 | 🌐 **网页版** | 静态站点 | 托管在 GitHub Pages，无需安装，数据存在浏览器本地 |
-| 🖥️ **电脑版** | Windows 单文件 exe（约 47 MB） | .NET + WebView2 原生窗口，带菜单、文件打开/保存对话框 |
-| 📱 **安卓版** | APK（约 0.13 MB） | WebView 外壳，保存到系统「下载」目录，支持文件选择导入 |
+| 🖥️ **电脑版** | Windows 单文件 exe（约 48 MB） | .NET + WebView2 原生窗口，带菜单、文件打开/保存对话框（JSON / RTON） |
+| 📱 **安卓版** | APK（约 0.14 MB） | WebView 外壳，保存到系统「下载」目录，支持文件选择导入（含 .rton） |
 
 三个平台运行的是**同一份前端构建产物**，功能完全一致。
 
@@ -41,8 +41,11 @@ ELM Studio 依据两份资料实现：
 - **关卡设置** —— 初始阳光 / 能量豆、植物等级、音乐类型、舞台、小推车、阳光掉落、奖励与礼盒表、资源组、解锁功能、墓碑模块、坚不可摧（Last Stand）、各类开关。
 - **卡槽与植物** —— 自选 / 白名单 / 黑名单 / 固定预设，另有传送带卡槽（Conveyor）与植物顺序。
 - **初始布置** —— 开局预放植物、场景物、僵尸（GridX / GridY）。
-- **代号图鉴** —— 全部僵尸（含点数、世界）、植物、舞台模块，点击即复制代号。
-- **导出 / 导入** —— 一键生成 ELM 兼容的 Level Code（紧凑或格式化），支持把已有代码粘回来解析（含从 Google 表格复制出的带引号、带 `=` 的形式）。
+- **代号图鉴** —— 全部僵尸（中文名 / 代号 / 点数 / 分类）、植物、舞台模块，点击即复制代号；中文名来自社区代码大全。
+- **导出 / 导入** —— 一键生成 ELM 兼容的 Level Code（紧凑或格式化），支持把已有代码粘回来解析（含从 Google 表格复制出的带引号、带 `=` 的形式）；**可直接读取 PvZ2 `.rton` 二进制关卡**，也能导出实验性 `.rton`。
+- **高级模块** —— 17 个目标挑战模板（阳光上限 / 限时击杀 / 摧毁场景物 / 保住小推车…）+ JSON 编辑、计分模块、多难度自动波、额外模块注册，以及**保留对象**：导入真实模组关卡时，编辑器不认识的对象（目标、花瓶、事件、僵尸类型…）原样保留并重新导出，不会丢模块。
+- **波次节奏** —— 首波延迟、自动波点数与递增、逐波 `DynamicPlantfood`、`DynamicZombies` 分难度配置。
+- **元数据** —— 中/英双语关卡名（`NameMultiLanguage`）、作者（`WrittenBy`）。
 - **校验** —— 空波次、未知代号、旗标间隔、点数超支、代码长度等检查。
 - **其他** —— 自动保存到 localStorage、撤销/重做、中英双语、深色/浅色主题、手机端自适应。
 
@@ -131,8 +134,13 @@ python tools/extract_reference.py "C:/path/to/ELM _ Ver-10.3（副本）.xlsx"
 | 舞台模块（含 `objdata` 资源组） | `Clipboard-Events` | 50 |
 | 小推车模块 | `Dictionary` | 14 |
 | 礼盒表 / 解锁功能 / 奖励参数 | `Dictionary` | — |
+| 中文名（僵尸 / 植物 / 舞台 / 设置项） | `pvz2代码大全`（社区代码大全）+ 两册大百科抽查 | 见 [docs/zh-names.md](docs/zh-names.md) |
 
-ELM 版本升级后重跑一次即可，无需改代码。
+ELM 版本升级后重跑一次即可，无需改代码。中文名用：
+
+```bash
+python tools/extract_zh_names.py "C:/Users/apples1949/Downloads/pvz2代码大全.json"
+```
 
 ---
 
@@ -169,7 +177,7 @@ elm-studio/
 ├─ desktop/              # Windows 外壳（.NET 10 + WebView2）
 ├─ android/              # 安卓外壳（Java WebView + aapt2/d8 构建）
 ├─ tools/                # 参考数据提取、图标生成、三平台构建脚本
-├─ docs/                 # 截图、关卡格式说明、可选 CI 工作流模板
+├─ docs/                 # 截图、关卡格式说明、中文名说明、在线编辑器调研、可选 CI 模板
 └─ tools/                # 参考数据提取、图标、三平台构建 + 发布脚本
 ```
 
@@ -200,18 +208,32 @@ git push origin main
 
 ---
 
+## 参考与调研
+
+- [docs/level-format.md](docs/level-format.md) —— 关卡 JSON 对象与 RTON 二进制布局
+- [docs/zh-names.md](docs/zh-names.md) —— 中文名来源与覆盖率
+- [docs/research/online-editors.md](docs/research/online-editors.md) —— 对 [pvsz2.ru/level-editor](https://en.pvsz2.ru/level-editor)、
+  [generator-levels.pages.dev](https://generator-levels.pages.dev/) 与 Gardendless 关卡规范的调研与差距分析
+
 ## 已知限制
 
 - 关卡代码的**旗标波由 `FlagWaveInterval` 决定**（每 N 波一旗），不支持"第 3、7 波是旗标"这种非等距旗标——这是游戏格式本身的限制。
 - ELM 表格里的**目标（Objectives）、彩陶/皮纳塔、Boss 特殊模块**等高级功能暂未图形化；可用「初始布置 / 资源组 / 额外模块」手工补，或用 ELM 表格生成后导入再导出。
 - 移动端编辑体验以查看与小改为目标，复杂编排建议用电脑版。
+- 逐波**事件动作**（风暴 / 潮汐 / 空降 / Raiding Party 等）尚未图形化：目前可用「高级模块」的保留对象或原始 JSON 补；
+  `DynamicPlantfood`、`DynamicZombies`、首波延迟已支持。
+- 初始布置目前是列表编辑，5×9 棋盘拖放编辑器在路线图中。
+- `.rton` 导出为实验性功能；导入已对真实社区关卡（PirateStage / 18 波 / 80 僵尸）验证过保留对象。
 
 ---
 
 ## 许可与致谢
 
-- 代码：MIT License（见 [LICENSE](LICENSE)）。
-- 关卡数据与格式：ELM 表格作者、[blazingzephyr/level-editor](https://github.com/blazingzephyr/level-editor) 与 PvZ2 模组社区。
+- 代码：**GNU GPL v3.0 or later**（见 [LICENSE](LICENSE)）。原因：RTON 编解码器移植自
+  [Twinning](https://github.com/twinstar6980/Twinning)（GPL-3.0），详见
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 关卡数据与格式：[blazingzephyr/level-editor](https://github.com/blazingzephyr/level-editor)（MIT）、
+  ELM (Easy Level Maker) 表格、社区代码大全与 PvZ2 模组社区。
 - 本项目为第三方工具，与 EA / PopCap 无关。
 
 <details>
@@ -229,8 +251,11 @@ or written straight into a mod leveldef.
 
 * Web: <https://apples1949.github.io/elm-studio/>
 * Releases (exe + apk): <https://github.com/apples1949/elm-studio/releases>
+* Import: ELM level-code JSON **and PvZ2 `.rton` binaries** (RTON decoder ported from Twinning)
+* Chinese display names for zombies/plants/stages/settings, extracted from the community code compendium
+* Preserves unknown level objects on import so real modded levels survive a round trip
 * Build: `npm install && npm run build`; `pwsh tools/build-desktop.ps1`; `pwsh tools/setup-android-toolchain.ps1 && pwsh tools/build-android.ps1`
 * Tests: `npm test`
-* License: MIT.
+* License: GPL-3.0-or-later (RTON code derives from Twinning).
 
 </details>

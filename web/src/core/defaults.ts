@@ -1,4 +1,4 @@
-import type { Project, Wave, ZombieSpawn } from './types';
+import type { ConveyorPlant, Project, Wave, ZombieSpawn } from './types';
 
 let counter = 0;
 
@@ -12,6 +12,19 @@ export function createSpawn(type = 'tutorial'): ZombieSpawn {
   return { id: uid('z'), type, row: null, column: null };
 }
 
+export function createConveyorPlant(type = ''): ConveyorPlant {
+  return {
+    id: uid('cv'),
+    type,
+    weight: null,
+    maxCount: null,
+    maxWeightFactor: null,
+    maxCountCooldownSeconds: null,
+    maxDelivered: null,
+    forceBoosted: false,
+  };
+}
+
 export function createWave(index = 0): Wave {
   const flag = (index + 1) % 4 === 0;
   return {
@@ -21,6 +34,7 @@ export function createWave(index = 0): Wave {
     randomiseRows: true,
     zombies: [],
     gravestones: { enabled: false, count: 3, columnStart: 5, columnEnd: 7 },
+    dynamicPlantfood: [],
     comment: '',
   };
 }
@@ -67,12 +81,16 @@ function demoWaves(): Wave[] {
 
 export function createProject(name = 'My Level'): Project {
   return {
-    schema: 1,
+    schema: 2,
     meta: {
       name,
       description: 'Custom Level',
       author: '',
       elmVersion: 'ELM Ver-10.3 · VNL v11.5',
+      nameZh: '',
+      nameEn: '',
+      writenBy: '',
+      uuid: '',
     },
     level: {
       name,
@@ -105,6 +123,36 @@ export function createProject(name = 'My Level'): Project {
       gameFeatures: [],
       resourceGroups: [],
       levelJam: '',
+      firstIntroNarrative: '',
+      repeatIntroNarrative: '',
+      firstOutroNarrative: '',
+      repeatOutroNarrative: '',
+      forceNextLevel: '',
+      suppressAwardScreen: false,
+      disableSaveGame: false,
+      suppressPlantfoodPurchase: false,
+      disablePlantBoosts: false,
+      suppressSunSpawn: false,
+      levelPowerupSet: '',
+      cooldownMultiplier: null,
+      cooldownHomeworldExclude: '',
+      difficultyRulesType: '',
+      extraModules: [],
+      minigames: {
+        boosterama: false,
+        invisighoul: false,
+        bowlingLine: false,
+        bowlingFoulLine: null,
+        columnMinigame: false,
+        notOKCorral: false,
+        notOKCorralBeginString: '',
+      },
+      scoring: {
+        enabled: false,
+        scoringRulesType: 'Rift',
+        plantBonusMultiplier: 0,
+        startingPlantfood: 0,
+      },
     },
     escalation: {
       enabled: true,
@@ -114,9 +162,13 @@ export function createProject(name = 'My Level'): Project {
       pointIncrementPerWave: 0,
       plantfoodToSpawn: 0,
       pool: [],
+      dynamicZombies: [],
     },
     waves: {
       flagWaveInterval: 4,
+      zombieCountdownFirstWaveSecs: 4,
+      waveSpendingPoints: 0,
+      waveSpendingPointIncrement: 0,
       minNextWaveHealthPercentage: 0.5,
       maxNextWaveHealthPercentage: 1,
       suppressFlagZombie: false,
@@ -133,6 +185,8 @@ export function createProject(name = 'My Level'): Project {
       conveyor: { enabled: false, speed: 2.5, maxPackets: 8, plants: [] },
     },
     initial: { plants: [], gridItems: [], zombies: [] },
+    objectives: { enabled: false, challenges: [], challengesAlwaysAvailable: true },
+    extraObjects: [],
   };
 }
 
@@ -140,21 +194,27 @@ export function createProject(name = 'My Level'): Project {
 export function migrateProject(input: unknown): Project {
   const base = createProject();
   if (!input || typeof input !== 'object') return base;
-  const p = input as Partial<Project>;
+  const p = input as Partial<Project> & { seedBank?: Record<string, unknown> };
   const merged: Project = {
     ...base,
     ...p,
-    schema: 1,
+    schema: 2,
     meta: { ...base.meta, ...(p.meta ?? {}) },
     level: {
       ...base.level,
       ...(p.level ?? {}),
       gravestones: { ...base.level.gravestones, ...(p.level?.gravestones ?? {}) },
       lastStand: { ...base.level.lastStand, ...(p.level?.lastStand ?? {}) },
+      minigames: { ...base.level.minigames, ...(p.level?.minigames ?? {}) },
+      scoring: { ...base.level.scoring, ...(p.level?.scoring ?? {}) },
       gameFeatures: p.level?.gameFeatures ?? [],
       resourceGroups: p.level?.resourceGroups ?? [],
     },
-    escalation: { ...base.escalation, ...(p.escalation ?? {}) },
+    escalation: {
+      ...base.escalation,
+      ...(p.escalation ?? {}),
+      dynamicZombies: p.escalation?.dynamicZombies ?? [],
+    },
     waves: {
       ...base.waves,
       ...(p.waves ?? {}),
@@ -174,11 +234,22 @@ export function migrateProject(input: unknown): Project {
       gridItems: p.initial?.gridItems ?? [],
       zombies: p.initial?.zombies ?? [],
     },
+    objectives: {
+      enabled: p.objectives?.enabled ?? false,
+      challenges: p.objectives?.challenges ?? [],
+      challengesAlwaysAvailable: p.objectives?.challengesAlwaysAvailable ?? true,
+    },
+    extraObjects: p.extraObjects ?? [],
   };
+  const rawPlants = (p.seedBank as { conveyor?: { plants?: unknown[] } } | undefined)?.conveyor?.plants ?? [];
+  merged.seedBank.conveyor.plants = rawPlants.map((item) =>
+    typeof item === 'string' ? createConveyorPlant(item) : (item as ConveyorPlant),
+  );
   merged.waveList = merged.waveList.map((w) => ({
     ...createWave(0),
     ...w,
     zombies: (w.zombies ?? []).map((z) => ({ ...createSpawn(z.type), ...z })),
+    dynamicPlantfood: w.dynamicPlantfood ?? [],
     gravestones: { ...createWave(0).gravestones, ...(w.gravestones ?? {}) },
   }));
   return merged;

@@ -229,12 +229,43 @@ internal sealed class MainForm : Form
                     }
                     return;
                 }
+                case "save-binary":
+                {
+                    var name = root.TryGetProperty("name", out var n) ? n.GetString() ?? "level.rton" : "level.rton";
+                    var base64 = root.TryGetProperty("base64", out var b) ? b.GetString() ?? "" : "";
+                    using var dialog = new SaveFileDialog
+                    {
+                        Title = "Save RTON level",
+                        FileName = name,
+                        Filter = "RTON (*.rton)|*.rton|All files (*.*)|*.*",
+                        DefaultExt = "rton",
+                        AddExtension = true,
+                        OverwritePrompt = true,
+                    };
+                    if (dialog.ShowDialog(this) != DialogResult.OK)
+                    {
+                        Reply(id, false, "");
+                        return;
+                    }
+                    try
+                    {
+                        // RTON export: the web layer sends raw bytes as base64.
+                        File.WriteAllBytes(dialog.FileName, Convert.FromBase64String(base64));
+                        Reply(id, true, dialog.FileName);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(this, ex.Message, "Could not save", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        Reply(id, false, "");
+                    }
+                    return;
+                }
                 case "open-file":
                 {
                     using var dialog = new OpenFileDialog
                     {
                         Title = "Open level",
-                        Filter = "Level JSON (*.json)|*.json|ELM level code (*.txt)|*.txt|All files (*.*)|*.*",
+                        Filter = "Level files (*.json;*.rton)|*.json;*.rton|All files (*.*)|*.*",
                         CheckFileExists = true,
                     };
                     if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -244,8 +275,14 @@ internal sealed class MainForm : Form
                     }
                     try
                     {
-                        var content = File.ReadAllText(dialog.FileName);
-                        var payload = JsonSerializer.Serialize(new { name = Path.GetFileName(dialog.FileName), content });
+                        // Level files may be binary (PvZ2 .rton), so always hand the web
+                        // layer raw bytes as base64 inside a JSON string payload.
+                        var bytes = File.ReadAllBytes(dialog.FileName);
+                        var payload = JsonSerializer.Serialize(new
+                        {
+                            name = Path.GetFileName(dialog.FileName),
+                            base64 = Convert.ToBase64String(bytes),
+                        });
                         Reply(id, true, payload);
                     }
                     catch (Exception ex)

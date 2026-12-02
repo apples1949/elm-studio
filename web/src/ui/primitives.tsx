@@ -353,9 +353,19 @@ export function Toggle({
   );
 }
 
-export function Chip({ children, onRemove, accent }: { children: ReactNode; onRemove?: () => void; accent?: boolean }) {
+export function Chip({
+  children,
+  onRemove,
+  accent,
+  title,
+}: {
+  children: ReactNode;
+  onRemove?: () => void;
+  accent?: boolean;
+  title?: string;
+}) {
   return (
-    <span className={accent ? 'chip chip--accent' : 'chip'}>
+    <span className={accent ? 'chip chip--accent' : 'chip'} title={title}>
       {children}
       {onRemove && (
         <button type="button" className="chip__x" onClick={onRemove} aria-label="remove">

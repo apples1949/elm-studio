@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Card, Badge, IconSearch, useToast } from './primitives';
 import { reference, zombiesBySection } from '../core/reference';
+import { plantLabel, zhSection, zhStage, zhZombie } from '../core/zh';
 import { copyToClipboard } from '../core/platform';
 import type { Dict } from '../i18n';
 
@@ -11,31 +12,45 @@ export function ReferenceTab({ t }: { t: Dict }) {
   const [query, setQuery] = useState('');
   const toast = useToast();
 
+  const q = query.trim().toLowerCase();
+
   const groups = useMemo(() => {
-    const q = query.trim().toLowerCase();
     const all = zombiesBySection();
     if (!q) return all;
     return all
       .map((g) => ({
         section: g.section,
-        items: g.items.filter((z) => z.code.includes(q) || z.name.toLowerCase().includes(q)),
+        items: g.items.filter((z) => {
+          const zh = zhZombie(z.code);
+          return (
+            z.code.toLowerCase().includes(q) ||
+            z.name.toLowerCase().includes(q) ||
+            (zh ? zh.toLowerCase().includes(q) : false)
+          );
+        }),
       }))
       .filter((g) => g.items.length > 0);
-  }, [query]);
+  }, [q]);
 
   const plants = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return q ? reference.plants.filter((p) => p.includes(q)) : reference.plants;
-  }, [query]);
+    if (!q) return reference.plants;
+    return reference.plants.filter(
+      (p) => p.toLowerCase().includes(q) || plantLabel(p).toLowerCase().includes(q),
+    );
+  }, [q]);
 
   const stages = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return q ? reference.stages.filter((s) => s.name.toLowerCase().includes(q)) : reference.stages;
-  }, [query]);
+    if (!q) return reference.stages;
+    return reference.stages.filter((s) => {
+      const zh = zhStage(s.name);
+      return s.name.toLowerCase().includes(q) || (zh ? zh.toLowerCase().includes(q) : false);
+    });
+  }, [q]);
 
-  const copy = async (code: string) => {
+  const copy = async (code: string, zhName?: string) => {
     const ok = await copyToClipboard(code);
-    toast(ok ? `${t.common.copied}: ${code}` : code, ok ? 'ok' : 'err');
+    const label = zhName && zhName !== code ? `${zhName} · ${code}` : code;
+    toast(ok ? `${t.common.copied}: ${label}` : code, ok ? 'ok' : 'err');
   };
 
   return (
@@ -79,7 +94,7 @@ export function ReferenceTab({ t }: { t: Dict }) {
       {tab === 'zombies' && (
         <Card flush>
           <div className="table-wrap" style={{ maxHeight: '68vh' }}>
-            <table className="table">
+            <table className="table" style={{ minWidth: 560 }}>
               <thead>
                 <tr>
                   <th>{t.reference.name}</th>
@@ -92,15 +107,15 @@ export function ReferenceTab({ t }: { t: Dict }) {
                 <tbody key={g.section}>
                   <tr style={{ pointerEvents: 'none' }}>
                     <td colSpan={4} style={{ background: 'var(--bg-card-2)', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-faint)', fontWeight: 650 }}>
-                      {g.section} · {g.items.length}
+                      {zhSection(g.section) ?? g.section} · {g.items.length}
                     </td>
                   </tr>
                   {g.items.map((z) => (
-                    <tr key={z.code} onClick={() => copy(z.code)} title={t.reference.clickCopy}>
-                      <td>{z.name}</td>
+                    <tr key={z.code} onClick={() => copy(z.code, zhZombie(z.code) ?? z.name)} title={t.reference.clickCopy}>
+                      <td style={{ whiteSpace: 'nowrap' }}>{zhZombie(z.code) ?? z.name}</td>
                       <td className="mono">{z.code}</td>
                       <td className="num">{z.cost ?? '—'}</td>
-                      <td className="faint small">{z.world}</td>
+                      <td className="faint small" style={{ whiteSpace: 'nowrap' }}>{zhSection(z.world) ?? z.world}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -114,8 +129,16 @@ export function ReferenceTab({ t }: { t: Dict }) {
         <Card>
           <div className="chips">
             {plants.map((p) => (
-              <button type="button" key={p} className="chip" onClick={() => copy(p)} style={{ cursor: 'pointer' }}>
-                {p}
+              <button
+                type="button"
+                key={p}
+                className="chip"
+                onClick={() => copy(p, plantLabel(p))}
+                title={t.reference.clickCopy}
+                style={{ cursor: 'pointer' }}
+              >
+                <span style={{ fontFamily: 'var(--font)' }}>{plantLabel(p)}</span>
+                <span style={{ color: 'var(--text-faint)' }}>{p}</span>
               </button>
             ))}
           </div>
@@ -135,8 +158,11 @@ export function ReferenceTab({ t }: { t: Dict }) {
               </thead>
               <tbody>
                 {stages.map((s) => (
-                  <tr key={s.name} onClick={() => copy(s.name)} title={t.reference.clickCopy}>
-                    <td className="mono">{s.name}</td>
+                  <tr key={s.name} onClick={() => copy(s.name, zhStage(s.name))} title={t.reference.clickCopy}>
+                    <td>
+                      <span>{zhStage(s.name) ?? s.name}</span>
+                      <span className="mono faint small" style={{ marginLeft: 8 }}>{s.name}</span>
+                    </td>
                     <td className="faint small">{s.objclass}</td>
                     <td className="faint small">{s.resourceGroups.slice(0, 4).join(', ')}{s.resourceGroups.length > 4 ? '…' : ''}</td>
                   </tr>

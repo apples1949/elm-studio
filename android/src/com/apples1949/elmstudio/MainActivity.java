@@ -9,6 +9,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -24,6 +25,7 @@ import android.widget.Toast;
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -137,13 +139,16 @@ public class MainActivity extends Activity {
 
         try (InputStream in = getContentResolver().openInputStream(uri)) {
             if (in == null) return;
+            // Level files may be binary (PvZ2 .rton): collect raw bytes, then hand the
+            // page unwrapped base64 so `atob` round-trips every byte value.
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buffer = new byte[8192];
-            StringBuilder sb = new StringBuilder();
             int read;
             while ((read = in.read(buffer)) != -1) {
-                sb.append(new String(buffer, 0, read, StandardCharsets.UTF_8));
+                out.write(buffer, 0, read);
             }
-            String script = "window.__elmFilePicked(" + JSONObject.quote(name) + "," + JSONObject.quote(sb.toString()) + ")";
+            String b64 = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+            String script = "window.__elmFilePicked(" + JSONObject.quote(name) + "," + JSONObject.quote(b64) + ")";
             web.evaluateJavascript(script, null);
         } catch (Exception e) {
             toast("打开失败 / open failed: " + e.getMessage());
@@ -231,6 +236,45 @@ public class MainActivity extends Activity {
                     File outFile = new File(dir, safe);
                     try (FileOutputStream out = new FileOutputStream(outFile)) {
                         out.write(content.getBytes(StandardCharsets.UTF_8));
+                    }
+                    location = outFile.getAbsolutePath();
+                }
+                toast("已保存 / saved: " + location);
+                return location;
+            } catch (Exception e) {
+                toast("保存失败 / save failed: " + e.getMessage());
+                return "";
+            }
+        }
+
+        @JavascriptInterface
+        public String saveBinaryFile(String name, String base64) {
+            try {
+                String safe = name == null || name.isEmpty() ? "level.rton" : name.replaceAll("[\\\\/:*?\"<>|]", "_");
+                byte[] bytes = Base64.decode(base64 == null ? "" : base64, Base64.DEFAULT);
+                String location;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.Downloads.DISPLAY_NAME, safe);
+                    values.put(MediaStore.Downloads.MIME_TYPE, "application/octet-stream");
+                    values.put(MediaStore.Downloads.IS_PENDING, 1);
+                    Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                    if (uri == null) throw new IllegalStateException("无法创建下载条目");
+                    try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                        if (out == null) throw new IllegalStateException("无法写入下载条目");
+                        out.write(bytes);
+                    }
+                    values.clear();
+                    values.put(MediaStore.Downloads.IS_PENDING, 0);
+                    getContentResolver().update(uri, values, null, null);
+                    location = "Download/" + safe;
+                } else {
+                    File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    if (dir == null) dir = getFilesDir();
+                    if (!dir.exists()) dir.mkdirs();
+                    File outFile = new File(dir, safe);
+                    try (FileOutputStream out = new FileOutputStream(outFile)) {
+                        out.write(bytes);
                     }
                     location = outFile.getAbsolutePath();
                 }

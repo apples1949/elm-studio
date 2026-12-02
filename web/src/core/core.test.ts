@@ -3,6 +3,7 @@ import { createProject, createSpawn, createWave } from './defaults';
 import { buildLevel, exportJson, projectCost, waveCost, zombiePool } from './export';
 import { importLevel, cleanLevelCode } from './import';
 import { validate } from './validate';
+import { CHALLENGE_TEMPLATES } from './challenges';
 
 describe('level export', () => {
   it('emits one LevelDefinition with the expected modules', () => {
@@ -90,7 +91,7 @@ describe('level export', () => {
 });
 
 describe('level import', () => {
-  it('round-trips a project through export and import', () => {
+  it('round-trips a project through export and import', async () => {
     const project = createProject('Round Trip');
     project.level.startingSun = 175;
     project.level.mower = 'EgyptMowers';
@@ -105,7 +106,7 @@ describe('level import', () => {
     project.waveList[3].plantfood = 2;
 
     const json = exportJson(project);
-    const { project: back, warnings } = importLevel(json);
+    const { project: back, warnings } = await importLevel(json);
 
     expect(warnings).toEqual([]);
     expect(back.level.name).toBe('Round Trip');
@@ -123,27 +124,182 @@ describe('level import', () => {
     expect(back.waveList[3].flag).toBe(true);
   });
 
-  it('re-exports an imported project to the same level code', () => {
+  it('re-exports an imported project to the same level code', async () => {
     const project = createProject('Stable');
     project.waveList = [createWave(0)];
     project.waveList[0].zombies = [createSpawn('mummy')];
     const once = exportJson(project);
-    const twice = exportJson(importLevel(once).project);
+    const twice = exportJson((await importLevel(once)).project);
     expect(twice).toBe(once);
   });
 
-  it('accepts quotes and a leading equals sign from spreadsheet cells', () => {
+  it('accepts quotes and a leading equals sign from spreadsheet cells', async () => {
     const project = createProject('Sheet Copy');
     const raw = exportJson(project, true);
     const quoted = `"${raw.replace(/"/g, '""')}"`;
     expect(cleanLevelCode(quoted).startsWith('{')).toBe(true);
-    expect(importLevel(quoted).project.level.name).toBe('Sheet Copy');
-    expect(importLevel(`=${raw}`).project.level.name).toBe('Sheet Copy');
+    expect((await importLevel(quoted)).project.level.name).toBe('Sheet Copy');
+    expect((await importLevel(`=${raw}`)).project.level.name).toBe('Sheet Copy');
   });
 
-  it('rejects text that is not a level code', () => {
-    expect(() => importLevel('not json')).toThrow();
-    expect(() => importLevel('{"objects": []}')).toThrow();
+  it('rejects text that is not a level code', async () => {
+    await expect(importLevel('not json')).rejects.toThrow();
+    await expect(importLevel('{"objects": []}')).rejects.toThrow();
+  });
+});
+
+describe('advanced modules', () => {
+  it('emits and re-imports objective challenges', async () => {
+    const project = createProject('Objectives');
+    project.objectives.enabled = true;
+    project.objectives.challenges = [
+      {
+        aliases: ['ProtectThePlant'],
+        objclass: 'ProtectThePlantChallengeProperties',
+        objdata: { Plants: [{ GridX: 3, GridY: 2, PlantType: 'sunflower' }], MustProtectCount: 1 },
+      },
+    ];
+    const level = buildLevel(project);
+    const challenge = level.objects.find((o) => o.objclass === 'StarChallengeModuleProperties');
+    expect(challenge).toBeTruthy();
+    expect((challenge!.objdata as { Challenges: unknown[][] }).Challenges[0]).toHaveLength(1);
+    const def = level.objects.find((o) => o.objclass === 'LevelDefinition');
+    expect((def!.objdata as { Modules: string[] }).Modules).toContain('RTID(ChallengeModule@CurrentLevel)');
+
+    const back = await importLevel(exportJson(project));
+    expect(back.project.objectives.challenges).toHaveLength(1);
+    expect(back.project.objectives.enabled).toBe(true);
+  });
+
+  it('preserves unknown objects and module registrations across a round trip', async () => {
+    const project = createProject('Preserve Me');
+    project.extraObjects = [
+      { aliases: ['MyCustomModule'], objclass: 'CustomModuleProperties', objdata: { Value: 7 } },
+    ];
+    project.level.extraModules = ['RTID(MyCustomModule@CurrentLevel)'];
+
+    const once = exportJson(project);
+    expect(once).toContain('CustomModuleProperties');
+    expect(once).toContain('RTID(MyCustomModule@CurrentLevel)');
+
+    const { project: back } = await importLevel(once);
+    expect(back.extraObjects).toHaveLength(1);
+    expect(back.extraObjects[0].objclass).toBe('CustomModuleProperties');
+    expect(back.level.extraModules).toContain('RTID(MyCustomModule@CurrentLevel)');
+
+    const twice = exportJson(back);
+    expect(twice).toContain('CustomModuleProperties');
+    expect(twice).toContain('RTID(MyCustomModule@CurrentLevel)');
+  });
+
+  it('emits conveyor per-plant settings and level extras', async () => {
+    const project = createProject('Extras');
+    project.seedBank.conveyor.enabled = true;
+    project.seedBank.conveyor.plants = [
+      {
+        id: 'p1',
+        type: 'sunflower',
+        weight: 3,
+        maxCount: 2,
+        maxWeightFactor: 0.5,
+        maxCountCooldownSeconds: 4,
+        maxDelivered: 9,
+        forceBoosted: true,
+      },
+    ];
+    project.level.suppressAwardScreen = true;
+    project.level.firstIntroNarrative = 'egypt_intro';
+    project.level.cooldownMultiplier = 0.5;
+    project.level.minigames.boosterama = true;
+
+    const json = exportJson(project);
+    const level = JSON.parse(json) as { objects: { objclass: string; objdata: Record<string, unknown> }[] };
+    const conveyor = level.objects.find((o) => o.objclass === 'ConveyorSeedBankProperties');
+    const plants = (conveyor!.objdata.InitialPlantList as Record<string, unknown>[])[0];
+    expect(plants.Weight).toBe(3);
+    expect(plants.MaxCount).toBe(2);
+    expect(plants.MaxDelivered).toBe(9);
+    expect(plants.ForceBoosted).toBe(true);
+
+    const def = level.objects.find((o) => o.objclass === 'LevelDefinition');
+    expect(def!.objdata.SuppressAwardScreen).toBe(true);
+    expect(def!.objdata.FirstIntroNarrative).toBe('egypt_intro');
+    expect(level.objects.some((o) => o.objclass === 'PlantCooldownModifierProperties')).toBe(true);
+    expect(level.objects.some((o) => o.objclass === 'BoosteramaModuleProperties')).toBe(true);
+
+    const { project: back } = await importLevel(json);
+    expect(back.seedBank.conveyor.plants[0].weight).toBe(3);
+    expect(back.level.cooldownMultiplier).toBe(0.5);
+    expect(back.level.minigames.boosterama).toBe(true);
+  });
+});
+
+describe('challenge templates and verified keys', () => {
+  it('every template builds a valid object or an RTID string', () => {
+    for (const tpl of CHALLENGE_TEMPLATES) {
+      const value = tpl.make();
+      if (typeof value === 'string') {
+        expect(value.startsWith('RTID(')).toBe(true);
+      } else {
+        expect(typeof value.objclass).toBe('string');
+        expect(value.objdata && typeof value.objdata === 'object').toBe(true);
+      }
+    }
+  });
+
+  it('exports a mix of challenge objects and module references', async () => {
+    const project = createProject('Mixed Challenges');
+    project.objectives.enabled = true;
+    project.objectives.challenges = [
+      { aliases: ['SunUsed'], objclass: 'StarChallengeSunUsedProps', objdata: { MaximumSun: 1500 } },
+      'RTID(SaveMowers@LevelModules)',
+    ];
+    const json = exportJson(project);
+    expect(json).toContain('StarChallengeSunUsedProps');
+    expect(json).toContain('RTID(SaveMowers@LevelModules)');
+
+    const { project: back } = await importLevel(json);
+    expect(back.objectives.challenges).toHaveLength(2);
+    expect(typeof back.objectives.challenges[1]).toBe('string');
+  });
+
+  it('keeps SelectionMethod preset and writes Level -1 entries', () => {
+    const project = createProject('Preset');
+    project.seedBank.selectionMethod = 'preset';
+    project.seedBank.presetPlants = ['sunflower', 'wallnut'];
+    const level = JSON.parse(exportJson(project)) as { objects: { objclass: string; objdata: Record<string, unknown> }[] };
+    const bank = level.objects.find((o) => o.objclass === 'SeedBankProperties')!;
+    expect(bank.objdata.SelectionMethod).toBe('preset');
+    const preset = bank.objdata.PresetPlantList as { PlantType: string; Level: number }[];
+    expect(preset[0]).toEqual({ Level: -1, PlantType: 'sunflower' });
+  });
+
+  it('writes the first wave delay and auto wave points', () => {
+    const project = createProject('Timing');
+    project.waves.zombieCountdownFirstWaveSecs = 12;
+    project.waves.waveSpendingPoints = 100;
+    project.waves.waveSpendingPointIncrement = 20;
+    const level = JSON.parse(exportJson(project)) as { objects: { objclass: string; objdata: Record<string, unknown> }[] };
+    const manager = level.objects.find((o) => o.objclass === 'WaveManagerProperties')!;
+    expect(manager.objdata.ZombieCountdownFirstWaveSecs).toBe(12);
+    expect(manager.objdata.WaveSpendingPoints).toBe(100);
+    expect(manager.objdata.WaveSpendingPointIncrement).toBe(20);
+  });
+
+  it('writes DynamicPlantfood and DynamicZombies when present', () => {
+    const project = createProject('Dynamic');
+    project.waveList = [createWave(0)];
+    project.waveList[0].zombies = [createSpawn('mummy')];
+    project.waveList[0].dynamicPlantfood = [1, 1, 0, 0];
+    project.escalation.dynamicZombies = [
+      {},
+      { PointIncrementPerWave: 20, StartingPoints: 100, StartingWave: 5, ZombiePool: ['RTID(mummy@ZombieTypes)'] },
+    ];
+    const level = JSON.parse(exportJson(project)) as { objects: { objclass: string; objdata: Record<string, unknown> }[] };
+    const wave = level.objects.find((o) => o.objclass === 'SpawnZombiesJitteredWaveActionProps')!;
+    expect(wave.objdata.DynamicPlantfood).toEqual([1, 1, 0, 0]);
+    const wavesModule = level.objects.find((o) => o.objclass === 'WaveManagerModuleProperties')!;
+    expect((wavesModule.objdata.DynamicZombies as unknown[]).length).toBe(2);
   });
 });
 
