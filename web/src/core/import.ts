@@ -271,16 +271,36 @@ export function importParsed(parsed: unknown): ImportResult {
     const c = asObj(cvObj.objdata);
     project.seedBank.conveyor.enabled = true;
     project.seedBank.enabled = true;
-    const speeds = asArr(c.SpeedConditions).map(asObj);
-    if (speeds[0]) {
-      project.seedBank.conveyor.speed = asNum(speeds[0].Speed, 2.5);
-      project.seedBank.conveyor.maxPackets = asNum(speeds[0].MaxPackets, 8);
+    if (asArr(c.SpeedConditions).length > 0) {
+      project.seedBank.conveyor.speedConditions = asArr(c.SpeedConditions).map((raw) => {
+      const entry = asObj(raw);
+      return {
+        id: uid('cs'),
+        speed: entry.Speed === undefined ? null : asNum(entry.Speed, 2.5),
+        maxPackets: entry.MaxPackets === undefined ? null : asNum(entry.MaxPackets, 8),
+      };
+    });
+    project.seedBank.conveyor.dropDelayConditions = asArr(c.DropDelayConditions).map((raw) => {
+      const entry = asObj(raw);
+      return {
+        id: uid('cd'),
+        delay: entry.Delay === undefined ? null : asNum(entry.Delay, 4),
+        maxPackets: entry.MaxPackets === undefined ? null : asNum(entry.MaxPackets, 0),
+      };
+    });
+    project.seedBank.conveyor.manualPacketSpawning = asBool(c.ManualPacketSpawning);
+    if (project.seedBank.conveyor.speedConditions.length === 0) {
+      project.seedBank.conveyor.speedConditions = [{ id: uid('cs'), speed: 2.5, maxPackets: 8 }];
+    }
     }
     project.seedBank.conveyor.plants = asArr(c.InitialPlantList).map((p) => {
       const o = asObj(p);
       const plant = createConveyorPlant(asStr(o.PlantType));
+      plant.level = o.Level === undefined ? null : asNum(o.Level, -1);
       plant.weight = o.Weight === undefined ? null : asNum(o.Weight, 1);
+      plant.minCount = o.MinCount === undefined ? null : asNum(o.MinCount, 0);
       plant.maxCount = o.MaxCount === undefined ? null : asNum(o.MaxCount, 1);
+      plant.minWeightFactor = o.MinWeightFactor === undefined ? null : asNum(o.MinWeightFactor, 0);
       plant.maxWeightFactor = o.MaxWeightFactor === undefined ? null : asNum(o.MaxWeightFactor, 0);
       plant.maxCountCooldownSeconds =
         o.MaxCountCooldownSeconds === undefined ? null : asNum(o.MaxCountCooldownSeconds, 0);

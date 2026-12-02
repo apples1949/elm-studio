@@ -80,11 +80,16 @@ export interface SeedBankSettings {
 export interface ConveyorPlant {
   id: string;
   type: string;
+  /** Plant level (null = engine default, -1 = follow player level). */
+  level: number | null;
   /** Relative drop weight (empty = engine default). */
   weight: number | null;
+  /** Minimum simultaneously present packets. */
+  minCount: number | null;
   /** Maximum simultaneously present packets. */
   maxCount: number | null;
-  /** Weight factor once `maxCount` is reached. */
+  /** Weight factor once `minCount`/`maxCount` is reached. */
+  minWeightFactor: number | null;
   maxWeightFactor: number | null;
   /** Cooldown override once `maxCount` is reached, in seconds. */
   maxCountCooldownSeconds: number | null;
@@ -93,10 +98,28 @@ export interface ConveyorPlant {
   forceBoosted: boolean;
 }
 
+/** One `SpeedConditions` entry: belt speed and the packet cap it applies to. */
+export interface ConveyorSpeedCondition {
+  id: string;
+  speed: number | null;
+  maxPackets: number | null;
+}
+
+/** One `DropDelayConditions` entry: delay before the next packet is dropped. */
+export interface ConveyorDropDelay {
+  id: string;
+  delay: number | null;
+  maxPackets: number | null;
+}
+
 export interface ConveyorSettings {
   enabled: boolean;
-  speed: number;
-  maxPackets: number;
+  /** `ManualPacketSpawning`: the player taps to release packets. */
+  manualPacketSpawning: boolean;
+  /** Ordered `SpeedConditions` (first match wins in game). */
+  speedConditions: ConveyorSpeedCondition[];
+  /** Ordered `DropDelayConditions`. */
+  dropDelayConditions: ConveyorDropDelay[];
   /** Plants on the belt, in order. */
   plants: ConveyorPlant[];
 }

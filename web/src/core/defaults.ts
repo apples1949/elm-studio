@@ -1,4 +1,14 @@
-import type { ConveyorPlant, PowerTile, Project, RailTrack, Railcart, Wave, ZombieSpawn } from './types';
+import type {
+  ConveyorDropDelay,
+  ConveyorPlant,
+  ConveyorSpeedCondition,
+  PowerTile,
+  Project,
+  RailTrack,
+  Railcart,
+  Wave,
+  ZombieSpawn,
+} from './types';
 
 let counter = 0;
 
@@ -16,13 +26,24 @@ export function createConveyorPlant(type = ''): ConveyorPlant {
   return {
     id: uid('cv'),
     type,
+    level: null,
     weight: null,
+    minCount: null,
     maxCount: null,
+    minWeightFactor: null,
     maxWeightFactor: null,
     maxCountCooldownSeconds: null,
     maxDelivered: null,
     forceBoosted: false,
   };
+}
+
+export function createConveyorSpeedCondition(speed = 2.5, maxPackets: number | null = null): ConveyorSpeedCondition {
+  return { id: uid('cs'), speed, maxPackets };
+}
+
+export function createConveyorDropDelay(delay = 4, maxPackets: number | null = null): ConveyorDropDelay {
+  return { id: uid('cd'), delay, maxPackets };
 }
 
 function createEventId(): string {
@@ -206,7 +227,13 @@ export function createProject(name = 'My Level'): Project {
       presetPlants: [],
       includeList: [],
       excludeList: [],
-      conveyor: { enabled: false, speed: 2.5, maxPackets: 8, plants: [] },
+      conveyor: {
+        enabled: false,
+        manualPacketSpawning: false,
+        speedConditions: [createConveyorSpeedCondition(2.5, 8)],
+        dropDelayConditions: [],
+        plants: [],
+      },
     },
     initial: { plants: [], gridItems: [], zombies: [], powerTiles: [] },
     objectives: { enabled: false, challenges: [], challengesAlwaysAvailable: true },
@@ -266,10 +293,24 @@ export function migrateProject(input: unknown): Project {
     },
     extraObjects: p.extraObjects ?? [],
   };
-  const rawPlants = (p.seedBank as { conveyor?: { plants?: unknown[] } } | undefined)?.conveyor?.plants ?? [];
-  merged.seedBank.conveyor.plants = rawPlants.map((item) =>
-    typeof item === 'string' ? createConveyorPlant(item) : (item as ConveyorPlant),
-  );
+  const legacyConveyor = (p.seedBank as { conveyor?: Record<string, unknown> } | undefined)?.conveyor ?? {};
+  const rawPlants = (legacyConveyor.plants as unknown[]) ?? [];
+  merged.seedBank.conveyor.plants = rawPlants.map((item) => {
+    if (typeof item === 'string') return createConveyorPlant(item);
+    return { ...createConveyorPlant((item as ConveyorPlant).type ?? ''), ...(item as ConveyorPlant) };
+  });
+  const legacySpeed = typeof legacyConveyor.speed === 'number' ? (legacyConveyor.speed as number) : null;
+  const legacyMax = typeof legacyConveyor.maxPackets === 'number' ? (legacyConveyor.maxPackets as number) : null;
+  const speedConditions = (legacyConveyor.speedConditions as ConveyorSpeedCondition[]) ?? [];
+  merged.seedBank.conveyor.speedConditions =
+    speedConditions.length > 0
+      ? speedConditions
+      : legacySpeed !== null
+        ? [createConveyorSpeedCondition(legacySpeed, legacyMax)]
+        : [createConveyorSpeedCondition(2.5, 8)];
+  merged.seedBank.conveyor.dropDelayConditions =
+    (legacyConveyor.dropDelayConditions as ConveyorDropDelay[]) ?? [];
+  merged.seedBank.conveyor.manualPacketSpawning = Boolean(legacyConveyor.manualPacketSpawning);
   merged.waveList = merged.waveList.map((w) => ({
     ...createWave(0),
     ...w,

@@ -1024,6 +1024,10 @@ pre {
   overflow: auto;
   max-height: 62vh;
   border-radius: var(--radius);
+  /* Keep wide tables from propagating their scroll width to the page
+     (sticky headers inside a scroller otherwise widen the document). */
+  contain: paint;
+  max-width: 100%;
 }
 
 .table {
@@ -1073,6 +1077,13 @@ pre {
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
+}
+
+/* Compact inputs inside dense tables (conveyor plants, conditions). */
+.table .input {
+  min-width: 58px;
+  padding: 5px 7px;
+  font-size: 12.5px;
 }
 
 /* =========================================================================

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createProject, createSpawn, createWave } from './defaults';
+import { createConveyorPlant, createProject, createSpawn, createWave } from './defaults';
 import { buildLevel, exportJson, projectCost, waveCost, zombiePool } from './export';
 import { importLevel, cleanLevelCode } from './import';
 import { validate } from './validate';
@@ -197,16 +197,19 @@ describe('advanced modules', () => {
     project.seedBank.conveyor.enabled = true;
     project.seedBank.conveyor.plants = [
       {
-        id: 'p1',
-        type: 'sunflower',
+        ...createConveyorPlant('sunflower'),
         weight: 3,
+        minCount: 0,
         maxCount: 2,
+        minWeightFactor: 0.2,
         maxWeightFactor: 0.5,
         maxCountCooldownSeconds: 4,
         maxDelivered: 9,
         forceBoosted: true,
       },
     ];
+    project.seedBank.conveyor.speedConditions = [{ id: 's1', speed: 3, maxPackets: 6 }];
+    project.seedBank.conveyor.dropDelayConditions = [{ id: 'd1', delay: 4, maxPackets: 2 }];
     project.level.suppressAwardScreen = true;
     project.level.firstIntroNarrative = 'egypt_intro';
     project.level.cooldownMultiplier = 0.5;
@@ -217,6 +220,8 @@ describe('advanced modules', () => {
     const conveyor = level.objects.find((o) => o.objclass === 'ConveyorSeedBankProperties');
     const plants = (conveyor!.objdata.InitialPlantList as Record<string, unknown>[])[0];
     expect(plants.Weight).toBe(3);
+    expect(plants.MinCount).toBe(0);
+    expect(plants.MinWeightFactor).toBe(0.2);
     expect(plants.MaxCount).toBe(2);
     expect(plants.MaxDelivered).toBe(9);
     expect(plants.ForceBoosted).toBe(true);
@@ -485,6 +490,81 @@ describe('module library', () => {
     expect(fieldLabel('ColumnStart')).toBe('起始列');
     expect(fieldLabel('GroupSize')).not.toBe('GroupSize');
     expect(fieldLabel('SomethingUnknown')).toBe('SomethingUnknown');
+  });
+});
+
+describe('conveyor settings', () => {
+  it('exports speed/drop-delay conditions and per-plant limits', () => {
+    const project = createProject('Conveyor');
+    project.seedBank.conveyor = {
+      enabled: true,
+      manualPacketSpawning: true,
+      speedConditions: [
+        { id: 's1', speed: 4, maxPackets: 8 },
+        { id: 's2', speed: 2, maxPackets: 3 },
+      ],
+      dropDelayConditions: [{ id: 'd1', delay: 5, maxPackets: 2 }],
+      plants: [
+        {
+          ...createConveyorPlant('sunflower'),
+          level: -1,
+          weight: 3,
+          minCount: 1,
+          maxCount: 2,
+          minWeightFactor: 0.25,
+          maxWeightFactor: 0.75,
+          maxCountCooldownSeconds: 6,
+          maxDelivered: 10,
+          forceBoosted: true,
+        },
+      ],
+    };
+
+    const level = JSON.parse(exportJson(project)) as {
+      objects: { objclass: string; objdata: Record<string, unknown> }[];
+    };
+    const conveyor = level.objects.find((o) => o.objclass === 'ConveyorSeedBankProperties')!;
+    expect(conveyor.objdata.ManualPacketSpawning).toBe(true);
+    expect((conveyor.objdata.SpeedConditions as unknown[]).length).toBe(2);
+    expect((conveyor.objdata.DropDelayConditions as unknown[]).length).toBe(1);
+    const plant = (conveyor.objdata.InitialPlantList as Record<string, unknown>[])[0];
+    expect(plant.Weight).toBe(3);
+    expect(plant.MinCount).toBe(1);
+    expect(plant.MinWeightFactor).toBe(0.25);
+    expect(plant.MaxDelivered).toBe(10);
+    expect(plant.ForceBoosted).toBe(true);
+    expect(plant.Level).toBe(-1);
+  });
+
+  it('round-trips the extended conveyor through import', async () => {
+    const project = createProject('Conveyor RT');
+    project.seedBank.conveyor = {
+      enabled: true,
+      manualPacketSpawning: false,
+      speedConditions: [{ id: 's1', speed: 3, maxPackets: 6 }],
+      dropDelayConditions: [{ id: 'd1', delay: 4, maxPackets: 2 }],
+      plants: [{ ...createConveyorPlant('wallnut'), weight: 2, minCount: 0, maxCount: 3 }],
+    };
+    const { project: back } = await importLevel(exportJson(project));
+    expect(back.seedBank.conveyor.speedConditions[0]).toMatchObject({ speed: 3, maxPackets: 6 });
+    expect(back.seedBank.conveyor.dropDelayConditions[0]).toMatchObject({ delay: 4, maxPackets: 2 });
+    expect(back.seedBank.conveyor.plants[0]).toMatchObject({ type: 'wallnut', weight: 2, maxCount: 3 });
+  });
+
+  it('flags inconsistent conveyor values', () => {
+    const project = createProject('Conveyor Bad');
+    project.seedBank.conveyor = {
+      enabled: true,
+      manualPacketSpawning: false,
+      speedConditions: [{ id: 's1', speed: 0, maxPackets: 8 }],
+      dropDelayConditions: [],
+      plants: [{ ...createConveyorPlant('sunflower'), minCount: 5, maxCount: 2, weight: 0 }],
+    };
+    const issues = validate(project);
+    const titles = issues.map((i) => i.title).join(' | ');
+    expect(titles).toMatch(/最小数量大于最大数量/);
+    expect(titles).toMatch(/权重为 0/);
+    expect(titles).toMatch(/速度 ≤ 0/);
   });
 });
 

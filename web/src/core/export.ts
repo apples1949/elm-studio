@@ -85,24 +85,42 @@ function seedBankModule(project: Project): Json | null {
 function conveyorModule(project: Project): Json | null {
   const cv = project.seedBank.conveyor;
   if (!cv.enabled) return null;
-  return {
-    aliases: ['Conveyor'],
-    objclass: 'ConveyorSeedBankProperties',
-    objdata: {
-      ManualPacketSpawning: false,
-      SpeedConditions: [{ Speed: cv.speed, MaxPackets: cv.maxPackets }],
-      InitialPlantList: cv.plants.map((p) => {
-        const entry: Json = { PlantType: p.type };
-        if (p.weight !== null) entry.Weight = p.weight;
-        if (p.maxCount !== null) entry.MaxCount = p.maxCount;
-        if (p.maxWeightFactor !== null) entry.MaxWeightFactor = p.maxWeightFactor;
-        if (p.maxCountCooldownSeconds !== null) entry.MaxCountCooldownSeconds = p.maxCountCooldownSeconds;
-        if (p.maxDelivered !== null) entry.MaxDelivered = p.maxDelivered;
-        if (p.forceBoosted) entry.ForceBoosted = true;
-        return entry;
-      }),
-    },
-  };
+
+  const objdata: Json = { ManualPacketSpawning: cv.manualPacketSpawning };
+
+  if (cv.speedConditions.length > 0) {
+    objdata.SpeedConditions = cv.speedConditions.map((condition) => {
+      const entry: Json = {};
+      if (condition.speed !== null) entry.Speed = condition.speed;
+      if (condition.maxPackets !== null) entry.MaxPackets = condition.maxPackets;
+      return entry;
+    });
+  }
+
+  if (cv.dropDelayConditions.length > 0) {
+    objdata.DropDelayConditions = cv.dropDelayConditions.map((condition) => {
+      const entry: Json = {};
+      if (condition.delay !== null) entry.Delay = condition.delay;
+      if (condition.maxPackets !== null) entry.MaxPackets = condition.maxPackets;
+      return entry;
+    });
+  }
+
+  objdata.InitialPlantList = cv.plants.map((p) => {
+    const entry: Json = { PlantType: p.type };
+    if (p.level !== null) entry.Level = p.level;
+    if (p.weight !== null) entry.Weight = p.weight;
+    if (p.minCount !== null) entry.MinCount = p.minCount;
+    if (p.maxCount !== null) entry.MaxCount = p.maxCount;
+    if (p.minWeightFactor !== null) entry.MinWeightFactor = p.minWeightFactor;
+    if (p.maxWeightFactor !== null) entry.MaxWeightFactor = p.maxWeightFactor;
+    if (p.maxCountCooldownSeconds !== null) entry.MaxCountCooldownSeconds = p.maxCountCooldownSeconds;
+    if (p.maxDelivered !== null) entry.MaxDelivered = p.maxDelivered;
+    if (p.forceBoosted) entry.ForceBoosted = true;
+    return entry;
+  });
+
+  return { aliases: ['Conveyor'], objclass: 'ConveyorSeedBankProperties', objdata };
 }
 
 function gravestoneLevelModule(project: Project): Json | null {

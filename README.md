@@ -7,7 +7,7 @@
 [网页版](https://apples1949.github.io/elm-studio/) · [下载](https://github.com/apples1949/elm-studio/releases) · [关卡格式](docs/level-format.md) · [更新日志](CHANGELOG.md)
 
 [![license](https://img.shields.io/badge/license-GPL--3.0-5bd35a.svg)](LICENSE)
-[![version](https://img.shields.io/badge/version-1.3.0-58a6ff.svg)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.3.1-58a6ff.svg)](CHANGELOG.md)
 
 <img src="docs/preview-desktop.png" alt="ELM Studio 桌面版" width="100%"/>
 
@@ -64,6 +64,10 @@ ELM Studio 依据两份资料实现：
 <div align="center">
 <img src="docs/preview-events.png" alt="波次事件" width="49%"/>
 <img src="docs/preview-codex.png" alt="中文代号图鉴" width="49%"/>
+</div>
+
+<div align="center">
+<img src="docs/preview-conveyor.png" alt="传送带细化设置与校验" width="49%"/>
 </div>
 
 ---

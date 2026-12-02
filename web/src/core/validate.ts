@@ -200,6 +200,94 @@ export function validate(project: Project): Issue[] {
     });
   }
 
+  // ---------------------------------------------------------------- conveyor
+  const cv = project.seedBank.conveyor;
+  if (cv.enabled) {
+    if (cv.plants.length === 0) {
+      issues.push({
+        severity: 'warning',
+        title: '传送带已启用但没有植物',
+        detail: '游戏会掉落空包，请在「卡槽与植物 → 传送带植物」里添加',
+        tab: 'seedbank',
+      });
+    }
+    if (cv.speedConditions.length === 0) {
+      issues.push({
+        severity: 'warning',
+        title: '传送带没有速度条件',
+        detail: '至少需要一条 SpeedConditions（速度 + 最大包数）',
+        tab: 'seedbank',
+      });
+    }
+    const dupes = cv.plants.filter((p, i) => cv.plants.findIndex((x) => x.type === p.type) !== i);
+    if (dupes.length > 0) {
+      issues.push({
+        severity: 'info',
+        title: '传送带里有重复植物',
+        detail: [...new Set(dupes.map((p) => p.type))].join(', '),
+        tab: 'seedbank',
+      });
+    }
+    let reported = 0;
+    for (const plant of cv.plants) {
+      if (reported >= 5) break;
+      if (!plant.type.trim()) {
+        issues.push({ severity: 'error', title: '传送带植物代号为空', detail: '删除该行或填入代号', tab: 'seedbank' });
+        reported += 1;
+        continue;
+      }
+      if (plant.minCount !== null && plant.maxCount !== null && plant.minCount > plant.maxCount) {
+        issues.push({
+          severity: 'warning',
+          title: `传送带植物 ${plant.type}：最小数量大于最大数量`,
+          detail: `MinCount ${plant.minCount} > MaxCount ${plant.maxCount}，可能永不掉落`,
+          tab: 'seedbank',
+        });
+        reported += 1;
+      }
+      if (plant.weight !== null && plant.weight <= 0) {
+        issues.push({
+          severity: 'warning',
+          title: `传送带植物 ${plant.type}：权重为 ${plant.weight}`,
+          detail: '权重 ≤ 0 会让该植物几乎不出现，留空即用默认值 1',
+          tab: 'seedbank',
+        });
+        reported += 1;
+      }
+      if (
+        plant.minWeightFactor !== null &&
+        plant.maxWeightFactor !== null &&
+        plant.minWeightFactor > plant.maxWeightFactor
+      ) {
+        issues.push({
+          severity: 'warning',
+          title: `传送带植物 ${plant.type}：最小权重系数大于最大系数`,
+          detail: '这两个系数是针对“到达数量上限后”的权重比例',
+          tab: 'seedbank',
+        });
+        reported += 1;
+      }
+    }
+    const speeds = cv.speedConditions.filter((c) => c.speed !== null && c.speed <= 0);
+    if (speeds.length > 0) {
+      issues.push({
+        severity: 'warning',
+        title: '传送带速度 ≤ 0',
+        detail: '速度必须大于 0，否则传送带不动',
+        tab: 'seedbank',
+      });
+    }
+    const negativeDelay = cv.dropDelayConditions.filter((c) => c.delay !== null && c.delay < 0);
+    if (negativeDelay.length > 0) {
+      issues.push({
+        severity: 'warning',
+        title: '掉落延迟为负数',
+        detail: 'Delay 必须 ≥ 0',
+        tab: 'seedbank',
+      });
+    }
+  }
+
   if (project.level.scoring.enabled) {
     const hasScore = project.objectives.challenges.some(
       (c) => typeof c === 'object' && c !== null && String((c as Record<string, unknown>).objclass ?? '').includes('TargetScore'),
