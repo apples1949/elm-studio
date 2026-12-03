@@ -117,7 +117,17 @@ try {
         if (-not $NoPush) {
             Write-Host '==> pushing to GitHub Pages'
             & git push origin HEAD
-            if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
+            if ($LASTEXITCODE -ne 0) {
+                # The pages repo is shared with other automations (e.g. the L4D2
+                # status updater), so integrate remote work and retry once.
+                Write-Host '    push rejected — rebasing onto origin/main and retrying'
+                & git fetch origin main
+                if ($LASTEXITCODE -ne 0) { throw 'git fetch failed' }
+                & git rebase origin/main
+                if ($LASTEXITCODE -ne 0) { throw 'git rebase failed (resolve conflicts manually in build/pages)' }
+                & git push origin HEAD:main
+                if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
+            }
             Write-Host ''
             Write-Host "deployed: https://apples1949.github.io/$SubDir/"
         } else {
