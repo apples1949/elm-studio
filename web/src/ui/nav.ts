@@ -6,6 +6,7 @@ export type TabId =
   | 'initial'
   | 'advanced'
   | 'modules'
+  | 'gamedata'
   | 'reference'
   | 'export'
   | 'help';

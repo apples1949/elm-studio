@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Card, Badge, IconSearch, useToast } from './primitives';
-import { reference, zombiesBySection } from '../core/reference';
-import { conditionSections, filterGridItems } from '../core/libraries';
+import { reference } from '../core/reference';
+import { conditionSections } from '../core/libraries';
+import { codexStages, mergeGridItems, mergePlants, mergeZombies, useCodex } from '../core/gameCodex';
 import { plantLabel, zhSection, zhStage, zhZombie } from '../core/zh';
 import { copyToClipboard } from '../core/platform';
 import type { Dict } from '../i18n';
@@ -14,11 +15,29 @@ export function ReferenceTab({ t }: { t: Dict }) {
   const toast = useToast();
 
   const q = query.trim().toLowerCase();
+  const codex = useCodex();
+  const allZombies = useMemo(() => mergeZombies(codex), [codex]);
+  const allPlants = useMemo(() => mergePlants(codex), [codex]);
+  const allGridItems = useMemo(() => mergeGridItems(codex), [codex]);
 
   const groups = useMemo(() => {
-    const all = zombiesBySection();
-    if (!q) return all;
-    return all
+    const map = new Map<string, typeof allZombies>();
+    for (const z of allZombies) {
+      const list = map.get(z.world) ?? [];
+      list.push(z);
+      map.set(z.world, list);
+    }
+    const ordered: { section: string; items: typeof allZombies }[] = [];
+    for (const section of reference.sections) {
+      const items = map.get(section);
+      if (items) {
+        ordered.push({ section, items });
+        map.delete(section);
+      }
+    }
+    for (const [section, items] of map) ordered.push({ section, items });
+    if (!q) return ordered;
+    return ordered
       .map((g) => ({
         section: g.section,
         items: g.items.filter((z) => {
@@ -31,16 +50,21 @@ export function ReferenceTab({ t }: { t: Dict }) {
         }),
       }))
       .filter((g) => g.items.length > 0);
-  }, [q]);
+  }, [q, allZombies]);
 
   const plants = useMemo(() => {
-    if (!q) return reference.plants;
-    return reference.plants.filter(
+    if (!q) return allPlants;
+    return allPlants.filter(
       (p) => p.toLowerCase().includes(q) || plantLabel(p).toLowerCase().includes(q),
     );
-  }, [q]);
+  }, [q, allPlants]);
 
-  const gridItemRows = useMemo(() => filterGridItems(query), [query]);
+  const gridItemRows = useMemo(() => {
+    if (!q) return allGridItems;
+    return allGridItems.filter(
+      (item) => item.code.toLowerCase().includes(q) || item.name.includes(query) || item.note.includes(query),
+    );
+  }, [q, query, allGridItems]);
   const conditionGroups = useMemo(() => {
     const q = query.trim().toLowerCase();
     const groups = conditionSections();
@@ -56,12 +80,17 @@ export function ReferenceTab({ t }: { t: Dict }) {
   }, [query]);
 
   const stages = useMemo(() => {
-    if (!q) return reference.stages;
-    return reference.stages.filter((s) => {
+    const known = new Set(reference.stages.map((s) => s.name));
+    const extra = codexStages(codex)
+      .filter((s) => !known.has(s.name))
+      .map((s) => ({ name: s.name, label: s.name, objclass: '（来自游戏数据）', resourceGroups: [] as string[] }));
+    const all = [...reference.stages, ...extra];
+    if (!q) return all;
+    return all.filter((s) => {
       const zh = zhStage(s.name);
       return s.name.toLowerCase().includes(q) || (zh ? zh.toLowerCase().includes(q) : false);
     });
-  }, [q]);
+  }, [q, codex]);
 
   const copy = async (code: string, zhName?: string) => {
     const ok = await copyToClipboard(code);

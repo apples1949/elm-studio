@@ -36,14 +36,14 @@ export const WAVE_EVENT_TEMPLATES: WaveEventTemplate[] = [
     }),
   },
   {
-    kind: 'Raiding',
+    kind: 'RaidingParty',
     label: '海盗登船 (Raiding Party)',
     hint: 'RaidingPartyZombieSpawnerProps · 飞索僵尸荡上甲板',
     objclass: 'RaidingPartyZombieSpawnerProps',
     defaultData: () => ({ GroupSize: 3, SwashbucklerCount: 2, TimeBetweenGroups: 1 }),
   },
   {
-    kind: 'Conveyor',
+    kind: 'ModConveyor',
     label: '修改传送带植物',
     hint: 'ModifyConveyorWaveActionProps · 增删卡槽里的植物',
     objclass: 'ModifyConveyorWaveActionProps',
@@ -79,7 +79,7 @@ export const WAVE_EVENT_TEMPLATES: WaveEventTemplate[] = [
     }),
   },
   {
-    kind: 'Gravestones',
+    kind: 'Gravestone',
     label: '生成障碍物 (墓碑)',
     hint: 'SpawnGravestonesWaveActionProps · 生成墓碑/其他场景物',
     objclass: 'SpawnGravestonesWaveActionProps',
@@ -108,7 +108,7 @@ export const WAVE_EVENT_TEMPLATES: WaveEventTemplate[] = [
     }),
   },
   {
-    kind: 'Tidal',
+    kind: 'TidalChange',
     label: '涨潮 / 退潮',
     hint: 'TidalChangeWaveActionProps · ChangeType 为 absolute',
     objclass: 'TidalChangeWaveActionProps',
@@ -143,7 +143,7 @@ export const WAVE_EVENT_TEMPLATES: WaveEventTemplate[] = [
     }),
   },
   {
-    kind: 'Parachute',
+    kind: 'ParachuteRain',
     label: '空降僵尸 (Parachute Rain)',
     hint: 'ParachuteRainZombieSpawnerProps · 失落飞行员空降',
     objclass: 'ParachuteRainZombieSpawnerProps',
@@ -160,14 +160,14 @@ export const WAVE_EVENT_TEMPLATES: WaveEventTemplate[] = [
     }),
   },
   {
-    kind: 'SunDrop',
+    kind: 'SunDropper',
     label: '阳光掉落',
     hint: 'SunDropperWaveActionProps · 本波额外掉阳光',
     objclass: 'SunDropperWaveActionProps',
     defaultData: () => ({ SunAmountToDrop: 100 }),
   },
   {
-    kind: 'Dino',
+    kind: 'DinoTime',
     label: '恐龙事件',
     hint: 'DinoWaveActionProps · 指定恐龙与行',
     objclass: 'DinoWaveActionProps',
@@ -187,7 +187,7 @@ export const WAVE_EVENT_TEMPLATES: WaveEventTemplate[] = [
     }),
   },
   {
-    kind: 'FlagSpawn',
+    kind: 'GroundSpawn',
     label: '僵尸突然出现 (Ground Spawn)',
     hint: 'SpawnZombiesFromGroundSpawnerProps · 从地面钻出',
     objclass: 'SpawnZombiesFromGroundSpawnerProps',
@@ -200,7 +200,7 @@ export const WAVE_EVENT_TEMPLATES: WaveEventTemplate[] = [
     }),
   },
   {
-    kind: 'Hamster',
+    kind: 'HamsterStorm',
     label: '仓鼠球 (Hamster Ball)',
     hint: 'HamsterZombieSpawnerProps · 僵尸坐仓鼠球冲锋',
     objclass: 'HamsterZombieSpawnerProps',

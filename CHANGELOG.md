@@ -2,6 +2,31 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.4.0] — 2026-12-03
+
+### 新增
+
+- **游戏数据页（代号导入）**：直接读取游戏/改版的 `ZOMBIETYPES.json`、`PLANTTYPES.json`、
+  `GRIDITEMTYPES.json`、`LEVELMODULES.json` 等定义文件（可多选 JSON，或直接选整个 `.zip` 数据包），
+  把僵尸/植物/障碍物/模块代号合并进图鉴、选择器与「未知代号」校验；支持一键恢复内置数据。
+- **内置游戏数据**：`web/src/data/gameCodex.json`（基础版：441 僵尸 / 182 植物 / 119 障碍物 /
+  178 关卡模块 / 103 变体模块 / 52 解锁功能 / 2613 关卡的舞台统计）。
+- **更多关卡键**：`VictoryModule`、`LossModule`、`LevelMutator`、`PerksDisabledInLevel`、
+  `IsLevelOfTheDay`、`SuppressAccountUpgrades`、`SuppressDynamicTutorial`、`CompletionAchievement`、
+  `IsVasebreaker`、`IsDangerRoom`、`FixedPlantLevel`、`DoMusicChanges`、`ShowZombieThreatAlerts`、
+  `MainObjective`、`DraperPromo`、`FlickPowerupRightEdgeOffset`。
+- 舞台选择器自动补上游戏数据里出现过的舞台（含出现次数）。
+
+### 修正（依据 2613 个真实关卡的键值统计，见 `docs/level-keys.md`）
+
+- **升级模块未注册**：`LevelEscalationModuleProperties` 现在按 vanilla 约定注册
+  `RTID(LevelEscalationModule@CurrentLevel)`，别名改为 `LevelEscalationModule`。
+- 别名对齐 vanilla：`FrozenPlantPlacement`（初始植物）、`FrozenZombiePlacement`（初始僵尸）、
+  `ConveyorBelt`（传送带）、`WaveManagerProps`（波次管理器）。
+- 墓碑波次动作别名改为 `WaveN{Gravestone}Event0`；16 种波次事件的 `kind` 改成与真实关卡一致的词
+  （`Storm` / `DinoTime` / `RaidingParty` / `ModConveyor` / `TidalChange` / `ParachuteRain`…），
+  导入同时兼容旧名与 `WaveNModConveyor0` 这类无 `Event` 的写法。
+
 ## [1.3.1] — 2026-12-03
 
 ### 修复

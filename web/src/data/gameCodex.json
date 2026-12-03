@@ -1,0 +1,8987 @@
+{
+ "source": "extract",
+ "counts": {
+  "zombies": 441,
+  "plants": 182,
+  "gridItems": 119,
+  "presentTables": 8,
+  "gameFeatures": 52,
+  "collectables": 99,
+  "powerups": 11,
+  "plantFamilies": 14,
+  "scoringRules": 9
+ },
+ "zombies": [
+  {
+   "code": "tutorial",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "tutorial_armor1",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "tutorial_armor2",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "tutorial_armor4",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "tutorial_balloon",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "tutorial_flag",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "tutorial_flag_veteran",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "mummy",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "mummy_armor1",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "mummy_armor2",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "mummy_armor4",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "mummy_flag",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "mummy_flag_veteran",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "camel_almanac",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "camel_onehump",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "camel_twohump",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "camel_manyhump",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "camel_segment",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "camel_onehump_touch",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "camel_twohump_touch",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "camel_manyhump_touch",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "camel_segment_touch",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "pharaoh",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "ra",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "tomb_raiser",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "explorer",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "explorer_veteran",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "pirate",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pirate_armor1",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pirate_armor2",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pirate_armor4",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pirate_flag",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pirate_flag_veteran",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "barrelroller",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "cannon",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pirate_imp",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "seagull",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pelican",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pirate_captain",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pirate_captain_parrot",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "swashbuckler",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "pirate_barrel",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "cowboy",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "cowboy_armor1",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "cowboy_armor2",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "cowboy_armor4",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "cowboy_flag",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "cowboy_flag_veteran",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "prospector",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "west_bullrider",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "west_bull",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "west_bull_veteran",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "poncho",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "poncho_no_plate",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "poncho_plate",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "piano",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "chicken_farmer",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "chicken",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "chicken_battlez",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "mech_cone",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "mech_cone_veteran",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "football_mech",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "disco_mech",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_armor1",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_armor2",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_armor4",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_flag",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_flag_veteran",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_jetpack",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_jetpack_veteran",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_jetpack_disco",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_imp",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "tutorial_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "tutorial_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "egypt_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "egypt_imp",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "pirate_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "cowboy_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "future_protector",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "future_protector_veteran",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "zombossmech_modern1",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "zombossmech_future",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "zombossmech_future2",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "zombossmech_future_battlez",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "zombossmech_future_rift",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "zombossmech_egypt",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "zombossmech_egypt2",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "zombossmech_egypt_battlez",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "zombossmech_egypt_rift",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "zombossmech_cowboy",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "zombossmech_cowboy2",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "zombossmech_cowboy_battlez",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "zombossmech_cowboy_rift",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "zombossmech_pirate",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "zombossmech_pirate_battlez",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "zombossmech_pirate_rift",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "zombossmech_pirate2",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "zombossmech_dark",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "zombossmech_dark2",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "zombossmech_dark_battlez",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "zombossmech_dark_rift",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "zombossmech_beach",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "zombossmech_beach_rift",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "zombossmech_beach2",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "zombossmech_iceage",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "zombossmech_iceage2",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "zombossmech_iceage_battlez",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "zombossmech_iceage_battlez2",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "zombossmech_iceage_battlez3",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "zombossmech_iceage_rift",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "zombossmech_lostcity",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "zombossmech_lostcity2",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "zombossmech_lostcity_battlez",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "zombossmech_lostcity_rift",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "zombossmech_eighties",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "zombossmech_eighties2",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "zombossmech_eighties_rift",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "zombossmech_eighties_battlez",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "zombossmech_dino",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "zombossmech_dino2",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "zombossmech_dino_battlez",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "zombossmech_dino_rift",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "zombossmech_modern_egypt",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "zombossmech_modern_pirate",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "zombossmech_modern_cowboy",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "zombossmech_modern_future",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "zombossmech_modern_dark",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "zombossmech_modern_beach",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "zombossmech_modern_iceage",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "zombossmech_modern_lostcity",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "zombossmech_modern_eighties",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "zombossmech_modern_dino",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "cleopatra",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "treasureyeti",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "joustyeti",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "dark",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_armor1",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_armor2",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_flag",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_flag_veteran",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_armor3",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_armor4",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_imp",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_imp_dragon",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_wizard",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_wizard_veteran",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_juggler",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "dark_king",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "holiday_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "holiday_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "leprachaun_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_flag",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_camel_onehump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_camel_twohump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_camel_manyhump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_camel_segment",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_poncho",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_wizard",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_gargantuar_af",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "spring_imp_af",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "halloween",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "halloween_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "halloween_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "halloween_flag",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "halloween_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "halloween_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "halloween_camel_twohump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "foodfight",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "foodfight_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "foodfight_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "foodfight_flag",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "foodfight_chefster",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "foodfight_gobbler_king",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "foodfight_turkey",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "foodfight_turkey_battlez",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "foodfight_turkey_boss",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_flag",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_camel_onehump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_camel_twohump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_camel_manyhump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_camel_segment",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_swashbuckler",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_poncho",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_piano",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "easter_troglobite",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "easter_troglobite_1block",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "easter_troglobite_2block",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_troglobite",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_troglobite_1block",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "feastivus_troglobite_2block",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "pet",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "beach",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_armor1",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_armor2",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_flag",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_fem",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_fem_armor1",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_fem_armor2",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_snorkel",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_surfer",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_fastswimmer",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_imp",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_fisherman",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beach_octopus",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "iceage",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_armor1",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_armor2",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_armor3",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_flag",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_imp",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_hunter",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_dodo",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_weaselhoarder",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_weasel",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_troglobite",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_troglobite_2block",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "iceage_troglobite_1block",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "lostcity_impporter",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_excavator",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_armor1",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_armor2",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_flag",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_jane",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_lostpilot",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_bug",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_bug_armor1",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_bug_armor2",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_crystalskull",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_imp",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "lostcity_relichunter",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "eighties",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_armor1",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_armor2",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_8bit",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_8bit_armor1",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_8bit_armor2",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_flag",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_imp",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_punk",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_mc",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_breakdancer",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_glitter",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_boombox",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "eighties_arcade",
+   "class": "ZombieType",
+   "homeWorld": "eighties"
+  },
+  {
+   "code": "dino",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_armor1",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_armor2",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_armor3",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_armor4",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_bully",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_bully_veteran",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_flag",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_flag_veteran",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_imp",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "dino_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "dino"
+  },
+  {
+   "code": "modern_newspaper",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "newspaper_veteran",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "modern_balloon",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "modern_allstar",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "modern_superfanimp",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "vase_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "hamster_ball",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "valentines",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "valentines_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "valentines_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "valentines_flag",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "valentines_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "valentines_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "leprachaun_dodo",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "stpatrick",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "stpatrick_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "stpatrick_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday_flag",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday_barrel",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday_pharaoh",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday_juggler",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday_troglobite",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday_troglobite_2block",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday_troglobite_1block",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "birthday_jetpack",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "summer_basic",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "summer_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "summer_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "summer_flag",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "summer_bug",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "summer_bug_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "summer_bug_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "summer_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "summer_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "beghouled",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "beghouled_armor1",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "beghouled_armor2",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "beghouled_newspaper",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "beghouled_mummy",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "beghouled_mummy_armor1",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "beghouled_mummy_armor2",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "beghouled_pirate",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "beghouled_pirate_armor1",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "beghouled_pirate_armor2",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "beghouled_cowboy",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "beghouled_cowboy_armor1",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "beghouled_cowboy_armor2",
+   "class": "ZombieType",
+   "homeWorld": "cowboy"
+  },
+  {
+   "code": "beghouled_future",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "beghouled_future_armor1",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "beghouled_future_armor2",
+   "class": "ZombieType",
+   "homeWorld": "future"
+  },
+  {
+   "code": "beghouled_dark",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "beghouled_dark_armor1",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "beghouled_dark_armor2",
+   "class": "ZombieType",
+   "homeWorld": "dark"
+  },
+  {
+   "code": "beghouled_beach",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beghouled_beach_armor1",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beghouled_beach_armor2",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beghouled_beach_fem",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beghouled_beach_fem_armor1",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beghouled_beach_fem_armor2",
+   "class": "ZombieType",
+   "homeWorld": "beach"
+  },
+  {
+   "code": "beghouled_iceage",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "beghouled_iceage_armor1",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "beghouled_iceage_armor2",
+   "class": "ZombieType",
+   "homeWorld": "iceage"
+  },
+  {
+   "code": "beghouled_lostcity",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "beghouled_lostcity_armor1",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "beghouled_lostcity_armor2",
+   "class": "ZombieType",
+   "homeWorld": "lostcity"
+  },
+  {
+   "code": "hero_electricboogaloo",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "hero_impfinity",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "hero_rustbolt",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "hero_smash",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "hero_superbrainz",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "hero_barrelroller",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "hero_barrel",
+   "class": "ZombieType",
+   "homeWorld": "pirate"
+  },
+  {
+   "code": "bighead_allstar",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "bighead_balloon",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "bighead_newspaper",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "bighead_superfan",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "bighead_flag",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "bighead",
+   "class": "ZombieType",
+   "homeWorld": "modern"
+  },
+  {
+   "code": "bighead_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "bighead_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "bighead_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "bighead_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "bighead_barrelroller",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "bighead_barrel",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "general_treadmill_phase1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "general_treadmill_phase2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "general_treadmill_phase3",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "general_zmech_phase1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "general_zmech_phase2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "general_zmech_phase3",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "zoybeanpod_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "zoybeanpod_basic",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "zoybeanpod_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "zoybeanpod_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "caketank",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "imppear_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "roman",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_armor1",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_armor2",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_armor3",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_armor4",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_flag",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_healer",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_shield_almanac",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_shield_triad",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_shield_pair",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_segment",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_shield_top",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_imp",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_ballista",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "gum",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "general_caesar_phase1",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "general_caesar_phase2",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "general_caesar_phase3",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "roman_medusa",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "zombie_statue",
+   "class": "ZombieType",
+   "homeWorld": "rift1a"
+  },
+  {
+   "code": "zcorp_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp_imp",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp_armor1",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp_armor2",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp_fem",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp_fem_armor1",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp_fem_armor2",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp_flag",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "turkeypult_basic",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "turkeypult_turkzilla",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "zcorp_consultant",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp_helpdesk",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "solarsage_enlightened",
+   "class": "ZombieType",
+   "homeWorld": "egypt"
+  },
+  {
+   "code": "zcorp_racer_chair",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "zcorp_racer",
+   "class": "ZombieType",
+   "homeWorld": "rift1b"
+  },
+  {
+   "code": "tigergrass_tiger",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "carnie",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_armor1",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_armor2",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_flag",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_cannon",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_imp",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_imp_twins",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_imp_split",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_armor4",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_monkey",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_magician",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_firebreather",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_dove",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "carnie_stiltwalker",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "zombossmech_circus",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "zombossmech_circus_battlez",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "zombossmech_circus_rift",
+   "class": "ZombieType",
+   "homeWorld": "rift2"
+  },
+  {
+   "code": "lunar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "lunar_armor1",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "lunar_armor2",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "lunar_flag",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "lunar_superfanimp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "lunar_camel_onehump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "lunar_camel_twohump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "lunar_camel_manyhump",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "lunar_camel_segment",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "sportzball_buckethead",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "sportzball_balloon",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "sportzball_wizard",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "sportzball_imp",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  },
+  {
+   "code": "sportzball_gargantuar",
+   "class": "ZombieType",
+   "homeWorld": "tutorial"
+  }
+ ],
+ "plants": [
+  {
+   "code": "sunflower",
+   "class": "PlantType",
+   "framework": "PlantSunflower"
+  },
+  {
+   "code": "peashooter",
+   "class": "PlantType",
+   "framework": "PlantPeashooter"
+  },
+  {
+   "code": "wallnut",
+   "class": "PlantType",
+   "framework": "PlantWallnut"
+  },
+  {
+   "code": "tallnut",
+   "class": "PlantType",
+   "framework": "PlantTallnut"
+  },
+  {
+   "code": "explodeonut",
+   "class": "PlantType",
+   "framework": "PlantExplodeONut"
+  },
+  {
+   "code": "bonkchoy",
+   "class": "PlantType",
+   "framework": "PlantBonkchoy"
+  },
+  {
+   "code": "cabbagepult",
+   "class": "PlantType",
+   "framework": "PlantCabbagepult"
+  },
+  {
+   "code": "melonpult",
+   "class": "PlantType",
+   "framework": "PlantMelonpult"
+  },
+  {
+   "code": "cherry_bomb",
+   "class": "PlantType",
+   "framework": "PlantCherryBomb"
+  },
+  {
+   "code": "coconutcannon",
+   "class": "PlantType",
+   "framework": "PlantCoconutCannon"
+  },
+  {
+   "code": "gravebuster",
+   "class": "PlantTypeGraveBuster",
+   "framework": "PlantGraveBuster"
+  },
+  {
+   "code": "iceburg",
+   "class": "PlantType",
+   "framework": "PlantIceburg"
+  },
+  {
+   "code": "laser_bean",
+   "class": "PlantType",
+   "framework": "PlantLaserBean"
+  },
+  {
+   "code": "potatomine",
+   "class": "PlantType",
+   "framework": "PlantPotatomine"
+  },
+  {
+   "code": "repeater",
+   "class": "PlantType",
+   "framework": "PlantRepeater"
+  },
+  {
+   "code": "snapdragon",
+   "class": "PlantType",
+   "framework": "PlantSnapdragon"
+  },
+  {
+   "code": "spikeweed",
+   "class": "PlantType",
+   "framework": "PlantSpikeweed"
+  },
+  {
+   "code": "threepeater",
+   "class": "PlantType",
+   "framework": "PlantThreepeater"
+  },
+  {
+   "code": "torchwood",
+   "class": "PlantType",
+   "framework": "PlantTorchwood"
+  },
+  {
+   "code": "kernelpult",
+   "class": "PlantType",
+   "framework": "PlantKernelpult"
+  },
+  {
+   "code": "springbean",
+   "class": "PlantType",
+   "framework": "PlantSpringbean"
+  },
+  {
+   "code": "snowpea",
+   "class": "PlantType",
+   "framework": "PlantSnowPea"
+  },
+  {
+   "code": "chilibean",
+   "class": "PlantType",
+   "framework": "PlantChilibean"
+  },
+  {
+   "code": "splitpea",
+   "class": "PlantType",
+   "framework": "PlantSplitpea"
+  },
+  {
+   "code": "lightningreed",
+   "class": "PlantType",
+   "framework": "PlantLightningReed"
+  },
+  {
+   "code": "peapod",
+   "class": "PlantTypePeapod",
+   "framework": "PlantPeapod"
+  },
+  {
+   "code": "magnifyinggrass",
+   "class": "PlantType",
+   "framework": "PlantMagnifyingGrass"
+  },
+  {
+   "code": "bloomerang",
+   "class": "PlantType",
+   "framework": "PlantBloomerang"
+  },
+  {
+   "code": "holonut",
+   "class": "PlantType",
+   "framework": "PlantHolonut"
+  },
+  {
+   "code": "empea",
+   "class": "PlantType",
+   "framework": "PlantEMPea"
+  },
+  {
+   "code": "blover",
+   "class": "PlantType",
+   "framework": "PlantBlover"
+  },
+  {
+   "code": "starfruit",
+   "class": "PlantType",
+   "framework": "PlantStarFruit"
+  },
+  {
+   "code": "imitater",
+   "class": "PlantType",
+   "framework": "PlantImitater"
+  },
+  {
+   "code": "jalapeno",
+   "class": "PlantType",
+   "framework": "PlantJalapeno"
+  },
+  {
+   "code": "wintermelon",
+   "class": "PlantType",
+   "framework": "PlantWinterMelon"
+  },
+  {
+   "code": "twinsunflower",
+   "class": "PlantType",
+   "framework": "PlantTwinSunflower"
+  },
+  {
+   "code": "marigold",
+   "class": "PlantType",
+   "framework": "PlantMarigold"
+  },
+  {
+   "code": "spikerock",
+   "class": "PlantType",
+   "framework": "PlantSpikerock"
+  },
+  {
+   "code": "powerlily",
+   "class": "PlantType",
+   "framework": "PlantPowerLily"
+  },
+  {
+   "code": "squash",
+   "class": "PlantType",
+   "framework": "PlantSquash"
+  },
+  {
+   "code": "citron",
+   "class": "PlantType",
+   "framework": "PlantCitron"
+  },
+  {
+   "code": "powerplant",
+   "class": "PlantTypePowerPlant",
+   "framework": "PlantPowerPlant"
+  },
+  {
+   "code": "sunshroom",
+   "class": "PlantType",
+   "framework": "PlantSunshroom"
+  },
+  {
+   "code": "puffshroom",
+   "class": "PlantType",
+   "framework": "PlantPuffshroom"
+  },
+  {
+   "code": "fumeshroom",
+   "class": "PlantType",
+   "framework": "PlantFumeshroom"
+  },
+  {
+   "code": "sunbean",
+   "class": "PlantType",
+   "framework": "PlantSunBean"
+  },
+  {
+   "code": "magnetshroom",
+   "class": "PlantType",
+   "framework": "PlantMagnetShroom"
+  },
+  {
+   "code": "hypnoshroom",
+   "class": "PlantType",
+   "framework": "PlantHypnoShroom"
+  },
+  {
+   "code": "peanut",
+   "class": "PlantType",
+   "framework": "PlantPeanut"
+  },
+  {
+   "code": "firepeashooter",
+   "class": "PlantType",
+   "framework": "PlantFirePeashooter"
+  },
+  {
+   "code": "lilypad",
+   "class": "PlantTypeLilyPad",
+   "framework": "PlantLilyPad"
+  },
+  {
+   "code": "bowlingbulb",
+   "class": "PlantType",
+   "framework": "PlantBowlingBulb"
+  },
+  {
+   "code": "homingthistle",
+   "class": "PlantType",
+   "framework": "PlantHomingThistle"
+  },
+  {
+   "code": "banana",
+   "class": "PlantType",
+   "framework": "PlantBanana"
+  },
+  {
+   "code": "chomper",
+   "class": "PlantType",
+   "framework": "PlantChomper"
+  },
+  {
+   "code": "guacodile",
+   "class": "PlantType",
+   "framework": "PlantGuacodile"
+  },
+  {
+   "code": "tanglekelp",
+   "class": "PlantTypeTangleKelp",
+   "framework": "PlantTangleKelp"
+  },
+  {
+   "code": "ghostpepper",
+   "class": "PlantType",
+   "framework": "PlantGhostPepper"
+  },
+  {
+   "code": "sweetpotato",
+   "class": "PlantType",
+   "framework": "PlantSweetPotato"
+  },
+  {
+   "code": "sapfling",
+   "class": "PlantType",
+   "framework": "PlantSapfling"
+  },
+  {
+   "code": "hurrikale",
+   "class": "PlantType",
+   "framework": "PlantHurrikale"
+  },
+  {
+   "code": "xshot",
+   "class": "PlantType",
+   "framework": "PlantXShot"
+  },
+  {
+   "code": "chardguard",
+   "class": "PlantTypeChardGuard",
+   "framework": "PlantChardGuard"
+  },
+  {
+   "code": "pepperpult",
+   "class": "PlantType",
+   "framework": "PlantPepperpult"
+  },
+  {
+   "code": "kiwibeast",
+   "class": "PlantType",
+   "framework": "PlantKiwiBeast"
+  },
+  {
+   "code": "hotpotato",
+   "class": "PlantTypeHotPotato",
+   "framework": "PlantHotPotato"
+  },
+  {
+   "code": "stunion",
+   "class": "PlantType",
+   "framework": "PlantStunion"
+  },
+  {
+   "code": "sprout",
+   "class": "PlantType",
+   "framework": "PlantSprout"
+  },
+  {
+   "code": "dandelion",
+   "class": "PlantType",
+   "framework": "PlantDandelion"
+  },
+  {
+   "code": "sunpod",
+   "class": "PlantType",
+   "framework": "PlantSunpod"
+  },
+  {
+   "code": "redstinger",
+   "class": "PlantType",
+   "framework": "PlantRedStinger"
+  },
+  {
+   "code": "goldleaf",
+   "class": "PlantTypeGoldLeaf",
+   "framework": "PlantGoldLeaf"
+  },
+  {
+   "code": "sungun",
+   "class": "PlantType",
+   "framework": "PlantSunGun"
+  },
+  {
+   "code": "akee",
+   "class": "PlantType",
+   "framework": "PlantAkee"
+  },
+  {
+   "code": "lavaguava",
+   "class": "PlantType",
+   "framework": "PlantLavaGuava"
+  },
+  {
+   "code": "toadstool",
+   "class": "PlantType",
+   "framework": "PlantToadstool"
+  },
+  {
+   "code": "endurian",
+   "class": "PlantType",
+   "framework": "PlantEndurian"
+  },
+  {
+   "code": "stallia",
+   "class": "PlantType",
+   "framework": "PlantStallia"
+  },
+  {
+   "code": "strawburst",
+   "class": "PlantType",
+   "framework": "PlantStrawburst"
+  },
+  {
+   "code": "cactus",
+   "class": "PlantType",
+   "framework": "PlantCactus"
+  },
+  {
+   "code": "phatbeet",
+   "class": "PlantType",
+   "framework": "PlantPhatBeet"
+  },
+  {
+   "code": "thymewarp",
+   "class": "PlantType",
+   "framework": "PlantThymeWarp"
+  },
+  {
+   "code": "celerystalker",
+   "class": "PlantTypeCeleryStalker",
+   "framework": "PlantCeleryStalker"
+  },
+  {
+   "code": "electricblueberry",
+   "class": "PlantType",
+   "framework": "PlantElectricBlueberry"
+  },
+  {
+   "code": "sporeshroom",
+   "class": "PlantType",
+   "framework": "PlantSporeshroom"
+  },
+  {
+   "code": "garlic",
+   "class": "PlantType",
+   "framework": "PlantGarlic"
+  },
+  {
+   "code": "intensivecarrot",
+   "class": "PlantTypeIntensiveCarrot",
+   "framework": "PlantIntensiveCarrot"
+  },
+  {
+   "code": "jackolantern",
+   "class": "PlantType",
+   "framework": "PlantJackOLantern"
+  },
+  {
+   "code": "primalpeashooter",
+   "class": "PlantType",
+   "framework": "PlantPrimalPeashooter"
+  },
+  {
+   "code": "grapeshot",
+   "class": "PlantType",
+   "framework": "PlantGrapeshot"
+  },
+  {
+   "code": "primalwallnut",
+   "class": "PlantType",
+   "framework": "PlantPrimalWallnut"
+  },
+  {
+   "code": "perfumeshroom",
+   "class": "PlantType",
+   "framework": "PlantPerfumeShroom"
+  },
+  {
+   "code": "coldsnapdragon",
+   "class": "PlantType",
+   "framework": "PlantSnapdragon"
+  },
+  {
+   "code": "primalsunflower",
+   "class": "PlantType",
+   "framework": "PlantSunflower"
+  },
+  {
+   "code": "primalpotatomine",
+   "class": "PlantType",
+   "framework": "PlantPotatomine"
+  },
+  {
+   "code": "shrinkingviolet",
+   "class": "PlantType",
+   "framework": "PlantShrinkingViolet"
+  },
+  {
+   "code": "moonflower",
+   "class": "PlantType",
+   "framework": "PlantMoonFlower"
+  },
+  {
+   "code": "nightshade",
+   "class": "PlantType",
+   "framework": "PlantNightshade"
+  },
+  {
+   "code": "shadowshroom",
+   "class": "PlantType",
+   "framework": "PlantShadowShroom"
+  },
+  {
+   "code": "bloominghearts",
+   "class": "PlantType",
+   "framework": "PlantBloomingHearts"
+  },
+  {
+   "code": "escaperoot",
+   "class": "PlantType",
+   "framework": "PlantEscapeRoot"
+  },
+  {
+   "code": "grimrose",
+   "class": "PlantType",
+   "framework": "PlantGrimrose"
+  },
+  {
+   "code": "dusklobber",
+   "class": "PlantType",
+   "framework": "PlantDusklobber"
+  },
+  {
+   "code": "goldbloom",
+   "class": "PlantType",
+   "framework": "PlantGoldbloom"
+  },
+  {
+   "code": "electriccurrant",
+   "class": "PlantType",
+   "framework": "PlantElectricCurrant"
+  },
+  {
+   "code": "aloe",
+   "class": "PlantType",
+   "framework": "PlantAloe"
+  },
+  {
+   "code": "wasabiwhip",
+   "class": "PlantType",
+   "framework": "PlantWasabiWhip"
+  },
+  {
+   "code": "applemortar",
+   "class": "PlantType",
+   "framework": "PlantAppleMortar"
+  },
+  {
+   "code": "bombegranate",
+   "class": "PlantType",
+   "framework": "PlantBombegranate"
+  },
+  {
+   "code": "missiletoe",
+   "class": "PlantType",
+   "framework": "PlantMissileToe"
+  },
+  {
+   "code": "parsnip",
+   "class": "PlantType",
+   "framework": "PlantParsnip"
+  },
+  {
+   "code": "witchhazel",
+   "class": "PlantType",
+   "framework": "PlantWitchHazel"
+  },
+  {
+   "code": "hotdate",
+   "class": "PlantType",
+   "framework": "PlantHotDate"
+  },
+  {
+   "code": "caulipower",
+   "class": "PlantType",
+   "framework": "PlantCaulipower"
+  },
+  {
+   "code": "solartomato",
+   "class": "PlantType",
+   "framework": "PlantSolarTomato"
+  },
+  {
+   "code": "electricpeashooter",
+   "class": "PlantType",
+   "framework": "PlantElectricPeashooter"
+  },
+  {
+   "code": "hollyknight",
+   "class": "PlantTypeHollyKnight",
+   "framework": "PlantHollyKnight"
+  },
+  {
+   "code": "hollybarrierleaf",
+   "class": "PlantType",
+   "framework": "HollyBarrierLeaf"
+  },
+  {
+   "code": "hollybarrierleafplantfood",
+   "class": "PlantType",
+   "framework": "HollyBarrierLeaf"
+  },
+  {
+   "code": "filamint",
+   "class": "PlantType",
+   "framework": "PlantFilamint"
+  },
+  {
+   "code": "peppermint",
+   "class": "PlantType",
+   "framework": "PlantPeppermint"
+  },
+  {
+   "code": "wintermint",
+   "class": "PlantType",
+   "framework": "PlantWintermint"
+  },
+  {
+   "code": "enlightenmint",
+   "class": "PlantType",
+   "framework": "PlantEnlightenmint"
+  },
+  {
+   "code": "reinforcemint",
+   "class": "PlantType",
+   "framework": "PlantReinforcemint"
+  },
+  {
+   "code": "bombardmint",
+   "class": "PlantType",
+   "framework": "PlantBombardmint"
+  },
+  {
+   "code": "ailmint",
+   "class": "PlantType",
+   "framework": "PlantAilmint"
+  },
+  {
+   "code": "enchantmint",
+   "class": "PlantType",
+   "framework": "PlantEnchantmint"
+  },
+  {
+   "code": "containmint",
+   "class": "PlantType",
+   "framework": "PlantContainmint"
+  },
+  {
+   "code": "enforcemint",
+   "class": "PlantType",
+   "framework": "PlantEnforcemint"
+  },
+  {
+   "code": "armamint",
+   "class": "PlantType",
+   "framework": "PlantArmamint"
+  },
+  {
+   "code": "concealmint",
+   "class": "PlantType",
+   "framework": "PlantConcealmint"
+  },
+  {
+   "code": "spearmint",
+   "class": "PlantType",
+   "framework": "PlantSpearmint"
+  },
+  {
+   "code": "shadowpeashooter",
+   "class": "PlantType",
+   "framework": "PlantShadowPeashooter"
+  },
+  {
+   "code": "poisonpeashooter",
+   "class": "PlantType",
+   "framework": "PlantPoisonPeashooter"
+  },
+  {
+   "code": "slingpea",
+   "class": "PlantType",
+   "framework": "PlantArmamintPeashooter"
+  },
+  {
+   "code": "appeasemint",
+   "class": "PlantType",
+   "framework": "PlantAppeasemint"
+  },
+  {
+   "code": "minipeashooter",
+   "class": "PlantType",
+   "framework": "PlantMiniPeashooter"
+  },
+  {
+   "code": "snappea",
+   "class": "PlantType",
+   "framework": "PlantSnapPea"
+  },
+  {
+   "code": "burnade",
+   "class": "PlantType",
+   "framework": "PlantBurnade"
+  },
+  {
+   "code": "zoybeanpod",
+   "class": "PlantType",
+   "framework": "PlantZoybeanPod"
+  },
+  {
+   "code": "dazeychain",
+   "class": "PlantType",
+   "framework": "PlantReincarnation"
+  },
+  {
+   "code": "electricitea",
+   "class": "PlantType",
+   "framework": "PlantElectricitea"
+  },
+  {
+   "code": "blastberry",
+   "class": "PlantType",
+   "framework": "PlantBlastberry"
+  },
+  {
+   "code": "pokra",
+   "class": "PlantType",
+   "framework": "PlantPokra"
+  },
+  {
+   "code": "imppear",
+   "class": "PlantType",
+   "framework": "PlantImpPear"
+  },
+  {
+   "code": "pumpkin",
+   "class": "PlantType",
+   "framework": "PlantPumpkin"
+  },
+  {
+   "code": "pyrevine",
+   "class": "PlantType",
+   "framework": "PlantPyreVine"
+  },
+  {
+   "code": "icebloom",
+   "class": "PlantType",
+   "framework": "PlantIceBloom"
+  },
+  {
+   "code": "dartichoke",
+   "class": "PlantType",
+   "framework": "PlantDartichoke"
+  },
+  {
+   "code": "ultomato",
+   "class": "PlantTypeUltomato",
+   "framework": "PlantUltomato"
+  },
+  {
+   "code": "gumnut",
+   "class": "PlantType",
+   "framework": "PlantGumnut"
+  },
+  {
+   "code": "shinevine",
+   "class": "PlantType",
+   "framework": "PlantShineVine"
+  },
+  {
+   "code": "tumbleweed",
+   "class": "PlantType",
+   "framework": "PlantTumbleweed"
+  },
+  {
+   "code": "murkadamia",
+   "class": "PlantType",
+   "framework": "PlantMurkadamia"
+  },
+  {
+   "code": "puffball",
+   "class": "PlantType",
+   "framework": "PlantPuffball"
+  },
+  {
+   "code": "stickybombrice",
+   "class": "PlantType",
+   "framework": "PlantStickybombRice"
+  },
+  {
+   "code": "olivepit",
+   "class": "PlantType",
+   "framework": "PlantOlivePit"
+  },
+  {
+   "code": "explodeovine",
+   "class": "PlantType",
+   "framework": "PlantExplodeOVine"
+  },
+  {
+   "code": "turkeypult",
+   "class": "PlantType",
+   "framework": "PlantTurkeypult"
+  },
+  {
+   "code": "headbutter",
+   "class": "PlantType",
+   "framework": "PlantHeadbutterLettuce"
+  },
+  {
+   "code": "boingsetta",
+   "class": "PlantType",
+   "framework": "PlantBoingsetta"
+  },
+  {
+   "code": "hocus",
+   "class": "PlantType",
+   "framework": "PlantHocusCrocus"
+  },
+  {
+   "code": "gloomvine",
+   "class": "PlantType",
+   "framework": "PlantGloomVine"
+  },
+  {
+   "code": "draftodil",
+   "class": "PlantType",
+   "framework": "PlantDraftodil"
+  },
+  {
+   "code": "boomflower",
+   "class": "PlantType",
+   "framework": "PlantBoomFlower"
+  },
+  {
+   "code": "pvine",
+   "class": "PlantType",
+   "framework": "PlantPvine"
+  },
+  {
+   "code": "inferno",
+   "class": "PlantType",
+   "framework": "PlantInferno"
+  },
+  {
+   "code": "solarsage",
+   "class": "PlantType",
+   "framework": "PlantSolarSage"
+  },
+  {
+   "code": "powervine",
+   "class": "PlantType",
+   "framework": "PlantPowerVine"
+  },
+  {
+   "code": "noctarine",
+   "class": "PlantType",
+   "framework": "PlantNoctarine"
+  },
+  {
+   "code": "noctarinecloud",
+   "class": "PlantType",
+   "framework": "PlantNoctarineCloud"
+  },
+  {
+   "code": "heathseeker",
+   "class": "PlantType",
+   "framework": "PlantHeathSeeker"
+  },
+  {
+   "code": "iceweed",
+   "class": "PlantType",
+   "framework": "PlantIceweed"
+  },
+  {
+   "code": "tigergrass",
+   "class": "PlantType",
+   "framework": "PlantTigerGrass"
+  },
+  {
+   "code": "teleportatomine",
+   "class": "PlantType",
+   "framework": "PlantTeleportatoMine"
+  },
+  {
+   "code": "buttercup",
+   "class": "PlantType",
+   "framework": "PlantButtercup"
+  },
+  {
+   "code": "blockoli",
+   "class": "PlantType",
+   "framework": "PlantBlockoli"
+  },
+  {
+   "code": "bramblebush",
+   "class": "PlantType",
+   "framework": "PlantBrambleBush"
+  },
+  {
+   "code": "rhubarbarian",
+   "class": "PlantType",
+   "framework": "PlantRhubarbarian"
+  },
+  {
+   "code": "megagatling",
+   "class": "PlantType",
+   "framework": "PlantMegaGatling"
+  },
+  {
+   "code": "levitater",
+   "class": "PlantType",
+   "framework": "PlantLevitater"
+  },
+  {
+   "code": "tombtangler",
+   "class": "PlantTypeTombTangler",
+   "framework": "PlantTombTangler"
+  }
+ ],
+ "gridItems": [
+  {
+   "code": "gravestone_egypt",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_battlez",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_battlez_sun",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_tutorial",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_pirate",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_cowboy",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_future",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_dark",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestoneSunOnDestruction",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestoneZombieOnDestruction",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestoneZombieTimeSpawner",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestoneZombieTimeSpawner_cone",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestoneZombieTimeSpawner_bucket",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestoneShortcut",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestonePlantfoodOnDestruction",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_dino",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_iceage",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_eighties",
+   "class": "GridItemType"
+  },
+  {
+   "code": "gravestone_lostcity",
+   "class": "GridItemType"
+  },
+  {
+   "code": "railcart_tutorial",
+   "class": "GridItemType"
+  },
+  {
+   "code": "railcart_egypt",
+   "class": "GridItemType"
+  },
+  {
+   "code": "railcart_pirate",
+   "class": "GridItemType"
+  },
+  {
+   "code": "railcart_cowboy",
+   "class": "GridItemType"
+  },
+  {
+   "code": "railcart_future",
+   "class": "GridItemType"
+  },
+  {
+   "code": "plank",
+   "class": "GridItemType"
+  },
+  {
+   "code": "futureshift",
+   "class": "GridItemType"
+  },
+  {
+   "code": "futureclone",
+   "class": "GridItemType"
+  },
+  {
+   "code": "holoshield",
+   "class": "GridItemType"
+  },
+  {
+   "code": "moonflowershield",
+   "class": "GridItemType"
+  },
+  {
+   "code": "protectorshield",
+   "class": "GridItemType"
+  },
+  {
+   "code": "protectorshieldsegment",
+   "class": "GridItemType"
+  },
+  {
+   "code": "goldtile",
+   "class": "GridItemType"
+  },
+  {
+   "code": "boosttile",
+   "class": "GridItemType"
+  },
+  {
+   "code": "boosttile3",
+   "class": "GridItemType"
+  },
+  {
+   "code": "boosttile5",
+   "class": "GridItemType"
+  },
+  {
+   "code": "boosttile10",
+   "class": "GridItemType"
+  },
+  {
+   "code": "boosttile1000",
+   "class": "GridItemType"
+  },
+  {
+   "code": "powertile_alpha",
+   "class": "GridItemType"
+  },
+  {
+   "code": "powertile_beta",
+   "class": "GridItemType"
+  },
+  {
+   "code": "powertile_gamma",
+   "class": "GridItemType"
+  },
+  {
+   "code": "powertile_delta",
+   "class": "GridItemType"
+  },
+  {
+   "code": "powertile_epsilon",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombiepotion_speed",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombiepotion_toughness",
+   "class": "GridItemType"
+  },
+  {
+   "code": "lilypad",
+   "class": "GridItemType"
+  },
+  {
+   "code": "vase",
+   "class": "GridItemType"
+  },
+  {
+   "code": "vase_egg",
+   "class": "GridItemType"
+  },
+  {
+   "code": "vase_firework",
+   "class": "GridItemType"
+  },
+  {
+   "code": "surfboard",
+   "class": "GridItemType"
+  },
+  {
+   "code": "tent",
+   "class": "GridItemType"
+  },
+  {
+   "code": "backpack",
+   "class": "GridItemType"
+  },
+  {
+   "code": "planttarget_squid",
+   "class": "GridItemType"
+  },
+  {
+   "code": "planttarget_sauce",
+   "class": "GridItemType"
+  },
+  {
+   "code": "planttarget_iceblock",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombietarget_iceblock",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombietarget_birthday_present",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombietarget_stoneblock",
+   "class": "GridItemType"
+  },
+  {
+   "code": "slider_up",
+   "class": "GridItemType"
+  },
+  {
+   "code": "slider_down",
+   "class": "GridItemType"
+  },
+  {
+   "code": "slider_up_modern",
+   "class": "GridItemType"
+  },
+  {
+   "code": "slider_down_modern",
+   "class": "GridItemType"
+  },
+  {
+   "code": "sap",
+   "class": "GridItemType"
+  },
+  {
+   "code": "plantfoodsap",
+   "class": "GridItemType"
+  },
+  {
+   "code": "lava",
+   "class": "GridItemType"
+  },
+  {
+   "code": "wisp",
+   "class": "GridItemType"
+  },
+  {
+   "code": "whack_puddle",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zomboss_iceage_glacier_block",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zomboss_iceage_glacier_block_battlez",
+   "class": "GridItemType"
+  },
+  {
+   "code": "boulder_trap_falling_forward",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zomboss_boulder_trap_falling_forward",
+   "class": "GridItemType"
+  },
+  {
+   "code": "flame_spreader_trap",
+   "class": "GridItemType"
+  },
+  {
+   "code": "crater",
+   "class": "GridItemType"
+  },
+  {
+   "code": "crater_timed",
+   "class": "GridItemType"
+  },
+  {
+   "code": "speaker",
+   "class": "GridItemType"
+  },
+  {
+   "code": "speaker_zomboss",
+   "class": "GridItemType"
+  },
+  {
+   "code": "eightiesarcadecabinet",
+   "class": "GridItemType"
+  },
+  {
+   "code": "dusklobberflower",
+   "class": "GridItemType"
+  },
+  {
+   "code": "bombegranateseeds",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_circus1",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_rome",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_chicken",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_eighties",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dino",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_lostcity",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_iceage",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_beach",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dark",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_future",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_future_2",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_west",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_pirate",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_egypt",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_egypt_2",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_modern",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_egypt",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_pirate",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_west",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_future",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_dark",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_beach",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_iceage",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_lostcity",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_eighties",
+   "class": "GridItemType"
+  },
+  {
+   "code": "zombieportal_dangerroom_dino",
+   "class": "GridItemType"
+  },
+  {
+   "code": "poison_tile",
+   "class": "GridItemType"
+  },
+  {
+   "code": "score_2x_tile",
+   "class": "GridItemType"
+  },
+  {
+   "code": "score_3x_tile",
+   "class": "GridItemType"
+  },
+  {
+   "code": "score_5x_tile",
+   "class": "GridItemType"
+  },
+  {
+   "code": "test_damage_object",
+   "class": "GridItemType"
+  },
+  {
+   "code": "test_damage_object2",
+   "class": "GridItemType"
+  },
+  {
+   "code": "test_damage_object3",
+   "class": "GridItemType"
+  },
+  {
+   "code": "test_attacker",
+   "class": "GridItemType"
+  },
+  {
+   "code": "test_healer",
+   "class": "GridItemType"
+  },
+  {
+   "code": "test_chiller",
+   "class": "GridItemType"
+  },
+  {
+   "code": "test_plantheal_zombiekill",
+   "class": "GridItemType"
+  },
+  {
+   "code": "roman_healer_staff",
+   "class": "GridItemType"
+  },
+  {
+   "code": "oil",
+   "class": "GridItemType"
+  },
+  {
+   "code": "butter",
+   "class": "GridItemType"
+  },
+  {
+   "code": "plantfoodbutter",
+   "class": "GridItemType"
+  }
+ ],
+ "presentTables": [
+  {
+   "code": "egypt_normal_01"
+  },
+  {
+   "code": "egypt_shiny_01"
+  },
+  {
+   "code": "pirate_normal_01"
+  },
+  {
+   "code": "pirate_shiny_01"
+  },
+  {
+   "code": "cowboy_normal_01"
+  },
+  {
+   "code": "cowboy_shiny_01"
+  },
+  {
+   "code": "future_normal_01"
+  },
+  {
+   "code": "future_shiny_01"
+  }
+ ],
+ "gameFeatures": [
+  {
+   "code": "calendar_unlock",
+   "typeName": "feature_calendar_unlock",
+   "visible": false
+  },
+  {
+   "code": "pirate_stargate_start",
+   "typeName": "feature_unlock_world_pirate",
+   "visible": false
+  },
+  {
+   "code": "cowboy_stargate_start",
+   "typeName": "feature_unlock_world_cowboy",
+   "visible": false
+  },
+  {
+   "code": "iceage_stargate_start",
+   "typeName": "feature_unlock_world_iceage",
+   "visible": false
+  },
+  {
+   "code": "lostcity_stargate_start",
+   "typeName": "feature_unlock_world_lostcity",
+   "visible": false
+  },
+  {
+   "code": "future_stargate_start",
+   "typeName": "feature_unlock_world_future",
+   "visible": false
+  },
+  {
+   "code": "dark_stargate_start",
+   "typeName": "feature_unlock_world_dark",
+   "visible": false
+  },
+  {
+   "code": "eighties_stargate_start",
+   "typeName": "feature_unlock_world_eighties",
+   "visible": false
+  },
+  {
+   "code": "dino_stargate_start",
+   "typeName": "feature_unlock_world_dino",
+   "visible": false
+  },
+  {
+   "code": "beach_stargate_start",
+   "typeName": "feature_unlock_world_beach",
+   "visible": false
+  },
+  {
+   "code": "modern_stargate_start",
+   "typeName": "feature_unlock_world_modern",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_modern",
+   "typeName": "worldtrophy_modern",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_dino",
+   "typeName": "worldtrophy_dino",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_eighties",
+   "typeName": "worldtrophy_eighties",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_lostcity",
+   "typeName": "worldtrophy_lostcity",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_iceage",
+   "typeName": "worldtrophy_iceage",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_beach",
+   "typeName": "worldtrophy_beach",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_dark",
+   "typeName": "worldtrophy_dark",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_future",
+   "typeName": "worldtrophy_future",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_cowboy",
+   "typeName": "worldtrophy_cowboy",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_pirate",
+   "typeName": "worldtrophy_pirate",
+   "visible": false
+  },
+  {
+   "code": "world_trophy_egypt",
+   "typeName": "worldtrophy_egypt",
+   "visible": false
+  },
+  {
+   "code": "manual_mowers_1",
+   "typeName": "manual_mowers_1",
+   "visible": false
+  },
+  {
+   "code": "7_slots",
+   "typeName": "upgrade_7_slots",
+   "visible": false
+  },
+  {
+   "code": "seedslot2",
+   "typeName": "upgrade_8_slots",
+   "visible": false
+  },
+  {
+   "code": "sunshovel_lvl2",
+   "typeName": "upgrade_shovel_2",
+   "visible": false
+  },
+  {
+   "code": "sunshovel_lvl1",
+   "typeName": "upgrade_shovel_1",
+   "visible": false
+  },
+  {
+   "code": "sunshovel3",
+   "typeName": "upgrade_shovel_3",
+   "visible": false
+  },
+  {
+   "code": "pf_refresh",
+   "typeName": "upgrade_pf_refresh",
+   "visible": false
+  },
+  {
+   "code": "wallnut_firstaid",
+   "typeName": "wallnut_firstaid",
+   "visible": false
+  },
+  {
+   "code": "pf_slots_lvl1",
+   "typeName": "plantfood_extra_slot_1",
+   "visible": false
+  },
+  {
+   "code": "pf_slots_lvl2",
+   "typeName": "plantfood_extra_slot_2",
+   "visible": false
+  },
+  {
+   "code": "starting_sun_lvl1",
+   "typeName": "starting_sun_1",
+   "visible": false
+  },
+  {
+   "code": "startingsun2",
+   "typeName": "starting_sun_2",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_wizardfinger",
+   "typeName": "powerupwizardfinger",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_flick_zombie",
+   "typeName": "powerupflickzombie",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_pinch",
+   "typeName": "poweruppinchzombie",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_snowball",
+   "typeName": "powerupsnowball",
+   "visible": false
+  },
+  {
+   "code": "valuable_mowers",
+   "typeName": "valuable_mowers",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_flamethrower",
+   "typeName": "powerupflamethrower",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_vasebreaker_move",
+   "typeName": "powerupvasebreakermove",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_vasebreaker_butter",
+   "typeName": "powerupvasebreakerbutter",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_vasebreaker_reveal",
+   "typeName": "powerupvasebreakerreveal",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_beghouled_shuffle",
+   "typeName": "powerupbeghouledshuffle",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_beghouled_shovel",
+   "typeName": "powerupbeghouledshovel",
+   "visible": false
+  },
+  {
+   "code": "feature_powerup_beghouled_wizardfinger",
+   "typeName": "powerupbeghouledwizardfinger",
+   "visible": false
+  },
+  {
+   "code": "upgrade_powerup_duration_1",
+   "typeName": "upgrade_powerup_duration_1",
+   "visible": false
+  },
+  {
+   "code": "upgrade_powerup_duration_2",
+   "typeName": "upgrade_powerup_duration_2",
+   "visible": false
+  },
+  {
+   "code": "feature_collectable_bacon",
+   "typeName": "bacon_collection",
+   "visible": false
+  },
+  {
+   "code": "feature_quest_pinata_hunt_slot_1",
+   "typeName": "pinata_hunt_slot_1",
+   "visible": false
+  },
+  {
+   "code": "feature_quest_pinata_hunt_slot_2",
+   "typeName": "pinata_hunt_slot_2",
+   "visible": false
+  },
+  {
+   "code": "thymed_event_unlock",
+   "typeName": "feature_thymed_event_unlock",
+   "visible": false
+  }
+ ],
+ "collectables": [
+  {
+   "code": "coin_silver",
+   "class": "CollectableCoinType"
+  },
+  {
+   "code": "coin_gold",
+   "class": "CollectableCoinType"
+  },
+  {
+   "code": "gem_diamond",
+   "class": "CollectableGemType"
+  },
+  {
+   "code": "coin_gold_fake",
+   "class": "CollectableCoinType"
+  },
+  {
+   "code": "coin_treasure_chest",
+   "class": "CollectableCoinType"
+  },
+  {
+   "code": "moneybag",
+   "class": "CollectableMoneyBagType"
+  },
+  {
+   "code": "big_moneybag",
+   "class": "CollectableMoneyBagType"
+  },
+  {
+   "code": "sun",
+   "class": "CollectableSunType"
+  },
+  {
+   "code": "sun_bomb",
+   "class": "CollectableSunBombType"
+  },
+  {
+   "code": "sun_small",
+   "class": "CollectableSunType"
+  },
+  {
+   "code": "sun_medium",
+   "class": "CollectableSunType"
+  },
+  {
+   "code": "sun_large",
+   "class": "CollectableSunType"
+  },
+  {
+   "code": "note_egypt",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_pirate",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_cowboy",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_future",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_dark",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_beach",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_iceage",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_lostcity",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_eighties",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_dino",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "note_modern",
+   "class": "CollectableNoteType"
+  },
+  {
+   "code": "plantfood",
+   "class": "CollectablePlantfoodType"
+  },
+  {
+   "code": "endlevelreward",
+   "class": "CollectableType"
+  },
+  {
+   "code": "taco",
+   "class": "CollectableType"
+  },
+  {
+   "code": "mapgadget",
+   "class": "CollectableType"
+  },
+  {
+   "code": "powerupgadget",
+   "class": "CollectableType"
+  },
+  {
+   "code": "powerupvasebreakerreveal",
+   "class": "CollectableType"
+  },
+  {
+   "code": "powerupvasebreakerbutter",
+   "class": "CollectableType"
+  },
+  {
+   "code": "powerupvasebreakermove",
+   "class": "CollectableType"
+  },
+  {
+   "code": "seed_packet",
+   "class": "CollectableSeedPacketType"
+  },
+  {
+   "code": "vasebreaker_packet",
+   "class": "CollectableSeedPacketType"
+  },
+  {
+   "code": "seed_packet_xp",
+   "class": "CollectableSeedPacketType"
+  },
+  {
+   "code": "present",
+   "class": "CollectablePresentType"
+  },
+  {
+   "code": "giftbox",
+   "class": "CollectableType"
+  },
+  {
+   "code": "present_shiny",
+   "class": "CollectablePresentType"
+  },
+  {
+   "code": "powerupwizardfinger",
+   "class": "CollectableType"
+  },
+  {
+   "code": "powerupflickzombie",
+   "class": "CollectableType"
+  },
+  {
+   "code": "poweruppinchzombie",
+   "class": "CollectableType"
+  },
+  {
+   "code": "powerupsnowball",
+   "class": "CollectableType"
+  },
+  {
+   "code": "powerupflamethrower",
+   "class": "CollectableType"
+  },
+  {
+   "code": "lawn_mower",
+   "class": "CollectableType"
+  },
+  {
+   "code": "sprout",
+   "class": "CollectableType"
+  },
+  {
+   "code": "upgrade_7_slots",
+   "class": "CollectableUpgradeType"
+  },
+  {
+   "code": "upgrade_sunshovel_lvl1",
+   "class": "CollectableUpgradeType"
+  },
+  {
+   "code": "upgrade_sunshovel_lvl2",
+   "class": "CollectableUpgradeType"
+  },
+  {
+   "code": "upgrade_pf_refresh",
+   "class": "CollectableUpgradeType"
+  },
+  {
+   "code": "upgrade_pf_slots_lvl1",
+   "class": "CollectableUpgradeType"
+  },
+  {
+   "code": "upgrade_starting_sun_lvl1",
+   "class": "CollectableUpgradeType"
+  },
+  {
+   "code": "upgrade_wallnut_firstaid",
+   "class": "CollectableUpgradeType"
+  },
+  {
+   "code": "star",
+   "class": "CollectableStarType"
+  },
+  {
+   "code": "worldtrophy_egypt",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_pirate",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_cowboy",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_future",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_dark",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_beach",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_iceage",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_lostcity",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_eighties",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_dino",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldtrophy_modern",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_egypt",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_pirate",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_cowboy",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_future",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_dark",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_beach",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_iceage",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_lostcity",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_eighties",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_dino",
+   "class": "CollectableType"
+  },
+  {
+   "code": "dangerroom_modern",
+   "class": "CollectableType"
+  },
+  {
+   "code": "upgrade_valuable_mowers",
+   "class": "CollectableUpgradeType"
+  },
+  {
+   "code": "upgrade_manual_mowers_1",
+   "class": "CollectableUpgradeType"
+  },
+  {
+   "code": "collectable_bacon",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_egypt",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_pirate",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_cowboy",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_eighties",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_beach",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_dark",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_dino",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_future",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_iceage",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_lostcity",
+   "class": "CollectableType"
+  },
+  {
+   "code": "pinata_modern",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_pirate",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_cowboy",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_iceage",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_lostcity",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_future",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_dark",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_eighties",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_dino",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_beach",
+   "class": "CollectableType"
+  },
+  {
+   "code": "worldkey_modern",
+   "class": "CollectableType"
+  }
+ ],
+ "powerups": [
+  {
+   "code": "powerupwizardfinger",
+   "class": "PowerupTypeWizardFinger"
+  },
+  {
+   "code": "powerupflickzombie",
+   "class": "PowerupType"
+  },
+  {
+   "code": "poweruppinchzombie",
+   "class": "PowerupType"
+  },
+  {
+   "code": "powerupsnowball",
+   "class": "PowerupType"
+  },
+  {
+   "code": "powerupflamethrower",
+   "class": "PowerupTypeFlamethrower"
+  },
+  {
+   "code": "powerupvasebreakerreveal",
+   "class": "PowerupType"
+  },
+  {
+   "code": "powerupvasebreakerbutter",
+   "class": "PowerupTypeVaseBreakerButter"
+  },
+  {
+   "code": "powerupvasebreakermove",
+   "class": "PowerupTypeVaseBreakerMove"
+  },
+  {
+   "code": "powerupbeghouledshuffle",
+   "class": "PowerupType"
+  },
+  {
+   "code": "powerupbeghouledshovel",
+   "class": "PowerupType"
+  },
+  {
+   "code": "powerupbeghouledwizardfinger",
+   "class": "PowerupTypeWizardFinger"
+  }
+ ],
+ "plantFamilies": [
+  {
+   "code": "Enforcemint"
+  },
+  {
+   "code": "Ailmint"
+  },
+  {
+   "code": "Concealmint"
+  },
+  {
+   "code": "Enlightenmint"
+  },
+  {
+   "code": "Filamint"
+  },
+  {
+   "code": "Reinforcemint"
+  },
+  {
+   "code": "Armamint"
+  },
+  {
+   "code": "Bombardmint"
+  },
+  {
+   "code": "Containmint"
+  },
+  {
+   "code": "Peppermint"
+  },
+  {
+   "code": "Enchantmint"
+  },
+  {
+   "code": "Wintermint"
+  },
+  {
+   "code": "Spearmint"
+  },
+  {
+   "code": "Appeasemint"
+  }
+ ],
+ "scoringRules": [
+  {
+   "code": "Classic"
+  },
+  {
+   "code": "ClassicFrenzy"
+  },
+  {
+   "code": "NoMultiplier"
+  },
+  {
+   "code": "ZombossBattlez"
+  },
+  {
+   "code": "Amac"
+  },
+  {
+   "code": "Amac2"
+  },
+  {
+   "code": "Battlez"
+  },
+  {
+   "code": "Rift"
+  },
+  {
+   "code": "Rift_CannonMinigame"
+  }
+ ],
+ "levelModules": [
+  {
+   "alias": "TutorialStage",
+   "aliases": [
+    "TutorialStage"
+   ],
+   "objclass": "StageModuleProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "JoustStage",
+   "aliases": [
+    "JoustStage"
+   ],
+   "objclass": "JoustStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "Armor3ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "DrawMultiplierLabels",
+    "DrawMultiplierOverlay",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "JoustDarkMowers",
+   "aliases": [
+    "JoustDarkMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames",
+    "UnlimitedMowers"
+   ]
+  },
+  {
+   "alias": "TutorialMowers",
+   "aliases": [
+    "TutorialMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames",
+    "UnlimitedMowers"
+   ]
+  },
+  {
+   "alias": "EgyptTutorialMowers",
+   "aliases": [
+    "EgyptTutorialMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames",
+    "UnlimitedMowers"
+   ]
+  },
+  {
+   "alias": "HeroesStage",
+   "aliases": [
+    "HeroesStage"
+   ],
+   "objclass": "HeroesStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "RiftStage",
+   "aliases": [
+    "RiftStage"
+   ],
+   "objclass": "StageModuleProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "MusicSuffixMinigame",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "RiftPirateStage",
+   "aliases": [
+    "RiftPirateStage"
+   ],
+   "objclass": "PirateStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "BreakerInterval",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "PlantsWhichCannotBePlantedOnPlanks",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix",
+    "StarChallengeUnlockLevel"
+   ]
+  },
+  {
+   "alias": "RiftStageZcorp",
+   "aliases": [
+    "RiftStageZcorp"
+   ],
+   "objclass": "StageModuleProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "MusicSuffixMinigame",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "RiftStageCarnie",
+   "aliases": [
+    "RiftStageCarnie"
+   ],
+   "objclass": "StageModuleProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "MusicSuffixMinigame",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "RiftStageScore",
+   "aliases": [
+    "RiftStageScore"
+   ],
+   "objclass": "JoustStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "Armor3ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "DrawMultiplierLabels",
+    "DrawMultiplierOverlay",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "FoodfightStage",
+   "aliases": [
+    "FoodfightStage"
+   ],
+   "objclass": "EgyptStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "FeastivusStage",
+   "aliases": [
+    "FeastivusStage"
+   ],
+   "objclass": "EgyptStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "FrontLawnStage",
+   "aliases": [
+    "FrontLawnStage"
+   ],
+   "objclass": "FrontLawnStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "FrontLawnMowers",
+   "aliases": [
+    "FrontLawnMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "EgyptStage",
+   "aliases": [
+    "EgyptStage"
+   ],
+   "objclass": "EgyptStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix",
+    "StarChallengeUnlockLevel"
+   ]
+  },
+  {
+   "alias": "EgyptStageUnlimitedPowerups",
+   "aliases": [
+    "EgyptStageUnlimitedPowerups"
+   ],
+   "objclass": "EgyptStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix",
+    "StarChallengeUnlockLevel"
+   ]
+  },
+  {
+   "alias": "EgyptStageNoPowerUps",
+   "aliases": [
+    "EgyptStageNoPowerUps"
+   ],
+   "objclass": "EgyptStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix",
+    "StarChallengeUnlockLevel"
+   ]
+  },
+  {
+   "alias": "EgyptMowers",
+   "aliases": [
+    "EgyptMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "PirateStage",
+   "aliases": [
+    "PirateStage"
+   ],
+   "objclass": "PirateStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "BreakerInterval",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "PlantsWhichCannotBePlantedOnPlanks",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix",
+    "StarChallengeUnlockLevel"
+   ]
+  },
+  {
+   "alias": "PirateMowers",
+   "aliases": [
+    "PirateMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "WestStage",
+   "aliases": [
+    "WestStage"
+   ],
+   "objclass": "WestStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MowerPopAnim",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix",
+    "StarChallengeUnlockLevel"
+   ]
+  },
+  {
+   "alias": "WestMowers",
+   "aliases": [
+    "WestMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "FutureStage",
+   "aliases": [
+    "FutureStage"
+   ],
+   "objclass": "FutureStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "FutureMowers",
+   "aliases": [
+    "FutureMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "# TEMPORARY! Need some actual future mower art!",
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "DarkStage",
+   "aliases": [
+    "DarkStage"
+   ],
+   "objclass": "DarkStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "Armor3ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "DarkMowers",
+   "aliases": [
+    "DarkMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "# TEMPORARY! Need some actual dark mower art!",
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "BeachStage",
+   "aliases": [
+    "BeachStage"
+   ],
+   "objclass": "BeachStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "BeachStageNoPowerUps",
+   "aliases": [
+    "BeachStageNoPowerUps"
+   ],
+   "objclass": "BeachStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "BeachMowers",
+   "aliases": [
+    "BeachMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "LostCityStage",
+   "aliases": [
+    "LostCityStage"
+   ],
+   "objclass": "LostCityStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "LostCityStageNoPowerUps",
+   "aliases": [
+    "LostCityStageNoPowerUps"
+   ],
+   "objclass": "LostCityStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "LostCityNightsStage",
+   "aliases": [
+    "LostCityNightsStage"
+   ],
+   "objclass": "LostCityStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "LostCityMowers",
+   "aliases": [
+    "LostCityMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "IceageStage",
+   "aliases": [
+    "IceageStage"
+   ],
+   "objclass": "IceAgeStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "Armor3ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "IceageStageNoPowerUps",
+   "aliases": [
+    "IceageStageNoPowerUps"
+   ],
+   "objclass": "IceAgeStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "Armor3ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "IceageMowers",
+   "aliases": [
+    "IceageMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerIdleAnimWeights",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "IceageZombossMowers",
+   "aliases": [
+    "IceageZombossMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerExplodeAtGridX",
+    "MowerIdleAnimWeights",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "EightiesStage",
+   "aliases": [
+    "EightiesStage"
+   ],
+   "objclass": "EightiesStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "MusicalJams",
+   "aliases": [
+    "MusicalJams"
+   ],
+   "objclass": "MusicalJamProperties",
+   "fields": [
+    "JamsToMusicEnterEvents",
+    "JamsToMusicSwitches",
+    "JamsToZombieConditionApplied"
+   ]
+  },
+  {
+   "alias": "EightiesMowers",
+   "aliases": [
+    "EightiesMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "EightiesZombossMowers",
+   "aliases": [
+    "EightiesZombossMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerExplodeAtGridX",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "DinoStage",
+   "aliases": [
+    "DinoStage"
+   ],
+   "objclass": "DinoStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "DinoMowers",
+   "aliases": [
+    "DinoMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "ModernStage",
+   "aliases": [
+    "ModernStage"
+   ],
+   "objclass": "ModernStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "ModernStageNoPowerUps",
+   "aliases": [
+    "ModernStageNoPowerUps"
+   ],
+   "objclass": "ModernStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagVeteranZombieTypeNames",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "CarnivalStage",
+   "aliases": [
+    "CarnivalStage"
+   ],
+   "objclass": "CarnivalStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "LunarStage",
+   "aliases": [
+    "LunarStage"
+   ],
+   "objclass": "LunarStageProperties",
+   "fields": [
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  },
+  {
+   "alias": "ModernMowers",
+   "aliases": [
+    "ModernMowers"
+   ],
+   "objclass": "LawnMowerProperties",
+   "fields": [
+    "MowerActivatedAudioEvent",
+    "MowerEntryAnimDuration",
+    "MowerPopAnim",
+    "ResourceGroupNames"
+   ]
+  },
+  {
+   "alias": "StandardIntro",
+   "aliases": [
+    "StandardIntro"
+   ],
+   "objclass": "StandardLevelIntroProperties",
+   "fields": [
+    "AdditionalStartingSun",
+    "PanEndOffset",
+    "PanLeftDuration",
+    "PanRightDuration",
+    "PanStartOffset"
+   ]
+  },
+  {
+   "alias": "StandardRiftIntro",
+   "aliases": [
+    "StandardRiftIntro"
+   ],
+   "objclass": "StandardLevelIntroProperties",
+   "fields": [
+    "AdditionalStartingSun",
+    "PanEndOffset",
+    "PanLeftDuration",
+    "PanRightDuration",
+    "PanStartOffset",
+    "PreSeedchooserFlow"
+   ]
+  },
+  {
+   "alias": "ZombossIntro",
+   "aliases": [
+    "ZombossIntro"
+   ],
+   "objclass": "ZombossBattleIntroProperties",
+   "fields": [
+    "PanEndOffset",
+    "PanLeftDuration",
+    "PanRightDuration",
+    "PanStartOffset",
+    "ResourceGroupNames",
+    "SkipShowingStreet",
+    "ZombossPhaseCount"
+   ]
+  },
+  {
+   "alias": "EightiesZombossIntro",
+   "aliases": [
+    "EightiesZombossIntro"
+   ],
+   "objclass": "ZombossBattleIntroProperties",
+   "fields": [
+    "PanEndOffset",
+    "PanLeftDuration",
+    "PanRightDuration",
+    "PanStartOffset",
+    "ResourceGroupNames",
+    "SkipShowingStreet",
+    "ZombossPhaseCount"
+   ]
+  },
+  {
+   "alias": "LevelOfTheDayIntro",
+   "aliases": [
+    "LevelOfTheDayIntro"
+   ],
+   "objclass": "LevelOfTheDayIntroProperties",
+   "fields": [
+    "PanEndOffset",
+    "PanLeftDuration",
+    "PanRightDuration",
+    "PanStartOffset"
+   ]
+  },
+  {
+   "alias": "BeghouledIntro",
+   "aliases": [
+    "BeghouledIntro"
+   ],
+   "objclass": "BeghouledIntroProperties",
+   "fields": [
+    "AdditionalStartingSun",
+    "PanEndOffset",
+    "PanLeftDuration",
+    "PanRightDuration",
+    "PanStartOffset"
+   ]
+  },
+  {
+   "alias": "BeghouledRiftIntro",
+   "aliases": [
+    "BeghouledRiftIntro"
+   ],
+   "objclass": "BeghouledIntroProperties",
+   "fields": [
+    "AdditionalStartingSun",
+    "PanEndOffset",
+    "PanLeftDuration",
+    "PanRightDuration",
+    "PanStartOffset",
+    "PreSeedchooserFlow"
+   ]
+  },
+  {
+   "alias": "DefaultSeedBank",
+   "aliases": [
+    "DefaultSeedBank"
+   ],
+   "objclass": "SeedBankProperties",
+   "fields": [
+    "SelectionMethod"
+   ]
+  },
+  {
+   "alias": "ZombiesDeadWinCon",
+   "aliases": [
+    "ZombiesDeadWinCon"
+   ],
+   "objclass": "ZombiesDeadWinConProperties",
+   "fields": []
+  },
+  {
+   "alias": "TutorialPeashooterDeath",
+   "aliases": [
+    "TutorialPeashooterDeath"
+   ],
+   "objclass": "TutorialPeashooterDeathProperties",
+   "fields": []
+  },
+  {
+   "alias": "DangerRoomModule",
+   "aliases": [
+    "DangerRoomModule"
+   ],
+   "objclass": "DangerRoomModuleProperties",
+   "fields": []
+  },
+  {
+   "alias": "LevelOfTheDayModule",
+   "aliases": [
+    "LevelOfTheDayModule"
+   ],
+   "objclass": "LevelOfTheDayModuleProperties",
+   "fields": [
+    "FlagCount",
+    "PlantfoodToSpawnCount",
+    "PointIncrementPerWave",
+    "StartingPoints",
+    "WavesPerFlag",
+    "ZombiePool"
+   ]
+  },
+  {
+   "alias": "DefaultZombieWinCondition",
+   "aliases": [
+    "DefaultZombieWinCondition"
+   ],
+   "objclass": "ZombiesAteYourBrainsProperties",
+   "fields": [
+    "ZombieWinPositionX"
+   ]
+  },
+  {
+   "alias": "JoustZombieWinCondition",
+   "aliases": [
+    "JoustZombieWinCondition"
+   ],
+   "objclass": "ZombiesAteYourBrainsProperties",
+   "fields": [
+    "ZombieDiesInsteadOfWinning",
+    "ZombieWinPositionX"
+   ]
+  },
+  {
+   "alias": "FadeWithMessageFailureOutro",
+   "aliases": [
+    "FadeWithMessageFailureOutro"
+   ],
+   "objclass": "FadeOutOutroProperties",
+   "fields": [
+    "DefaultMessage",
+    "FadeColor",
+    "FadeDuration",
+    "PostFadeDelay"
+   ]
+  },
+  {
+   "alias": "ZombiesAteYourBrainsOutro",
+   "aliases": [
+    "ZombiesAteYourBrainsOutro"
+   ],
+   "objclass": "ZombiesAteYourBrainsOutroProperties",
+   "fields": []
+  },
+  {
+   "alias": "VictoryOutro",
+   "aliases": [
+    "VictoryOutro"
+   ],
+   "objclass": "VictoryOutroProperties",
+   "fields": [
+    "## ResourceGroupNames",
+    "AdditionalEndingDelay",
+    "CoinCollectTime",
+    "CoinHorizontalMovement",
+    "CoinInitialHeight",
+    "CoinRiseHeight",
+    "CoinRiseTime",
+    "CoinShowerDelayBetweenMowers",
+    "CoinShowerStartTime",
+    "CoinsPerMower",
+    "FlagSpawnTime",
+    "HugeCoinCollectAdditionalBumpScale",
+    "HugeCoinCollectBumpDuration",
+    "HugeCoinFullScale",
+    "HugeCoinInitialScale",
+    "HugeCoinSpawnTime"
+   ]
+  },
+  {
+   "alias": "VictoryOutroEndingInZombossNPC",
+   "aliases": [
+    "VictoryOutroEndingInZombossNPC"
+   ],
+   "objclass": "VictoryOutroProperties",
+   "fields": [
+    "## ResourceGroupNames",
+    "AdditionalEndingDelay",
+    "BoardFadeTime",
+    "CoinCollectTime",
+    "CoinHorizontalMovement",
+    "CoinInitialHeight",
+    "CoinRiseHeight",
+    "CoinRiseTime",
+    "CoinShowerDelayBetweenMowers",
+    "CoinShowerStartTime",
+    "CoinsPerMower",
+    "FlagSpawnTime",
+    "HugeCoinCollectAdditionalBumpScale",
+    "HugeCoinCollectBumpDuration",
+    "HugeCoinFullScale",
+    "HugeCoinInitialScale",
+    "HugeCoinSpawnTime"
+   ]
+  },
+  {
+   "alias": "ZombossVictoryOutro",
+   "aliases": [
+    "ZombossVictoryOutro"
+   ],
+   "objclass": "ZombossVictoryOutroProperties",
+   "fields": [
+    "AdditionalEndingDelay",
+    "CoinCollectTime",
+    "CoinHorizontalMovement",
+    "CoinInitialHeight",
+    "CoinRiseHeight",
+    "CoinRiseTime",
+    "CoinShowerDelayBetweenMowers",
+    "CoinShowerStartTime",
+    "CoinsPerMower",
+    "FlagSpawnTime",
+    "HugeCoinCollectAdditionalBumpScale",
+    "HugeCoinCollectBumpDuration",
+    "HugeCoinFullScale",
+    "HugeCoinInitialScale",
+    "HugeCoinSpawnTime"
+   ]
+  },
+  {
+   "alias": "LevelOfTheDayOutro",
+   "aliases": [
+    "LevelOfTheDayOutro"
+   ],
+   "objclass": "LevelOfTheDayOutroPropeties",
+   "fields": []
+  },
+  {
+   "alias": "SaveMowers",
+   "aliases": [
+    "SaveMowers"
+   ],
+   "objclass": "StarChallengeSaveMowersProps",
+   "fields": []
+  },
+  {
+   "alias": "SunBombs",
+   "aliases": [
+    "SunBombs"
+   ],
+   "objclass": "SunBombChallengeProperties",
+   "fields": [
+    "PlantBombExplosionRadius",
+    "PlantDamage",
+    "ZombieBombExplosionRadius",
+    "ZombieDamage"
+   ]
+  },
+  {
+   "alias": "SpeedyZombies",
+   "aliases": [
+    "SpeedyZombies"
+   ],
+   "objclass": "ZombieModifierProperties",
+   "fields": [
+    "Speedy"
+   ]
+  },
+  {
+   "alias": "IntroCinemaModule",
+   "aliases": [
+    "IntroCinemaModule"
+   ],
+   "objclass": "IntroCinemaProperties",
+   "fields": []
+  },
+  {
+   "alias": "DefaultLoot",
+   "aliases": [
+    "DefaultLoot"
+   ],
+   "objclass": "LootConfig",
+   "fields": [
+    "LevelLength",
+    "LevelLootKey"
+   ]
+  },
+  {
+   "alias": "WhackLoot",
+   "aliases": [
+    "WhackLoot"
+   ],
+   "objclass": "LootConfig",
+   "fields": [
+    "LevelLength",
+    "LevelLootKey"
+   ]
+  },
+  {
+   "alias": "NoLoot",
+   "aliases": [
+    "NoLoot"
+   ],
+   "objclass": "LootConfig",
+   "fields": [
+    "Disable"
+   ]
+  },
+  {
+   "alias": "DangerRoomLoot",
+   "aliases": [
+    "DangerRoomLoot"
+   ],
+   "objclass": "LootConfig",
+   "fields": [
+    "LevelLength",
+    "LevelLootKey"
+   ]
+  },
+  {
+   "alias": "DefaultLootTable",
+   "aliases": [
+    "DefaultLootTable"
+   ],
+   "objclass": "LootTable",
+   "fields": [
+    "Entries"
+   ]
+  },
+  {
+   "alias": "SpawnGravestoneZombiesOnFlagWaves",
+   "aliases": [
+    "SpawnGravestoneZombiesOnFlagWaves"
+   ],
+   "objclass": "SpawnGravestoneZombiesOnFlagWavesProperties",
+   "fields": []
+  },
+  {
+   "alias": "RevertedSunDropper",
+   "aliases": [
+    "RevertedSunDropper"
+   ],
+   "objclass": "SunDropperProperties",
+   "fields": [
+    "InitialSunDropDelay",
+    "SunCountdownBase",
+    "SunCountdownIncreasePerSun",
+    "SunCountdownMax",
+    "SunCountdownRange"
+   ]
+  },
+  {
+   "alias": "RevertedWaveManagerProperties",
+   "aliases": [
+    "RevertedWaveManagerProperties"
+   ],
+   "objclass": "WaveManagerProperties",
+   "fields": [
+    "MaxNextWaveHealthPercentage",
+    "MinNextWaveHealthPercentage",
+    "ZombieCountdownFirstWaveConveyorSecs",
+    "ZombieCountdownFirstWaveSecs",
+    "ZombieCountdownHugeWaveDelay"
+   ]
+  },
+  {
+   "alias": "DefaultNotifications",
+   "aliases": [
+    "DefaultNotifications"
+   ],
+   "objclass": "NotificationStringProperties",
+   "fields": [
+    "DangerRoomPrompts",
+    "LODNotesCurrent",
+    "LODNotesUpcoming",
+    "YetiReady",
+    "ZENEmptyPots1",
+    "ZENEmptyPots2",
+    "ZENPlantsAllReady",
+    "ZENPlantsAllReadyLong",
+    "ZENPlantsBoostAllReady",
+    "ZENPlantsBoostAllReadyLong",
+    "ZENPlantsBoostSingleReady",
+    "ZENPlantsMarigoldBoostSingleReady",
+    "ZENPlantsMarigoldBoostSingleReadyLong",
+    "ZENPlantsMarigoldSingleReady",
+    "ZENPlantsSingleReady"
+   ]
+  },
+  {
+   "alias": "LeprechaunCoinOverride",
+   "aliases": [
+    "LeprechaunCoinOverride"
+   ],
+   "objclass": "LootOverrideModuleProperties",
+   "fields": [
+    "Overrides"
+   ]
+  },
+  {
+   "alias": "VaseBreakerFlow",
+   "aliases": [
+    "VaseBreakerFlow"
+   ],
+   "objclass": "VaseBreakerFlowModuleProperties",
+   "fields": []
+  },
+  {
+   "alias": "VaseBreakerArcade",
+   "aliases": [
+    "VaseBreakerArcade"
+   ],
+   "objclass": "VaseBreakerArcadeModuleProperties",
+   "fields": []
+  },
+  {
+   "alias": "BeghouledArcade",
+   "aliases": [
+    "BeghouledArcade"
+   ],
+   "objclass": "BeghouledArcadeModuleProperties",
+   "fields": []
+  },
+  {
+   "alias": "CoreLoopRewardsLevelModule",
+   "aliases": [
+    "CoreLoopRewardsLevelModule"
+   ],
+   "objclass": "CoreLoopRewardsLevelModuleProps",
+   "fields": []
+  },
+  {
+   "alias": "LevelGenSandstorm_1Wave",
+   "aliases": [
+    "LevelGenSandstorm_1Wave"
+   ],
+   "objclass": "DangerRoomSandstormDesigner",
+   "fields": [
+    "BaseSandstormCount",
+    "BaseSandstormCountPerLevel",
+    "BaseSandstormStartWave",
+    "BaseSandstormZombiesCount",
+    "BaseSandstormZombiesCountPerLevel",
+    "MaxSandstormZombies",
+    "MaxSandstormsPerFlagWave",
+    "MaxSpawnColumn",
+    "MaxSpawnColumnBandCenter",
+    "MaxSpawnColumnBandWidth",
+    "MinSandstormCountPerLevel",
+    "MinSandstormZombiesCountPerLevel",
+    "MinSpawnColumn",
+    "MinSpawnColumnBandCenter",
+    "MinSpawnColumnBandWidth",
+    "UseBandedSandstormSpawnColumns"
+   ]
+  },
+  {
+   "alias": "LevelGenSandstorm_2Waves",
+   "aliases": [
+    "LevelGenSandstorm_2Waves"
+   ],
+   "objclass": "DangerRoomSandstormDesigner",
+   "fields": [
+    "BaseSandstormCount",
+    "BaseSandstormCountPerLevel",
+    "BaseSandstormStartWave",
+    "BaseSandstormZombiesCount",
+    "BaseSandstormZombiesCountPerLevel",
+    "MaxSandstormZombies",
+    "MaxSandstormsPerFlagWave",
+    "MaxSpawnColumn",
+    "MaxSpawnColumnBandCenter",
+    "MaxSpawnColumnBandWidth",
+    "MinSandstormCountPerLevel",
+    "MinSandstormZombiesCountPerLevel",
+    "MinSpawnColumn",
+    "MinSpawnColumnBandCenter",
+    "MinSpawnColumnBandWidth",
+    "UseBandedSandstormSpawnColumns"
+   ]
+  },
+  {
+   "alias": "LevelGenSandstorm_3Waves",
+   "aliases": [
+    "LevelGenSandstorm_3Waves"
+   ],
+   "objclass": "DangerRoomSandstormDesigner",
+   "fields": [
+    "BaseSandstormCount",
+    "BaseSandstormCountPerLevel",
+    "BaseSandstormStartWave",
+    "BaseSandstormZombiesCount",
+    "BaseSandstormZombiesCountPerLevel",
+    "MaxSandstormZombies",
+    "MaxSandstormsPerFlagWave",
+    "MaxSpawnColumn",
+    "MaxSpawnColumnBandCenter",
+    "MaxSpawnColumnBandWidth",
+    "MinSandstormCountPerLevel",
+    "MinSandstormZombiesCountPerLevel",
+    "MinSpawnColumn",
+    "MinSpawnColumnBandCenter",
+    "MinSpawnColumnBandWidth",
+    "UseBandedSandstormSpawnColumns"
+   ]
+  },
+  {
+   "alias": "LevelGenSandstorm_4Waves",
+   "aliases": [
+    "LevelGenSandstorm_4Waves"
+   ],
+   "objclass": "DangerRoomSandstormDesigner",
+   "fields": [
+    "BaseSandstormCount",
+    "BaseSandstormCountPerLevel",
+    "BaseSandstormStartWave",
+    "BaseSandstormZombiesCount",
+    "BaseSandstormZombiesCountPerLevel",
+    "MaxSandstormZombies",
+    "MaxSandstormsPerFlagWave",
+    "MaxSpawnColumn",
+    "MaxSpawnColumnBandCenter",
+    "MaxSpawnColumnBandWidth",
+    "MinSandstormCountPerLevel",
+    "MinSandstormZombiesCountPerLevel",
+    "MinSpawnColumn",
+    "MinSpawnColumnBandCenter",
+    "MinSpawnColumnBandWidth",
+    "UseBandedSandstormSpawnColumns"
+   ]
+  },
+  {
+   "alias": "LevelGenSandstorm_5Waves",
+   "aliases": [
+    "LevelGenSandstorm_5Waves"
+   ],
+   "objclass": "DangerRoomSandstormDesigner",
+   "fields": [
+    "BaseSandstormCount",
+    "BaseSandstormCountPerLevel",
+    "BaseSandstormStartWave",
+    "BaseSandstormZombiesCount",
+    "BaseSandstormZombiesCountPerLevel",
+    "MaxSandstormZombies",
+    "MaxSandstormsPerFlagWave",
+    "MaxSpawnColumn",
+    "MaxSpawnColumnBandCenter",
+    "MaxSpawnColumnBandWidth",
+    "MinSandstormCountPerLevel",
+    "MinSandstormZombiesCountPerLevel",
+    "MinSpawnColumn",
+    "MinSpawnColumnBandCenter",
+    "MinSpawnColumnBandWidth",
+    "UseBandedSandstormSpawnColumns"
+   ]
+  },
+  {
+   "alias": "LevelGenSandstorm_6Waves",
+   "aliases": [
+    "LevelGenSandstorm_6Waves"
+   ],
+   "objclass": "DangerRoomSandstormDesigner",
+   "fields": [
+    "BaseSandstormCount",
+    "BaseSandstormCountPerLevel",
+    "BaseSandstormStartWave",
+    "BaseSandstormZombiesCount",
+    "BaseSandstormZombiesCountPerLevel",
+    "MaxSandstormZombies",
+    "MaxSandstormsPerFlagWave",
+    "MaxSpawnColumn",
+    "MaxSpawnColumnBandCenter",
+    "MaxSpawnColumnBandWidth",
+    "MinSandstormCountPerLevel",
+    "MinSandstormZombiesCountPerLevel",
+    "MinSpawnColumn",
+    "MinSpawnColumnBandCenter",
+    "MinSpawnColumnBandWidth",
+    "UseBandedSandstormSpawnColumns"
+   ]
+  },
+  {
+   "alias": "LevelGenGravestoneEvent",
+   "aliases": [
+    "LevelGenGravestoneEvent"
+   ],
+   "objclass": "DangerRoomDarkEventGenerator",
+   "fields": [
+    "#Comment",
+    "BeneficialGravestonesPerSpawnEventMax",
+    "BeneficialGravestonesPerSpawnEventMin",
+    "ChanceThatBeneficialGravestoneIsPlantfoodNotSun",
+    "GravestoneSpawnColumnMax",
+    "GravestoneSpawnColumnMin",
+    "GravestoneSpawnEffectsPerFlagWaveMax",
+    "GravestoneSpawnEventsPerFlagWaveMin",
+    "GravestoneType",
+    "GravestonesPerSpawnEventMax",
+    "GravestonesPerSpawnEventMin",
+    "NecromancyEventsPerFlagWaveMax",
+    "NecromancyEventsPerFlagWaveMin",
+    "PlantfoodGravestoneType",
+    "SpawnZombieType",
+    "SunGravestoneType",
+    "ZombiesPerNecromancyEventMax",
+    "ZombiesPerNecromancyEventMin"
+   ]
+  },
+  {
+   "alias": "LevelGenRaidingParty_1Wave",
+   "aliases": [
+    "LevelGenRaidingParty_1Wave"
+   ],
+   "objclass": "DangerRoomRaidingPartyDesigner",
+   "fields": [
+    "BasePartyCount",
+    "BasePartyCountPerLevel",
+    "BasePartyStartWave",
+    "BasePartyZombiesCount",
+    "BasePartyZombiesCountPerLevel",
+    "MaxPartyCount",
+    "MaxPartyZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenRaidingParty_2Waves",
+   "aliases": [
+    "LevelGenRaidingParty_2Waves"
+   ],
+   "objclass": "DangerRoomRaidingPartyDesigner",
+   "fields": [
+    "BasePartyCount",
+    "BasePartyCountPerLevel",
+    "BasePartyStartWave",
+    "BasePartyZombiesCount",
+    "BasePartyZombiesCountPerLevel",
+    "MaxPartyCount",
+    "MaxPartyZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenRaidingParty_3Waves",
+   "aliases": [
+    "LevelGenRaidingParty_3Waves"
+   ],
+   "objclass": "DangerRoomRaidingPartyDesigner",
+   "fields": [
+    "BasePartyCount",
+    "BasePartyCountPerLevel",
+    "BasePartyStartWave",
+    "BasePartyZombiesCount",
+    "BasePartyZombiesCountPerLevel",
+    "MaxPartyCount",
+    "MaxPartyZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenRaidingParty_4Waves",
+   "aliases": [
+    "LevelGenRaidingParty_4Waves"
+   ],
+   "objclass": "DangerRoomRaidingPartyDesigner",
+   "fields": [
+    "BasePartyCount",
+    "BasePartyCountPerLevel",
+    "BasePartyStartWave",
+    "BasePartyZombiesCount",
+    "BasePartyZombiesCountPerLevel",
+    "MaxPartyCount",
+    "MaxPartyZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenSpiderRain_1Wave",
+   "aliases": [
+    "LevelGenSpiderRain_1Wave"
+   ],
+   "objclass": "DangerRoomSpiderRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenSpiderRain_2Waves",
+   "aliases": [
+    "LevelGenSpiderRain_2Waves"
+   ],
+   "objclass": "DangerRoomSpiderRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenSpiderRain_3Waves",
+   "aliases": [
+    "LevelGenSpiderRain_3Waves"
+   ],
+   "objclass": "DangerRoomSpiderRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenSpiderRain_4Waves",
+   "aliases": [
+    "LevelGenSpiderRain_4Waves"
+   ],
+   "objclass": "DangerRoomSpiderRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenSpiderRain_5Waves",
+   "aliases": [
+    "LevelGenSpiderRain_5Waves"
+   ],
+   "objclass": "DangerRoomSpiderRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenParachuteRain_1Wave",
+   "aliases": [
+    "LevelGenParachuteRain_1Wave"
+   ],
+   "objclass": "DangerRoomParachuteRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenParachuteRain_2Waves",
+   "aliases": [
+    "LevelGenParachuteRain_2Waves"
+   ],
+   "objclass": "DangerRoomParachuteRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenParachuteRain_3Waves",
+   "aliases": [
+    "LevelGenParachuteRain_3Waves"
+   ],
+   "objclass": "DangerRoomParachuteRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenParachuteRain_4Waves",
+   "aliases": [
+    "LevelGenParachuteRain_4Waves"
+   ],
+   "objclass": "DangerRoomParachuteRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenParachuteRain_5Waves",
+   "aliases": [
+    "LevelGenParachuteRain_5Waves"
+   ],
+   "objclass": "DangerRoomParachuteRainDesigner",
+   "fields": [
+    "BaseSpiderRainCount",
+    "BaseSpiderRainCountPerLevel",
+    "BaseSpiderRainStartWave",
+    "BaseSpiderRainZombieCount",
+    "BaseSpiderRainZombiesCountPerLevel",
+    "MaxSpiderRainCount",
+    "MaxSpiderRainZombies"
+   ]
+  },
+  {
+   "alias": "LevelGenFreezingWind",
+   "aliases": [
+    "LevelGenFreezingWind"
+   ],
+   "objclass": "DangerRoomFreezingWindDesigner",
+   "fields": [
+    "DoubleBlastPercent",
+    "LaneCountMax",
+    "LaneCountMin",
+    "LevelRange",
+    "WavePercent"
+   ]
+  },
+  {
+   "alias": "LevelGenFreezingWind_2to4Lanes",
+   "aliases": [
+    "LevelGenFreezingWind_2to4Lanes"
+   ],
+   "objclass": "DangerRoomFreezingWindDesigner",
+   "fields": [
+    "DoubleBlastPercent",
+    "LaneCountMax",
+    "LaneCountMin",
+    "LevelRange",
+    "WavePercent"
+   ]
+  },
+  {
+   "alias": "LevelGenFreezingWind_3Lanes",
+   "aliases": [
+    "LevelGenFreezingWind_3Lanes"
+   ],
+   "objclass": "DangerRoomFreezingWindDesigner",
+   "fields": [
+    "DoubleBlastPercent",
+    "LaneCountMax",
+    "LaneCountMin",
+    "LevelRange",
+    "WavePercent"
+   ]
+  },
+  {
+   "alias": "LevelGenDinos",
+   "aliases": [
+    "LevelGenDinos"
+   ],
+   "objclass": "DangerRoomDinoDesigner",
+   "fields": [
+    "DinoCountInWaveMax",
+    "DinoCountInWaveMin",
+    "DinoTypePool",
+    "DinoTypesMax",
+    "DinoTypesMin",
+    "FirstDinoWavesMax",
+    "FirstDinoWavesMin",
+    "LevelRange",
+    "NextDinoWavesMax",
+    "NextDinoWavesMin"
+   ]
+  },
+  {
+   "alias": "LevelGenPortals",
+   "aliases": [
+    "LevelGenPortals"
+   ],
+   "objclass": "DangerRoomModernDesigner",
+   "fields": [
+    "ColumnToSpawnMax",
+    "ColumnToSpawnMin",
+    "FirstPortalWavesMax",
+    "FirstPortalWavesMin",
+    "LevelRange",
+    "NextPortalWavesMax",
+    "NextPortalWavesMin",
+    "PortalCountInWaveMax",
+    "PortalCountInWaveMin",
+    "PortalTypesMax",
+    "PortalTypesMin",
+    "ZombieRandomListEndMax",
+    "ZombieRandomListEndMin",
+    "ZombieRandomListStartMax",
+    "ZombieRandomListStartMin",
+    "ZombiesToSpawnMax",
+    "ZombiesToSpawnMin"
+   ]
+  },
+  {
+   "alias": "LevelGenPlanks",
+   "aliases": [
+    "LevelGenPlanks"
+   ],
+   "objclass": "DangerRoomPlankDesigner",
+   "fields": [
+    "PlankLayouts"
+   ]
+  },
+  {
+   "alias": "LevelGenPlanks_2to5",
+   "aliases": [
+    "LevelGenPlanks_2to5"
+   ],
+   "objclass": "DangerRoomPlankDesigner",
+   "fields": [
+    "PlankLayouts"
+   ]
+  },
+  {
+   "alias": "LevelGenPlanks_2to3",
+   "aliases": [
+    "LevelGenPlanks_2to3"
+   ],
+   "objclass": "DangerRoomPlankDesigner",
+   "fields": [
+    "PlankLayouts"
+   ]
+  },
+  {
+   "alias": "LevelGenTide",
+   "aliases": [
+    "LevelGenTide"
+   ],
+   "objclass": "DangerRoomBeachTideChanger",
+   "fields": [
+    "//",
+    "///",
+    "////",
+    "BasicLowTideZombieType",
+    "BasicLowTideZombiesPerLowTideEvent",
+    "FinalTideLevel",
+    "LowTideEventsPerFlagWave",
+    "LowTideRecedeAmount",
+    "LowTideStartLevel",
+    "MaximumTideDelta",
+    "MaximumTideLevel",
+    "MinimumTideDelta",
+    "MinimumTideLevel",
+    "SpecialLowTideZombieTypes",
+    "SpecialLowTideZombiesPerLowTideEvent",
+    "StartingTideLevel"
+   ]
+  },
+  {
+   "alias": "LevelGenJams",
+   "aliases": [
+    "LevelGenJams"
+   ],
+   "objclass": "DangerRoomJamDesigner",
+   "fields": [
+    "FirstJamWavesMax",
+    "FirstJamWavesMin",
+    "JamTypesMax",
+    "JamTypesMin",
+    "JamZombiesToReplaceMax",
+    "JamZombiesToReplaceMin",
+    "LevelRange",
+    "LevelToIntroduceMetalJam",
+    "NextJamWavesMax",
+    "NextJamWavesMin",
+    "ZombieAddLevelRange"
+   ]
+  },
+  {
+   "alias": "LevelGenGravestones",
+   "aliases": [
+    "LevelGenGravestones"
+   ],
+   "objclass": "DangerRoomGravestoneGenerator",
+   "fields": [
+    "BaseGravestoneCountPerLevel",
+    "MaxEndingGravestoneSpawnCol",
+    "MaxEndingGravestoneSpawnColOffsetPerLevel",
+    "MaxGeneratedGravestones",
+    "MaxStartingGravestoneSpawnCol",
+    "MaxStartingGravestoneSpawnColOffsetPerLevel",
+    "MinEndingGravestoneSpawnCol",
+    "MinGravestoneCount",
+    "MinStartingGravestoneSpawnCol"
+   ]
+  },
+  {
+   "alias": "LevelGenRailcarts",
+   "aliases": [
+    "LevelGenRailcarts"
+   ],
+   "objclass": "DangerRoomBoardGridMapRailCartPlacer",
+   "fields": [
+    "CanPlaceOnGridTypes",
+    "GridMaps",
+    "RailcartType"
+   ]
+  },
+  {
+   "alias": "LevelGenPowerTiles",
+   "aliases": [
+    "LevelGenPowerTiles"
+   ],
+   "objclass": "DangerRoomBoardGridMapPowerTilePlacer",
+   "fields": [
+    "GridMaps"
+   ]
+  },
+  {
+   "alias": "LevelGenPlantIceBlocks",
+   "aliases": [
+    "LevelGenPlantIceBlocks"
+   ],
+   "objclass": "DangerRoomBoardGridMapPlantIceBlockPlacer",
+   "fields": [
+    "CanPlaceOnGridTypes",
+    "GridMapsAndPlantTypes"
+   ]
+  },
+  {
+   "alias": "LevelGenZombieIceBlocks",
+   "aliases": [
+    "LevelGenZombieIceBlocks"
+   ],
+   "objclass": "DangerRoomBoardGridMapZombieIceBlockPlacer",
+   "fields": [
+    "CanPlaceOnGridTypes",
+    "GridMaps",
+    "ZombieTypeExcludeList"
+   ]
+  },
+  {
+   "alias": "LevelGenIceFloes",
+   "aliases": [
+    "LevelGenIceFloes"
+   ],
+   "objclass": "DangerRoomBoardGridMapPlacer",
+   "fields": [
+    "GridItemTypes",
+    "GridMaps",
+    "GridType"
+   ]
+  },
+  {
+   "alias": "LevelGenKiddiePools",
+   "aliases": [
+    "LevelGenKiddiePools"
+   ],
+   "objclass": "DangerRoomBoardGridMapPlacer",
+   "fields": [
+    "GridItemTypes",
+    "GridMaps",
+    "GridType"
+   ]
+  },
+  {
+   "alias": "LevelGenTraps",
+   "aliases": [
+    "LevelGenTraps"
+   ],
+   "objclass": "DangerRoomBoardGridMapPlacer",
+   "fields": [
+    "GridItemTypes",
+    "GridMaps",
+    "GridType"
+   ]
+  },
+  {
+   "alias": "TrapsPattern1",
+   "aliases": [
+    "TrapsPattern1"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "TrapsPattern2",
+   "aliases": [
+    "TrapsPattern2"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "LevelGenGoldTiles",
+   "aliases": [
+    "LevelGenGoldTiles"
+   ],
+   "objclass": "DangerRoomBoardGridMapPlacer",
+   "fields": [
+    "GridItemTypes",
+    "GridMaps",
+    "GridType"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern1",
+   "aliases": [
+    "GoldTilesPattern1"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern2",
+   "aliases": [
+    "GoldTilesPattern2"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern3",
+   "aliases": [
+    "GoldTilesPattern3"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern4",
+   "aliases": [
+    "GoldTilesPattern4"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern5",
+   "aliases": [
+    "GoldTilesPattern5"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern6",
+   "aliases": [
+    "GoldTilesPattern6"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern7",
+   "aliases": [
+    "GoldTilesPattern7"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern8",
+   "aliases": [
+    "GoldTilesPattern8"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern9",
+   "aliases": [
+    "GoldTilesPattern9"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern10",
+   "aliases": [
+    "GoldTilesPattern10"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern11",
+   "aliases": [
+    "GoldTilesPattern11"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern12",
+   "aliases": [
+    "GoldTilesPattern12"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern13",
+   "aliases": [
+    "GoldTilesPattern13"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "GoldTilesPattern14",
+   "aliases": [
+    "GoldTilesPattern14"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "LevelGenMoldChallenge",
+   "aliases": [
+    "LevelGenMoldChallenge"
+   ],
+   "objclass": "DangerRoomMoldChallengeDesigner",
+   "fields": [
+    "CanPlaceOnGridTypes",
+    "Locations"
+   ]
+  },
+  {
+   "alias": "LevelGenZombieDistanceChallenge",
+   "aliases": [
+    "LevelGenZombieDistanceChallenge"
+   ],
+   "objclass": "DangerRoomZombieLineChallengeDesigner",
+   "fields": [
+    "TargetDistances"
+   ]
+  },
+  {
+   "alias": "LevelGenProtectThePlantsChallenge",
+   "aliases": [
+    "LevelGenProtectThePlantsChallenge"
+   ],
+   "objclass": "DangerRoomProtectThePlantChallengeDesigner",
+   "fields": [
+    "CanPlaceOnGridTypes",
+    "Layouts"
+   ]
+  },
+  {
+   "alias": "DefaultSecurityGourds",
+   "aliases": [
+    "DefaultSecurityGourds"
+   ],
+   "objclass": "SecurityGourdModuleProperties",
+   "fields": [
+    "DestroyZombiesAffectedColumns",
+    "DestroyZombiesUnderHealthPercent",
+    "KnockbackAffectedColumns",
+    "KnockbackDistance",
+    "KnockbackHeight",
+    "KnockbackTime",
+    "ResetPlantCooldowns",
+    "ZombieClassKillIncludelist"
+   ]
+  },
+  {
+   "alias": "JoustOutro",
+   "aliases": [
+    "JoustOutro"
+   ],
+   "objclass": "JoustOutroProperties",
+   "fields": []
+  },
+  {
+   "alias": "RiftOutro",
+   "aliases": [
+    "RiftOutro"
+   ],
+   "objclass": "RiftOutroProperties",
+   "fields": []
+  },
+  {
+   "alias": "EventsOutro",
+   "aliases": [
+    "EventsOutro"
+   ],
+   "objclass": "EventsOutroProperties",
+   "fields": []
+  },
+  {
+   "alias": "DefaultPointOfLoss",
+   "aliases": [
+    "DefaultPointOfLoss"
+   ],
+   "objclass": "PointOfLossModuleProperties",
+   "fields": [
+    "AdUsesAvailablePerLevel",
+    "EscalatingGemCostPerLevel",
+    "ExtraTimeAd",
+    "ExtraTimeGems"
+   ]
+  },
+  {
+   "alias": "JoustPointOfLoss",
+   "aliases": [
+    "JoustPointOfLoss"
+   ],
+   "objclass": "JoustPointOfLossModuleProperties",
+   "fields": [
+    "AdUsesAvailablePerLevel",
+    "EscalatingGemCostPerLevel",
+    "ExtraTimeAd",
+    "ExtraTimeGems"
+   ]
+  },
+  {
+   "alias": "OttoBotBoardStateObserver",
+   "aliases": [
+    "OttoBotBoardStateObserver"
+   ],
+   "objclass": "OttoBotBoardStateObserverLevelModuleProperties",
+   "fields": []
+  },
+  {
+   "alias": "WeakEnchantmintStrongFilamint",
+   "aliases": [
+    "WeakEnchantmintStrongFilamint"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "StrongPeppermint",
+   "aliases": [
+    "StrongPeppermint"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "StrongFilamint",
+   "aliases": [
+    "StrongFilamint"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "WeakFilamint",
+   "aliases": [
+    "WeakFilamint"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "NoFilamint",
+   "aliases": [
+    "NoFilamint"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "Boosterama",
+   "aliases": [
+    "Boosterama"
+   ],
+   "objclass": "BoosteramaModuleProperties",
+   "fields": []
+  },
+  {
+   "alias": "TreadmillGeneralZombie3MinModule",
+   "aliases": [
+    "TreadmillGeneralZombie3MinModule"
+   ],
+   "objclass": "GeneralZombieModuleProperties",
+   "fields": [
+    "Phases"
+   ]
+  },
+  {
+   "alias": "TreadmillGeneralZombie90sModule",
+   "aliases": [
+    "TreadmillGeneralZombie90sModule"
+   ],
+   "objclass": "GeneralZombieModuleProperties",
+   "fields": [
+    "Phases"
+   ]
+  },
+  {
+   "alias": "ZmechGeneralZombie3MinModule",
+   "aliases": [
+    "ZmechGeneralZombie3MinModule"
+   ],
+   "objclass": "GeneralZombieModuleProperties",
+   "fields": [
+    "Phases"
+   ]
+  },
+  {
+   "alias": "CaesarGeneralZombie3MinModule",
+   "aliases": [
+    "CaesarGeneralZombie3MinModule"
+   ],
+   "objclass": "GeneralZombieModuleProperties",
+   "fields": [
+    "Phases"
+   ]
+  },
+  {
+   "alias": "CakeTankGeneralZombieModule",
+   "aliases": [
+    "CakeTankGeneralZombieModule"
+   ],
+   "objclass": "GeneralZombieModuleProperties",
+   "fields": [
+    "Phases"
+   ]
+  },
+  {
+   "alias": "SeedPacketHalfTimeModule",
+   "aliases": [
+    "SeedPacketHalfTimeModule"
+   ],
+   "objclass": "PlantCooldownModifierProperties",
+   "fields": [
+    "CooldownMultiplier",
+    "HomeworldToExcludeFromOverride"
+   ]
+  },
+  {
+   "alias": "BirthdaySongModule",
+   "aliases": [
+    "BirthdaySongModule"
+   ],
+   "objclass": "LevelSongOverrideProperties",
+   "fields": [
+    "AudioGroup",
+    "MusicDelayForLastStandStart",
+    "StartEvent",
+    "StopEvent"
+   ]
+  },
+  {
+   "alias": "SlowNonDarkPlantCooldown",
+   "aliases": [
+    "SlowNonDarkPlantCooldown"
+   ],
+   "objclass": "PlantCooldownModifierProperties",
+   "fields": [
+    "CooldownMultiplier",
+    "HomeworldToExcludeFromOverride"
+   ]
+  },
+  {
+   "alias": "VerySlowSunDropper",
+   "aliases": [
+    "VerySlowSunDropper"
+   ],
+   "objclass": "SunDropperProperties",
+   "fields": [
+    "InitialSunDropDelay",
+    "SunCountdownBase",
+    "SunCountdownIncreasePerSun",
+    "SunCountdownMax",
+    "SunCountdownRange"
+   ]
+  },
+  {
+   "alias": "SlowSunDropper",
+   "aliases": [
+    "SlowSunDropper"
+   ],
+   "objclass": "SunDropperProperties",
+   "fields": [
+    "InitialSunDropDelay",
+    "SunCountdownBase",
+    "SunCountdownIncreasePerSun",
+    "SunCountdownMax",
+    "SunCountdownRange"
+   ]
+  },
+  {
+   "alias": "DefaultSunDropper",
+   "aliases": [
+    "DefaultSunDropper"
+   ],
+   "objclass": "SunDropperProperties",
+   "fields": [
+    "InitialSunDropDelay",
+    "SunCountdownBase",
+    "SunCountdownIncreasePerSun",
+    "SunCountdownMax",
+    "SunCountdownRange"
+   ]
+  },
+  {
+   "alias": "FastSunDropper",
+   "aliases": [
+    "FastSunDropper"
+   ],
+   "objclass": "SunDropperProperties",
+   "fields": [
+    "InitialSunDropDelay",
+    "SunCountdownBase",
+    "SunCountdownIncreasePerSun",
+    "SunCountdownMax",
+    "SunCountdownRange"
+   ]
+  },
+  {
+   "alias": "VeryFastSunDropper",
+   "aliases": [
+    "VeryFastSunDropper"
+   ],
+   "objclass": "SunDropperProperties",
+   "fields": [
+    "InitialSunDropDelay",
+    "SunCountdownBase",
+    "SunCountdownIncreasePerSun",
+    "SunCountdownMax",
+    "SunCountdownRange"
+   ]
+  },
+  {
+   "alias": "DefaultBoardTimer",
+   "aliases": [
+    "DefaultBoardTimer"
+   ],
+   "objclass": "BoardTimerProperties",
+   "fields": []
+  },
+  {
+   "alias": "DefaultZombossRiftPointOfLoss",
+   "aliases": [
+    "DefaultZombossRiftPointOfLoss"
+   ],
+   "objclass": "ZombossRiftPointOfLossModuleProperties",
+   "fields": [
+    "#comment",
+    "AdUsesAvailablePerLevel",
+    "EscalatingGemCostPerLevel",
+    "ExtraTimeAd",
+    "ExtraTimeGems"
+   ]
+  },
+  {
+   "alias": "RiftBeatTheLevelChallenge",
+   "aliases": [
+    "RiftBeatTheLevelChallenge"
+   ],
+   "objclass": "StarChallengeBeatTheLevelProps",
+   "fields": [
+    "Description",
+    "DescriptiveName"
+   ]
+  },
+  {
+   "alias": "JamZombiesModule",
+   "aliases": [
+    "JamZombiesModule"
+   ],
+   "objclass": "JamZombiesModuleProperties",
+   "fields": []
+  },
+  {
+   "alias": "ArenaScoreTiles",
+   "aliases": [
+    "ArenaScoreTiles"
+   ],
+   "objclass": "InitialGridItemProperties",
+   "fields": [
+    "InitialGridItemPlacements"
+   ]
+  },
+  {
+   "alias": "SportzballStage",
+   "aliases": [
+    "SportzballStage"
+   ],
+   "objclass": "SportzballStageProperties",
+   "fields": [
+    "AmbientAudioSuffix",
+    "Armor1ZombieTypeName",
+    "Armor2ZombieTypeName",
+    "BackgroundImagePrefix",
+    "BackgroundResourceGroup",
+    "BasicZombieTypeName",
+    "DirtSpawnEffectName",
+    "DisabledStreetCells",
+    "FlagZombieTypeName",
+    "GravestoneDefaultTypeName",
+    "GroupsToUnloadForAds",
+    "LevelPowerupSet",
+    "MusicSuffix",
+    "RailcartDefaultTypeName",
+    "ResourceGroupNames",
+    "StagePrefix"
+   ]
+  }
+ ],
+ "mutatorModules": [
+  {
+   "alias": "OverrideStartingPlantfood0",
+   "aliases": [
+    "OverrideStartingPlantfood0"
+   ],
+   "objclass": "LevelMutatorStartingPlantfoodProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartingPlantfoodOverride"
+   ]
+  },
+  {
+   "alias": "OverrideStartingPlantfood1",
+   "aliases": [
+    "OverrideStartingPlantfood1"
+   ],
+   "objclass": "LevelMutatorStartingPlantfoodProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartingPlantfoodOverride"
+   ]
+  },
+  {
+   "alias": "OverrideStartingPlantfood2",
+   "aliases": [
+    "OverrideStartingPlantfood2"
+   ],
+   "objclass": "LevelMutatorStartingPlantfoodProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartingPlantfoodOverride"
+   ]
+  },
+  {
+   "alias": "OverrideSeedSlotCount4",
+   "aliases": [
+    "OverrideSeedSlotCount4"
+   ],
+   "objclass": "LevelMutatorSeedSlotCountProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "SeedSlotCountOverride"
+   ]
+  },
+  {
+   "alias": "OverrideSeedSlotCount5",
+   "aliases": [
+    "OverrideSeedSlotCount5"
+   ],
+   "objclass": "LevelMutatorSeedSlotCountProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "SeedSlotCountOverride"
+   ]
+  },
+  {
+   "alias": "OverrideSeedSlotCount6",
+   "aliases": [
+    "OverrideSeedSlotCount6"
+   ],
+   "objclass": "LevelMutatorSeedSlotCountProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "SeedSlotCountOverride"
+   ]
+  },
+  {
+   "alias": "OverrideSeedSlotCount7",
+   "aliases": [
+    "OverrideSeedSlotCount7"
+   ],
+   "objclass": "LevelMutatorSeedSlotCountProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "SeedSlotCountOverride"
+   ]
+  },
+  {
+   "alias": "OverrideSeedSlotCount8",
+   "aliases": [
+    "OverrideSeedSlotCount8"
+   ],
+   "objclass": "LevelMutatorSeedSlotCountProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "SeedSlotCountOverride"
+   ]
+  },
+  {
+   "alias": "OverridePowerupsDisabled",
+   "aliases": [
+    "OverridePowerupsDisabled"
+   ],
+   "objclass": "LevelMutatorPowerupSetProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "PowerupSetOverride"
+   ]
+  },
+  {
+   "alias": "OverrideMaxSun9000",
+   "aliases": [
+    "OverrideMaxSun9000"
+   ],
+   "objclass": "LevelMutatorMaxSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "MaxSunOverride"
+   ]
+  },
+  {
+   "alias": "OverrideMaxSun2000",
+   "aliases": [
+    "OverrideMaxSun2000"
+   ],
+   "objclass": "LevelMutatorMaxSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "MaxSunOverride"
+   ]
+  },
+  {
+   "alias": "OverrideMaxSun1500",
+   "aliases": [
+    "OverrideMaxSun1500"
+   ],
+   "objclass": "LevelMutatorMaxSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "MaxSunOverride"
+   ]
+  },
+  {
+   "alias": "OverrideMaxSun1000",
+   "aliases": [
+    "OverrideMaxSun1000"
+   ],
+   "objclass": "LevelMutatorMaxSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "MaxSunOverride"
+   ]
+  },
+  {
+   "alias": "OverrideMaxSun500",
+   "aliases": [
+    "OverrideMaxSun500"
+   ],
+   "objclass": "LevelMutatorMaxSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "MaxSunOverride"
+   ]
+  },
+  {
+   "alias": "ModifyStartSun+0",
+   "aliases": [
+    "ModifyStartSun+0"
+   ],
+   "objclass": "LevelMutatorStartSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartSunModifier"
+   ]
+  },
+  {
+   "alias": "ModifyStartSun+25",
+   "aliases": [
+    "ModifyStartSun+25"
+   ],
+   "objclass": "LevelMutatorStartSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartSunModifier"
+   ]
+  },
+  {
+   "alias": "ModifyStartSun+50",
+   "aliases": [
+    "ModifyStartSun+50"
+   ],
+   "objclass": "LevelMutatorStartSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartSunModifier"
+   ]
+  },
+  {
+   "alias": "ModifyStartSun+100",
+   "aliases": [
+    "ModifyStartSun+100"
+   ],
+   "objclass": "LevelMutatorStartSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartSunModifier"
+   ]
+  },
+  {
+   "alias": "ModifyStartSun+150",
+   "aliases": [
+    "ModifyStartSun+150"
+   ],
+   "objclass": "LevelMutatorStartSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartSunModifier"
+   ]
+  },
+  {
+   "alias": "ModifyStartSun+200",
+   "aliases": [
+    "ModifyStartSun+200"
+   ],
+   "objclass": "LevelMutatorStartSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartSunModifier"
+   ]
+  },
+  {
+   "alias": "ModifyStartSun-100",
+   "aliases": [
+    "ModifyStartSun-100"
+   ],
+   "objclass": "LevelMutatorStartSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartSunModifier"
+   ]
+  },
+  {
+   "alias": "ModifyStartSun-150",
+   "aliases": [
+    "ModifyStartSun-150"
+   ],
+   "objclass": "LevelMutatorStartSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartSunModifier"
+   ]
+  },
+  {
+   "alias": "ModifyStartSun-250",
+   "aliases": [
+    "ModifyStartSun-250"
+   ],
+   "objclass": "LevelMutatorStartSunProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "StartSunModifier"
+   ]
+  },
+  {
+   "alias": "OverrideMowersNone",
+   "aliases": [
+    "OverrideMowersNone"
+   ],
+   "objclass": "LevelMutatorMowerSpawnProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "SpawnOverride"
+   ]
+  },
+  {
+   "alias": "OverrideMowersOnce",
+   "aliases": [
+    "OverrideMowersOnce"
+   ],
+   "objclass": "LevelMutatorMowerSpawnProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "SpawnOverride"
+   ]
+  },
+  {
+   "alias": "OverrideMowersRegenOnce",
+   "aliases": [
+    "OverrideMowersRegenOnce"
+   ],
+   "objclass": "LevelMutatorMowerSpawnProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "SpawnOverride"
+   ]
+  },
+  {
+   "alias": "OverrideMowersInfinite",
+   "aliases": [
+    "OverrideMowersInfinite"
+   ],
+   "objclass": "LevelMutatorMowerSpawnProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "SpawnOverride"
+   ]
+  },
+  {
+   "alias": "OverrideFirstWave3Ultra",
+   "aliases": [
+    "OverrideFirstWave3Ultra"
+   ],
+   "objclass": "LevelMutatorZombieCountdownFirstWaveSecsProps",
+   "fields": [
+    "DifficultyProps",
+    "FirstWaveSecs",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideFirstWave6Fast",
+   "aliases": [
+    "OverrideFirstWave6Fast"
+   ],
+   "objclass": "LevelMutatorZombieCountdownFirstWaveSecsProps",
+   "fields": [
+    "DifficultyProps",
+    "FirstWaveSecs",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideFirstWave9Moderate",
+   "aliases": [
+    "OverrideFirstWave9Moderate"
+   ],
+   "objclass": "LevelMutatorZombieCountdownFirstWaveSecsProps",
+   "fields": [
+    "DifficultyProps",
+    "FirstWaveSecs",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideFirstWave12Slow",
+   "aliases": [
+    "OverrideFirstWave12Slow"
+   ],
+   "objclass": "LevelMutatorZombieCountdownFirstWaveSecsProps",
+   "fields": [
+    "DifficultyProps",
+    "FirstWaveSecs",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel0",
+   "aliases": [
+    "OverrideGridItemLevel0"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel1",
+   "aliases": [
+    "OverrideGridItemLevel1"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "#comment",
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel2",
+   "aliases": [
+    "OverrideGridItemLevel2"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel3",
+   "aliases": [
+    "OverrideGridItemLevel3"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel4",
+   "aliases": [
+    "OverrideGridItemLevel4"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel5",
+   "aliases": [
+    "OverrideGridItemLevel5"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel6",
+   "aliases": [
+    "OverrideGridItemLevel6"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel7",
+   "aliases": [
+    "OverrideGridItemLevel7"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel8",
+   "aliases": [
+    "OverrideGridItemLevel8"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel9",
+   "aliases": [
+    "OverrideGridItemLevel9"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel10",
+   "aliases": [
+    "OverrideGridItemLevel10"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel12",
+   "aliases": [
+    "OverrideGridItemLevel12"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideGridItemLevel13",
+   "aliases": [
+    "OverrideGridItemLevel13"
+   ],
+   "objclass": "LevelMutatorGridItemLevelProps",
+   "fields": [
+    "BaseGridItemLevel"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel0",
+   "aliases": [
+    "OverrideZombieLevel0"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel1",
+   "aliases": [
+    "OverrideZombieLevel1"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel2",
+   "aliases": [
+    "OverrideZombieLevel2"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel3",
+   "aliases": [
+    "OverrideZombieLevel3"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel4",
+   "aliases": [
+    "OverrideZombieLevel4"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel5",
+   "aliases": [
+    "OverrideZombieLevel5"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel6",
+   "aliases": [
+    "OverrideZombieLevel6"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel7",
+   "aliases": [
+    "OverrideZombieLevel7"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel8",
+   "aliases": [
+    "OverrideZombieLevel8"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel9",
+   "aliases": [
+    "OverrideZombieLevel9"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel10",
+   "aliases": [
+    "OverrideZombieLevel10"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel11",
+   "aliases": [
+    "OverrideZombieLevel11"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieLevel12",
+   "aliases": [
+    "OverrideZombieLevel12"
+   ],
+   "objclass": "LevelMutatorZombieLevelProps",
+   "fields": [
+    "BaseZombieLevel",
+    "DifficultyProps",
+    "IconImage",
+    "IconText"
+   ]
+  },
+  {
+   "alias": "OverrideZombieGeneralLevel3",
+   "aliases": [
+    "OverrideZombieGeneralLevel3"
+   ],
+   "objclass": "LevelMutatorZombieGeneralLevelProps",
+   "fields": [
+    "BaseZombieLevel"
+   ]
+  },
+  {
+   "alias": "OverrideZombieGeneralLevel4",
+   "aliases": [
+    "OverrideZombieGeneralLevel4"
+   ],
+   "objclass": "LevelMutatorZombieGeneralLevelProps",
+   "fields": [
+    "BaseZombieLevel"
+   ]
+  },
+  {
+   "alias": "OverrideZombieGeneralLevel5",
+   "aliases": [
+    "OverrideZombieGeneralLevel5"
+   ],
+   "objclass": "LevelMutatorZombieGeneralLevelProps",
+   "fields": [
+    "BaseZombieLevel"
+   ]
+  },
+  {
+   "alias": "OverrideZombieGeneralLevel6",
+   "aliases": [
+    "OverrideZombieGeneralLevel6"
+   ],
+   "objclass": "LevelMutatorZombieGeneralLevelProps",
+   "fields": [
+    "BaseZombieLevel"
+   ]
+  },
+  {
+   "alias": "OverrideZombieGeneralLevel7",
+   "aliases": [
+    "OverrideZombieGeneralLevel7"
+   ],
+   "objclass": "LevelMutatorZombieGeneralLevelProps",
+   "fields": [
+    "BaseZombieLevel"
+   ]
+  },
+  {
+   "alias": "OverrideZombieGeneralLevel8",
+   "aliases": [
+    "OverrideZombieGeneralLevel8"
+   ],
+   "objclass": "LevelMutatorZombieGeneralLevelProps",
+   "fields": [
+    "BaseZombieLevel"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases3",
+   "aliases": [
+    "OverrideZombossPhases3"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases4",
+   "aliases": [
+    "OverrideZombossPhases4"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases5",
+   "aliases": [
+    "OverrideZombossPhases5"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases6",
+   "aliases": [
+    "OverrideZombossPhases6"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases7",
+   "aliases": [
+    "OverrideZombossPhases7"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases8",
+   "aliases": [
+    "OverrideZombossPhases8"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases9",
+   "aliases": [
+    "OverrideZombossPhases9"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases10",
+   "aliases": [
+    "OverrideZombossPhases10"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases11",
+   "aliases": [
+    "OverrideZombossPhases11"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases12",
+   "aliases": [
+    "OverrideZombossPhases12"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases13",
+   "aliases": [
+    "OverrideZombossPhases13"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases15",
+   "aliases": [
+    "OverrideZombossPhases15"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases17",
+   "aliases": [
+    "OverrideZombossPhases17"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "OverrideZombossPhases19",
+   "aliases": [
+    "OverrideZombossPhases19"
+   ],
+   "objclass": "LevelMutatorRiftZombossPhasesProps",
+   "fields": [
+    "ZombossPhases"
+   ]
+  },
+  {
+   "alias": "ZombossBatterySystem_Easy",
+   "aliases": [
+    "ZombossBatterySystem_Easy"
+   ],
+   "objclass": "LootOverrideZombossRiftModuleProps",
+   "fields": [
+    "Entries"
+   ]
+  },
+  {
+   "alias": "ZombossBatterySystem_Med",
+   "aliases": [
+    "ZombossBatterySystem_Med"
+   ],
+   "objclass": "LootOverrideZombossRiftModuleProps",
+   "fields": [
+    "Entries"
+   ]
+  },
+  {
+   "alias": "ZombossBatterySystem_Hard",
+   "aliases": [
+    "ZombossBatterySystem_Hard"
+   ],
+   "objclass": "LootOverrideZombossRiftModuleProps",
+   "fields": [
+    "Entries"
+   ]
+  },
+  {
+   "alias": "OverrideSunDropperVerySlow",
+   "aliases": [
+    "OverrideSunDropperVerySlow"
+   ],
+   "objclass": "LevelMutatorSunDropperProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "LevelModuleOverride"
+   ]
+  },
+  {
+   "alias": "OverrideSunDropperSlow",
+   "aliases": [
+    "OverrideSunDropperSlow"
+   ],
+   "objclass": "LevelMutatorSunDropperProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "LevelModuleOverride"
+   ]
+  },
+  {
+   "alias": "OverrideSunDropperDefault",
+   "aliases": [
+    "OverrideSunDropperDefault"
+   ],
+   "objclass": "LevelMutatorSunDropperProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "LevelModuleOverride"
+   ]
+  },
+  {
+   "alias": "OverrideSunDropperFast",
+   "aliases": [
+    "OverrideSunDropperFast"
+   ],
+   "objclass": "LevelMutatorSunDropperProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "LevelModuleOverride"
+   ]
+  },
+  {
+   "alias": "OverrideSunDropperVeryFast",
+   "aliases": [
+    "OverrideSunDropperVeryFast"
+   ],
+   "objclass": "LevelMutatorSunDropperProps",
+   "fields": [
+    "DifficultyProps",
+    "IconImage",
+    "IconText",
+    "LevelModuleOverride"
+   ]
+  },
+  {
+   "alias": "MutatorBuffBombardmintTestEasy",
+   "aliases": [
+    "MutatorBuffBombardmintTestEasy"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffBombardmintTestMed",
+   "aliases": [
+    "MutatorBuffBombardmintTestMed"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffBombardmintTestHard",
+   "aliases": [
+    "MutatorBuffBombardmintTestHard"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift1A",
+   "aliases": [
+    "MutatorBuffRift1A"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift1AEasy",
+   "aliases": [
+    "MutatorBuffRift1AEasy"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift1AMed",
+   "aliases": [
+    "MutatorBuffRift1AMed"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift1AHard",
+   "aliases": [
+    "MutatorBuffRift1AHard"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift1B",
+   "aliases": [
+    "MutatorBuffRift1B"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift1BEasy",
+   "aliases": [
+    "MutatorBuffRift1BEasy"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift1BMed",
+   "aliases": [
+    "MutatorBuffRift1BMed"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift1BHard",
+   "aliases": [
+    "MutatorBuffRift1BHard"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift2",
+   "aliases": [
+    "MutatorBuffRift2"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift2Easy",
+   "aliases": [
+    "MutatorBuffRift2Easy"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift2Med",
+   "aliases": [
+    "MutatorBuffRift2Med"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffRift2Hard",
+   "aliases": [
+    "MutatorBuffRift2Hard"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffFilamintEasy",
+   "aliases": [
+    "MutatorBuffFilamintEasy"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffFilamintMed",
+   "aliases": [
+    "MutatorBuffFilamintMed"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  },
+  {
+   "alias": "MutatorBuffFilamintHard",
+   "aliases": [
+    "MutatorBuffFilamintHard"
+   ],
+   "objclass": "ZombieResistancesModuleProperties",
+   "fields": [
+    "FamilyResistances"
+   ]
+  }
+ ],
+ "difficultyModules": [
+  {
+   "alias": "LevelModuleDifficultyStartingPlantfood",
+   "aliases": [
+    "LevelModuleDifficultyStartingPlantfood"
+   ],
+   "objclass": "LevelModuleDifficultyProps",
+   "fields": [
+    "Description",
+    "DisplayPriority",
+    "IconImage",
+    "IconText",
+    "Name"
+   ]
+  },
+  {
+   "alias": "LevelModuleDifficultySeedSlotCount",
+   "aliases": [
+    "LevelModuleDifficultySeedSlotCount"
+   ],
+   "objclass": "LevelModuleDifficultyProps",
+   "fields": [
+    "Description",
+    "DisplayPriority",
+    "DisplayPriorityOverrides",
+    "IconImage",
+    "IconText",
+    "Name"
+   ]
+  },
+  {
+   "alias": "LevelModuleDifficultyPowerupsDisabled",
+   "aliases": [
+    "LevelModuleDifficultyPowerupsDisabled"
+   ],
+   "objclass": "LevelModuleDifficultyProps",
+   "fields": [
+    "Description",
+    "DisplayPriority",
+    "IconImage",
+    "IconText",
+    "Name"
+   ]
+  },
+  {
+   "alias": "LevelModuleDifficultyMaxSun",
+   "aliases": [
+    "LevelModuleDifficultyMaxSun"
+   ],
+   "objclass": "LevelModuleDifficultyProps",
+   "fields": [
+    "Description",
+    "DisplayPriority",
+    "IconImage",
+    "IconText",
+    "Name"
+   ]
+  },
+  {
+   "alias": "LevelModuleDifficultySunDropper",
+   "aliases": [
+    "LevelModuleDifficultySunDropper"
+   ],
+   "objclass": "LevelModuleDifficultyProps",
+   "fields": [
+    "Description",
+    "DisplayPriority",
+    "IconImage",
+    "IconText",
+    "Name"
+   ]
+  },
+  {
+   "alias": "LevelModuleDifficultyStartSun",
+   "aliases": [
+    "LevelModuleDifficultyStartSun"
+   ],
+   "objclass": "LevelModuleDifficultyProps",
+   "fields": [
+    "Description",
+    "DisplayPriority",
+    "IconImage",
+    "IconText",
+    "Name"
+   ]
+  },
+  {
+   "alias": "LevelModuleDifficultyMowers",
+   "aliases": [
+    "LevelModuleDifficultyMowers"
+   ],
+   "objclass": "LevelModuleDifficultyProps",
+   "fields": [
+    "Description",
+    "DisplayPriority",
+    "IconImage",
+    "IconText",
+    "Name"
+   ]
+  },
+  {
+   "alias": "LevelModuleDifficultyFirstWave",
+   "aliases": [
+    "LevelModuleDifficultyFirstWave"
+   ],
+   "objclass": "LevelModuleDifficultyProps",
+   "fields": [
+    "Description",
+    "DisplayPriority",
+    "IconImage",
+    "IconText",
+    "Name"
+   ]
+  },
+  {
+   "alias": "LevelModuleDifficultyZombieLevel",
+   "aliases": [
+    "LevelModuleDifficultyZombieLevel"
+   ],
+   "objclass": "LevelModuleDifficultyProps",
+   "fields": [
+    "Description",
+    "DisplayPriority",
+    "IconImage",
+    "IconText",
+    "Name"
+   ]
+  }
+ ],
+ "worlds": [
+  {
+   "code": "beach",
+   "class": "WorldData",
+   "file": "WORLDS/BEACH/WORLDMAP.json"
+  },
+  {
+   "code": "cowboy",
+   "class": "WorldData",
+   "file": "WORLDS/COWBOY/WORLDMAP.json"
+  },
+  {
+   "code": "dark",
+   "class": "WorldData",
+   "file": "WORLDS/DARK/WORLDMAP.json"
+  },
+  {
+   "code": "dino",
+   "class": "WorldData",
+   "file": "WORLDS/DINO/WORLDMAP.json"
+  },
+  {
+   "code": "egypt",
+   "class": "WorldData",
+   "file": "WORLDS/EGYPT/WORLDMAP.json"
+  },
+  {
+   "code": "eighties",
+   "class": "WorldData",
+   "file": "WORLDS/EIGHTIES/WORLDMAP.json"
+  },
+  {
+   "code": "future",
+   "class": "WorldData",
+   "file": "WORLDS/FUTURE/WORLDMAP.json"
+  },
+  {
+   "code": "iceage",
+   "class": "WorldData",
+   "file": "WORLDS/ICEAGE/WORLDMAP.json"
+  },
+  {
+   "code": "lostcity",
+   "class": "WorldData",
+   "file": "WORLDS/LOSTCITY/WORLDMAP.json"
+  },
+  {
+   "code": "modern",
+   "class": "WorldData",
+   "file": "WORLDS/MODERN/WORLDMAP.json"
+  },
+  {
+   "code": "pirate",
+   "class": "WorldData",
+   "file": "WORLDS/PIRATE/WORLDMAP.json"
+  },
+  {
+   "code": "rift10",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT10/WORLDMAP.json"
+  },
+  {
+   "code": "rift11",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT11/WORLDMAP.json"
+  },
+  {
+   "code": "rift14",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT14/WORLDMAP.json"
+  },
+  {
+   "code": "rift15",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT15/WORLDMAP.json"
+  },
+  {
+   "code": "rift17",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT17/WORLDMAP.json"
+  },
+  {
+   "code": "rift18",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT18/WORLDMAP.json"
+  },
+  {
+   "code": "rift19",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT19/WORLDMAP.json"
+  },
+  {
+   "code": "rift1a",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT1A/WORLDMAP.json"
+  },
+  {
+   "code": "rift1b",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT1B/WORLDMAP.json"
+  },
+  {
+   "code": "rift1",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT1/WORLDMAP.json"
+  },
+  {
+   "code": "rift21",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT21/WORLDMAP.json"
+  },
+  {
+   "code": "rift22",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT22/WORLDMAP.json"
+  },
+  {
+   "code": "rift23",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT23/WORLDMAP.json"
+  },
+  {
+   "code": "rift26",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT26/WORLDMAP.json"
+  },
+  {
+   "code": "rift27",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT27/WORLDMAP.json"
+  },
+  {
+   "code": "rift28",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT28/WORLDMAP.json"
+  },
+  {
+   "code": "rift29",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT29/WORLDMAP.json"
+  },
+  {
+   "code": "rift2",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT2/WORLDMAP.json"
+  },
+  {
+   "code": "rift30",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT30/WORLDMAP.json"
+  },
+  {
+   "code": "rift31",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT31/WORLDMAP.json"
+  },
+  {
+   "code": "rift32",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT32/WORLDMAP.json"
+  },
+  {
+   "code": "rift33",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT33/WORLDMAP.json"
+  },
+  {
+   "code": "rift34",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT34/WORLDMAP.json"
+  },
+  {
+   "code": "rift35",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT35/WORLDMAP.json"
+  },
+  {
+   "code": "rift36",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT36/WORLDMAP.json"
+  },
+  {
+   "code": "rift37",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT37/WORLDMAP.json"
+  },
+  {
+   "code": "rift38",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT38/WORLDMAP.json"
+  },
+  {
+   "code": "rift39",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT39/WORLDMAP.json"
+  },
+  {
+   "code": "rift3",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT3/WORLDMAP.json"
+  },
+  {
+   "code": "rift40",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT40/WORLDMAP.json"
+  },
+  {
+   "code": "rift41",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT41/WORLDMAP.json"
+  },
+  {
+   "code": "rift42",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT42/WORLDMAP.json"
+  },
+  {
+   "code": "rift43",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT43/WORLDMAP.json"
+  },
+  {
+   "code": "rift44",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT44/WORLDMAP.json"
+  },
+  {
+   "code": "rift45",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT45/WORLDMAP.json"
+  },
+  {
+   "code": "rift46",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT46/WORLDMAP.json"
+  },
+  {
+   "code": "rift47",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT47/WORLDMAP.json"
+  },
+  {
+   "code": "rift48",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT48/WORLDMAP.json"
+  },
+  {
+   "code": "rift49",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT49/WORLDMAP.json"
+  },
+  {
+   "code": "rift4",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT4/WORLDMAP.json"
+  },
+  {
+   "code": "rift50",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT50/WORLDMAP.json"
+  },
+  {
+   "code": "rift51",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT51/WORLDMAP.json"
+  },
+  {
+   "code": "rift52",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT52/WORLDMAP.json"
+  },
+  {
+   "code": "rift53",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT53/WORLDMAP.json"
+  },
+  {
+   "code": "rift54",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT54/WORLDMAP.json"
+  },
+  {
+   "code": "rift56",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT56/WORLDMAP.json"
+  },
+  {
+   "code": "rift57",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT57/WORLDMAP.json"
+  },
+  {
+   "code": "rift58",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT58/WORLDMAP.json"
+  },
+  {
+   "code": "rift59",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT59/WORLDMAP.json"
+  },
+  {
+   "code": "rift5",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT5/WORLDMAP.json"
+  },
+  {
+   "code": "rift60",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT60/WORLDMAP.json"
+  },
+  {
+   "code": "rift61",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT61/WORLDMAP.json"
+  },
+  {
+   "code": "rift62",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT62/WORLDMAP.json"
+  },
+  {
+   "code": "rift63",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT63/WORLDMAP.json"
+  },
+  {
+   "code": "rift64",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT64/WORLDMAP.json"
+  },
+  {
+   "code": "rift66",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT66/WORLDMAP.json"
+  },
+  {
+   "code": "rift67",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT67/WORLDMAP.json"
+  },
+  {
+   "code": "rift69",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT69/WORLDMAP.json"
+  },
+  {
+   "code": "rift6",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT6/WORLDMAP.json"
+  },
+  {
+   "code": "rift70",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT70/WORLDMAP.json"
+  },
+  {
+   "code": "rift71",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT71/WORLDMAP.json"
+  },
+  {
+   "code": "rift72",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT72/WORLDMAP.json"
+  },
+  {
+   "code": "rift73",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT73/WORLDMAP.json"
+  },
+  {
+   "code": "rift74",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT74/WORLDMAP.json"
+  },
+  {
+   "code": "rift76",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT76/WORLDMAP.json"
+  },
+  {
+   "code": "rift77",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT77/WORLDMAP.json"
+  },
+  {
+   "code": "rift78",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT78/WORLDMAP.json"
+  },
+  {
+   "code": "rift79",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT79/WORLDMAP.json"
+  },
+  {
+   "code": "rift7",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT7/WORLDMAP.json"
+  },
+  {
+   "code": "rift80",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT80/WORLDMAP.json"
+  },
+  {
+   "code": "rift81",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT81/WORLDMAP.json"
+  },
+  {
+   "code": "rift82",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT82/WORLDMAP.json"
+  },
+  {
+   "code": "rift83",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT83/WORLDMAP.json"
+  },
+  {
+   "code": "rift8",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT8/WORLDMAP.json"
+  },
+  {
+   "code": "rift9",
+   "class": "WorldData",
+   "file": "WORLDS/RIFT9/WORLDMAP.json"
+  },
+  {
+   "code": "riftcircus",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTCIRCUS/WORLDMAP.json"
+  },
+  {
+   "code": "riftcowboy",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTCOWBOY/WORLDMAP.json"
+  },
+  {
+   "code": "riftdark",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTDARK/WORLDMAP.json"
+  },
+  {
+   "code": "riftdino",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTDINO/WORLDMAP.json"
+  },
+  {
+   "code": "riftfuture",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTFUTURE/WORLDMAP.json"
+  },
+  {
+   "code": "rifticeage1",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTICEAGE1/WORLDMAP.json"
+  },
+  {
+   "code": "rifticeage2",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTICEAGE2/WORLDMAP.json"
+  },
+  {
+   "code": "riftlostcity",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTLOSTCITY/WORLDMAP.json"
+  },
+  {
+   "code": "riftpirate",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTPIRATE/WORLDMAP.json"
+  },
+  {
+   "code": "riftsandbox",
+   "class": "WorldData",
+   "file": "WORLDS/RIFTSANDBOX/WORLDMAP.json"
+  },
+  {
+   "code": "tutorial",
+   "class": "WorldData",
+   "file": "WORLDS/TUTORIAL/WORLDMAP.json"
+  }
+ ],
+ "levelStats": {
+  "levels": 2613,
+  "stages": {
+   "FrontLawnStage": 893,
+   "JoustStage": 303,
+   "RiftStage": 139,
+   "IceageStage": 115,
+   "LostCityStage": 100,
+   "DinoStage": 96,
+   "FutureStage": 92,
+   "DarkStage": 89,
+   "WestStage": 88,
+   "EgyptStage": 87,
+   "ModernStage": 83,
+   "PirateStage": 80,
+   "CarnivalStage": 75,
+   "BeachStage": 73,
+   "EightiesStage": 63,
+   "RiftStageZcorp": 43,
+   "ModernStageNoPowerUps": 30,
+   "FeastivusStage": 30,
+   "RiftPirateStage": 26,
+   "LunarStage": 20,
+   "HeroesStage": 15,
+   "FoodfightStage": 15,
+   "SportzballStage": 15,
+   "EgyptStageNoPowerUps": 8,
+   "IceageStageNoPowerUps": 8,
+   "BeachStageNoPowerUps": 7,
+   "LostCityStageNoPowerUps": 7,
+   "TutorialStage": 6,
+   "RiftStageCarnie": 2,
+   "EgyptStageUnlimitedPowerups": 1
+  }
+ }
+}

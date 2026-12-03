@@ -194,6 +194,28 @@ export function importParsed(parsed: unknown): ImportResult {
   level.disablePlantBoosts = asBool(d.DisablePlantBoosts);
   level.suppressSunSpawn = asBool(d.SuppressSunSpawn);
   level.gameOverDialogShowBrain = asBool(d.GameOverDialogShowBrain);
+  const rtid = (value: unknown): string => parseRtid(asStr(value))?.name ?? '';
+  level.victoryModule = rtid(d.VictoryModule);
+  level.lossModule = rtid(d.LossModule);
+  level.levelMutator = rtid(d.LevelMutator);
+  level.perksDisabledInLevel = asArr(d.PerksDisabledInLevel).map((v) => asStr(v)).filter(Boolean);
+  level.isLevelOfTheDay = asBool(d.IsLevelOfTheDay);
+  level.suppressAccountUpgrades = asBool(d.SuppressAccountUpgrades);
+  level.suppressDynamicTutorial = asBool(d.SuppressDynamicTutorial);
+  level.completionAchievement = asStr(d.CompletionAchievement);
+  level.isVasebreaker = asBool(d.IsVasebreaker);
+  level.isDangerRoom = asBool(d.IsDangerRoom);
+  level.fixedPlantLevel = d.FixedPlantLevel === undefined ? null : asNum(d.FixedPlantLevel, 1);
+  level.doMusicChanges = d.DoMusicChanges === undefined ? null : asBool(d.DoMusicChanges);
+  level.showZombieThreatAlerts =
+    d.ShowZombieThreatAlerts === undefined ? null : asBool(d.ShowZombieThreatAlerts);
+  level.mainObjective = asStr(d.MainObjective);
+  level.draperPromo = asStr(d.DraperPromo);
+  level.flickPowerupRightEdgeOffset =
+    d.FlickPowerupRightEdgeOffset === undefined ? null : asNum(d.FlickPowerupRightEdgeOffset, 0);
+  level.replayForceToWorldMap = asBool(d.ReplayForceToWorldMap);
+  level.randomLevelSet = asArr(d.RandomLevelSet).map((v) => asStr(v)).filter(Boolean);
+  level.useTutorialOutro = asBool(d.UseTutorialOutro);
   level.suppressAwardScreen = asBool(d.SuppressAwardScreen);
   level.levelPowerupSet = asStr(d.LevelPowerupSet);
   level.forceNextLevel = asStr(d.ForceNextLevel);
@@ -360,7 +382,7 @@ export function importParsed(parsed: unknown): ImportResult {
   // Gravestone actions live in their own object class; collect them by alias.
   for (const obj of objects) {
     for (const alias of aliasesOf(obj)) {
-      const graveMatch = /^Wave(\d+)Graves$/.exec(alias);
+      const graveMatch = /^Wave(\d+)(?:Graves|GravestoneEvent\d+)$/.exec(alias);
       if (!graveMatch) continue;
       graveWaves.set(Number(graveMatch[1]), asObj(obj.objdata));
       break;

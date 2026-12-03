@@ -188,6 +188,26 @@ export interface LevelSettings {
   difficultyRulesType: string;
   /** `GameOverDialogShowBrain` — show the zombie-brain game over dialog. */
   gameOverDialogShowBrain: boolean;
+  /* ---- keys observed in real vanilla levels (see docs/level-keys.md) ---- */
+  victoryModule: string;
+  lossModule: string;
+  levelMutator: string;
+  perksDisabledInLevel: string[];
+  isLevelOfTheDay: boolean;
+  suppressAccountUpgrades: boolean;
+  suppressDynamicTutorial: boolean;
+  completionAchievement: string;
+  isVasebreaker: boolean;
+  isDangerRoom: boolean;
+  fixedPlantLevel: number | null;
+  doMusicChanges: boolean | null;
+  showZombieThreatAlerts: boolean | null;
+  mainObjective: string;
+  draperPromo: string;
+  flickPowerupRightEdgeOffset: number | null;
+  replayForceToWorldMap: boolean;
+  randomLevelSet: string[];
+  useTutorialOutro: boolean;
   /** Module RTIDs from an imported level that this editor does not generate. */
   extraModules: string[];
   /** Pirate planks (`PiratePlankProperties.PlankRows`). */

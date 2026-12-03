@@ -76,7 +76,7 @@ describe('level export', () => {
     const manager = level.objects.find((o) => o.objclass === 'WaveManagerProperties');
     expect((manager!.objdata as { Waves: string[][] }).Waves[0]).toEqual([
       'RTID(Wave1@CurrentLevel)',
-      'RTID(Wave1Graves@CurrentLevel)',
+      'RTID(Wave1GravestoneEvent0@CurrentLevel)',
     ]);
   });
 
@@ -565,6 +565,154 @@ describe('conveyor settings', () => {
     expect(titles).toMatch(/最小数量大于最大数量/);
     expect(titles).toMatch(/权重为 0/);
     expect(titles).toMatch(/速度 ≤ 0/);
+  });
+});
+
+describe('vanilla level conventions', () => {
+  it('registers the escalation module under the vanilla alias', () => {
+    const project = createProject('Vanilla');
+    project.escalation.enabled = true;
+    const level = buildLevel(project);
+    const def = level.objects.find((o) => o.objclass === 'LevelDefinition')!;
+    const modules = (def.objdata as { Modules: string[] }).Modules;
+    expect(modules).toContain('RTID(LevelEscalationModule@CurrentLevel)');
+    const escalation = level.objects.find((o) => o.objclass === 'LevelEscalationModuleProperties')!;
+    expect((escalation.aliases as string[])[0]).toBe('LevelEscalationModule');
+    expect((escalation.objdata as { WaveManagerProps: string }).WaveManagerProps).toBe(
+      'RTID(WaveManagerProps@CurrentLevel)',
+    );
+    const manager = level.objects.find((o) => o.objclass === 'WaveManagerProperties')!;
+    expect((manager.aliases as string[])[0]).toBe('WaveManagerProps');
+  });
+
+  it('uses FrozenPlantPlacement / FrozenZombiePlacement aliases', () => {
+    const project = createProject('Placement');
+    project.initial.plants = [{ id: 'p1', type: 'sunflower', x: 0, y: 0 }];
+    project.initial.zombies = [{ id: 'z1', type: 'mummy', x: 5, y: 2 }];
+    const level = buildLevel(project);
+    const plants = level.objects.find((o) => o.objclass === 'InitialPlantProperties')!;
+    const zombies = level.objects.find((o) => o.objclass === 'InitialZombieProperties')!;
+    expect((plants.aliases as string[])[0]).toBe('FrozenPlantPlacement');
+    expect((zombies.aliases as string[])[0]).toBe('FrozenZombiePlacement');
+    const modules = (level.objects.find((o) => o.objclass === 'LevelDefinition')!.objdata as {
+      Modules: string[];
+    }).Modules;
+    expect(modules).toContain('RTID(FrozenPlantPlacement@CurrentLevel)');
+    expect(modules).toContain('RTID(FrozenZombiePlacement@CurrentLevel)');
+  });
+
+  it('round-trips the extra vanilla level keys', async () => {
+    const project = createProject('Vanilla Keys');
+    project.level.victoryModule = 'ZombossVictoryOutro';
+    project.level.lossModule = 'JoustOutro';
+    project.level.levelMutator = 'LevelMutator';
+    project.level.perksDisabledInLevel = ['moarscore', 'bossbustercannon'];
+    project.level.isLevelOfTheDay = true;
+    project.level.suppressAccountUpgrades = true;
+    project.level.suppressDynamicTutorial = true;
+    project.level.completionAchievement = 'ACHIEVE_BEACH';
+    project.level.isVasebreaker = true;
+    project.level.isDangerRoom = true;
+    project.level.fixedPlantLevel = 3;
+    project.level.doMusicChanges = false;
+    project.level.showZombieThreatAlerts = false;
+    project.level.mainObjective = '[SURVIVE]';
+    project.level.draperPromo = 'chomper';
+    project.level.flickPowerupRightEdgeOffset = -160;
+
+    const level = buildLevel(project);
+    const def = level.objects.find((o) => o.objclass === 'LevelDefinition')!.objdata as Record<string, unknown>;
+    expect(def.VictoryModule).toBe('RTID(ZombossVictoryOutro@LevelModules)');
+    expect(def.LossModule).toBe('RTID(JoustOutro@LevelModules)');
+    expect(def.LevelMutator).toBe('RTID(LevelMutator@CurrentLevel)');
+    expect(def.PerksDisabledInLevel).toEqual(['moarscore', 'bossbustercannon']);
+    expect(def.IsLevelOfTheDay).toBe(true);
+    expect(def.FixedPlantLevel).toBe(3);
+    expect(def.DoMusicChanges).toBe(false);
+
+    const { project: back } = await importLevel(exportJson(project));
+    expect(back.level.victoryModule).toBe('ZombossVictoryOutro');
+    expect(back.level.lossModule).toBe('JoustOutro');
+    expect(back.level.perksDisabledInLevel).toEqual(['moarscore', 'bossbustercannon']);
+    expect(back.level.fixedPlantLevel).toBe(3);
+    expect(back.level.doMusicChanges).toBe(false);
+    expect(back.level.mainObjective).toBe('[SURVIVE]');
+  });
+});
+
+describe('game data codex', () => {
+  const zombieTypes = {
+    objects: [
+      { objclass: 'ZombieType', aliases: ['mummy'], objdata: { TypeName: 'mummy', HomeWorld: 'egypt' } },
+      { objclass: 'ZombieType', aliases: ['custom_zombie'], objdata: { TypeName: 'custom_zombie' } },
+    ],
+  };
+  const plantTypes = {
+    objects: [{ objclass: 'PlantType', aliases: ['sunflower'], objdata: { TypeName: 'sunflower' } }],
+  };
+  const gridItemTypes = {
+    objects: [{ objclass: 'GridItemType', aliases: ['mystery_item'], objdata: { TypeName: 'mystery_item' } }],
+  };
+
+  it('classifies game definition files', async () => {
+    const { classifyObjects } = await import('./gameCodex');
+    const bundle = {
+      source: 'test',
+      zombies: [],
+      plants: [],
+      gridItems: [],
+      presentTables: [],
+      gameFeatures: [],
+      collectables: [],
+      powerups: [],
+      plantFamilies: [],
+      scoringRules: [],
+      levelModules: [],
+      mutatorModules: [],
+      difficultyModules: [],
+      worlds: [],
+    } as Parameters<typeof classifyObjects>[1];
+    classifyObjects(zombieTypes.objects as never, bundle);
+    classifyObjects(plantTypes.objects as never, bundle);
+    classifyObjects(gridItemTypes.objects as never, bundle);
+    expect(bundle.zombies.map((z) => z.code)).toContain('custom_zombie');
+    expect(bundle.plants.map((p) => p.code)).toContain('sunflower');
+    expect(bundle.gridItems.map((g) => g.code)).toContain('mystery_item');
+  });
+
+  it('merges imported codenames into the built-in lists', async () => {
+    const { mergeCodex, mergeZombies, mergePlants, mergeGridItems, builtinCodex } = await import('./gameCodex');
+    const imported = {
+      ...builtinCodex,
+      source: 'imported',
+      zombies: [{ code: 'brand_new_zombie', class: 'ZombieType' }],
+      plants: [{ code: 'brand_new_plant', class: 'PlantType' }],
+      gridItems: [{ code: 'brand_new_item', class: 'GridItemType' }],
+    };
+    const merged = mergeCodex(builtinCodex, imported);
+    expect(mergeZombies(merged).some((z) => z.code === 'brand_new_zombie')).toBe(true);
+    expect(mergePlants(merged)).toContain('brand_new_plant');
+    expect(mergeGridItems(merged).some((g) => g.code === 'brand_new_item')).toBe(true);
+  });
+});
+
+describe('game data zip import', () => {
+  it('reads a game-data zip and merges its codenames', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { readZipJson, importCodexFiles, getCodex, clearImportedCodex, mergeZombies } = await import('./gameCodex');
+    const buf = readFileSync(new URL('./__fixtures__/game-sample.zip', import.meta.url));
+    const file = { arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) } as unknown as File;
+    const entries = await readZipJson(file);
+    expect(entries.map((e) => e.name)).toContain('ZOMBIETYPES.json');
+    const result = importCodexFiles(entries, 'fixture.zip');
+    expect(result.accepted).toBeGreaterThanOrEqual(3);
+    const codex = getCodex();
+    expect(codex.zombies.some((z) => z.code === 'zip_test_zombie')).toBe(true);
+    expect(codex.plants.some((p) => p.code === 'zip_test_plant')).toBe(true);
+    expect(codex.gridItems.some((g) => g.code === 'zip_test_item')).toBe(true);
+    expect(codex.levelModules.some((m) => m.alias === 'ZipTestStage')).toBe(true);
+    expect(mergeZombies(codex).some((z) => z.code === 'zip_test_zombie')).toBe(true);
+    clearImportedCodex();
   });
 });
 

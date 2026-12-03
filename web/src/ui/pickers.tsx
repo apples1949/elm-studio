@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Modal, IconSearch, TextInput } from './primitives';
-import { reference, zombiesBySection } from '../core/reference';
+import { reference } from '../core/reference';
+import { mergePlants, mergeZombies, useCodex } from '../core/gameCodex';
 import { plantLabel, zhSection, zhZombie } from '../core/zh';
 import type { ZombieRef } from '../core/types';
 import type { Dict } from '../i18n';
@@ -17,11 +18,28 @@ export function ZombiePicker({
   title: string;
 }) {
   const [query, setQuery] = useState('');
+  const codex = useCodex();
+  const allZombies = useMemo(() => mergeZombies(codex), [codex]);
   const groups = useMemo(() => {
+    const map = new Map<string, typeof allZombies>();
+    for (const z of allZombies) {
+      const list = map.get(z.world) ?? [];
+      list.push(z);
+      map.set(z.world, list);
+    }
+    const ordered: { section: string; items: typeof allZombies }[] = [];
+    for (const section of reference.sections) {
+      const items = map.get(section);
+      if (items) {
+        ordered.push({ section, items });
+        map.delete(section);
+      }
+    }
+    for (const [section, items] of map) ordered.push({ section, items });
+
     const q = query.trim().toLowerCase();
-    const all = zombiesBySection();
-    if (!q) return all;
-    return all
+    if (!q) return ordered;
+    return ordered
       .map((g) => ({
         section: g.section,
         items: g.items.filter((z) => {
@@ -37,7 +55,7 @@ export function ZombiePicker({
         }),
       }))
       .filter((g) => g.items.length > 0);
-  }, [query]);
+  }, [query, allZombies]);
 
   return (
     <Modal title={title} onClose={onClose}>
@@ -98,13 +116,15 @@ export function PlantPicker({
   onClose: () => void;
 }) {
   const [query, setQuery] = useState('');
+  const codex = useCodex();
+  const allPlants = useMemo(() => mergePlants(codex), [codex]);
   const plants = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return reference.plants;
-    return reference.plants.filter(
+    if (!q) return allPlants;
+    return allPlants.filter(
       (p) => p.toLowerCase().includes(q) || plantLabel(p).toLowerCase().includes(q),
     );
-  }, [query]);
+  }, [query, allPlants]);
 
   return (
     <Modal

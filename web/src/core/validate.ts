@@ -1,7 +1,8 @@
 import type { Project } from './types';
-import { isKnownZombie, stage as stageRef } from './reference';
+import { isKnownZombieCode, isKnownGridItemCode } from './gameCodex';
+import { stage as stageRef } from './reference';
 import { exportLevelCode, projectCost, waveCost, zombiePool } from './export';
-import { conditionName, gridItem } from './libraries';
+import { conditionName } from './libraries';
 
 export type Severity = 'error' | 'warning' | 'info';
 
@@ -45,7 +46,7 @@ export function validate(project: Project): Issue[] {
   }
 
   const unknown = new Set<string>();
-  for (const w of waveList) for (const z of w.zombies) if (!isKnownZombie(z.type)) unknown.add(z.type);
+  for (const w of waveList) for (const z of w.zombies) if (!isKnownZombieCode(z.type)) unknown.add(z.type);
   if (unknown.size) {
     issues.push({
       severity: 'warning',
@@ -121,7 +122,7 @@ export function validate(project: Project): Issue[] {
   });
 
   for (const w of waveList) {
-    if (w.gravestones.enabled && w.gravestones.itemType && !gridItem(w.gravestones.itemType)) {
+    if (w.gravestones.enabled && w.gravestones.itemType && !isKnownGridItemCode(w.gravestones.itemType)) {
       issues.push({
         severity: 'info',
         title: `未知障碍物代码：${w.gravestones.itemType}`,

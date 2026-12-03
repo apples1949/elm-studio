@@ -7,7 +7,7 @@
 [网页版](https://apples1949.github.io/elm-studio/) · [下载](https://github.com/apples1949/elm-studio/releases) · [关卡格式](docs/level-format.md) · [更新日志](CHANGELOG.md)
 
 [![license](https://img.shields.io/badge/license-GPL--3.0-5bd35a.svg)](LICENSE)
-[![version](https://img.shields.io/badge/version-1.3.1-58a6ff.svg)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.4.0-58a6ff.svg)](CHANGELOG.md)
 
 <img src="docs/preview-desktop.png" alt="ELM Studio 桌面版" width="100%"/>
 
@@ -50,6 +50,9 @@ ELM Studio 依据两份资料实现：
 - **棋盘模块** —— 能量瓷砖（连线组）、海盗甲板、矿车/轨道、僵尸获胜位置、8 位节拍；**自定义僵尸**模板（ZombieType + 属性表）。
 - **模块库** —— 把社区代码库逐类拆开：**42 个关卡模式**（注册进模块表）、**48 个模块对象**（字段表单编辑）、
   **16 种波次事件**、**79 个障碍物**、**65 个状态代码**；字段标签有中文说明。
+- **游戏数据导入** —— 直接读取游戏（或 ECLISE/GT 改版）的 `ZOMBIETYPES.json` / `PLANTTYPES.json` /
+  `GRIDITEMTYPES.json` / `LEVELMODULES.json` 或整个 `.zip` 数据包，导入代号喂给图鉴/选择器/校验；
+  内置基础版数据（441 僵尸 / 182 植物 / 119 障碍物 / 178 关卡模块 / 2613 关卡的舞台统计）。
 - **高级模块** —— 19 个目标挑战模板（阳光上限 / 限时击杀 / 摧毁场景物 / 保住小推车…）+ JSON 编辑、计分模块、多难度自动波、额外模块注册，以及**保留对象**：导入真实模组关卡时，编辑器不认识的对象（目标、花瓶、事件、僵尸类型…）原样保留并重新导出，不会丢模块。
 - **波次节奏** —— 首波延迟、自动波点数与递增、逐波 `DynamicPlantfood`、`DynamicZombies` 分难度配置。
 - **元数据** —— 中/英双语关卡名（`NameMultiLanguage`）、作者（`WrittenBy`）。
@@ -153,6 +156,8 @@ python tools/extract_reference.py "C:/path/to/ELM _ Ver-10.3（副本）.xlsx"
 | 中文名（僵尸 / 植物 / 舞台 / 设置项） | `pvz2代码大全`（社区代码大全）+ 两册大百科抽查 | 见 [docs/zh-names.md](docs/zh-names.md) |
 | 模块名 / 字段说明（106 + 100 条） | `pvz代码（已完整）` 逐字段注释 | `tools/extract_annotated_spec.py` |
 | 关卡模式 / 关卡设置（42 + 48） | `pvz2代码大全` 的「关卡模式/关卡设置」块 | `tools/extract_module_library.py` |
+| 游戏代号（僵尸/植物/障碍物/模块/礼盒…） | 游戏数据包的根目录 JSON | `tools/extract_game_codex.py` → `gameCodex.json` |
+| 关卡键值/别名统计 | `LEVELS/*.json` 2613 关 | `tools/analyze_levels.py` / `extract_module_alias_map.py` |
 
 ELM 版本升级后重跑一次即可，无需改代码。中文名用：
 
@@ -195,7 +200,7 @@ elm-studio/
 ├─ desktop/              # Windows 外壳（.NET 10 + WebView2）
 ├─ android/              # 安卓外壳（Java WebView + aapt2/d8 构建）
 ├─ tools/                # 参考数据提取、图标生成、三平台构建脚本
-├─ docs/                 # 截图、关卡格式说明、中文名说明、在线编辑器调研、可选 CI 模板
+├─ docs/                 # 截图、关卡格式、真实关卡键值分析(level-keys.md)、中文名、调研、CI 模板
 └─ tools/                # 参考数据提取、图标、三平台构建 + 发布脚本
 ```
 
@@ -230,6 +235,7 @@ git push origin main
 
 - [docs/level-format.md](docs/level-format.md) —— 关卡 JSON 对象与 RTON 二进制布局
 - [docs/zh-names.md](docs/zh-names.md) —— 中文名来源与覆盖率
+- [docs/level-keys.md](docs/level-keys.md) —— 2613 个真实关卡的键值/模块别名统计与修正记录
 - [docs/research/online-editors.md](docs/research/online-editors.md) —— 对 [pvsz2.ru/level-editor](https://en.pvsz2.ru/level-editor)、
   [generator-levels.pages.dev](https://generator-levels.pages.dev/) 与 Gardendless 关卡规范的调研与差距分析
 

@@ -120,7 +120,7 @@ function conveyorModule(project: Project): Json | null {
     return entry;
   });
 
-  return { aliases: ['Conveyor'], objclass: 'ConveyorSeedBankProperties', objdata };
+  return { aliases: ['ConveyorBelt'], objclass: 'ConveyorSeedBankProperties', objdata };
 }
 
 function gravestoneLevelModule(project: Project): Json | null {
@@ -141,7 +141,7 @@ function initialPlantsModule(project: Project): Json | null {
   const list = project.initial.plants;
   if (list.length === 0) return null;
   return {
-    aliases: ['InitialPlants'],
+    aliases: ['FrozenPlantPlacement'],
     objclass: 'InitialPlantProperties',
     objdata: {
       InitialPlantPlacements: list.map((p) => ({
@@ -174,7 +174,7 @@ function initialZombiesModule(project: Project): Json | null {
   const list = project.initial.zombies;
   if (list.length === 0) return null;
   return {
-    aliases: ['InitialZombies'],
+    aliases: ['FrozenZombiePlacement'],
     objclass: 'InitialZombieProperties',
     objdata: {
       InitialZombiePlacements: list.map((p) => ({
@@ -319,7 +319,7 @@ function gravestoneWaveObject(wave: Wave, index: number): Json | null {
   const g = wave.gravestones;
   if (!g.enabled) return null;
   return {
-    aliases: [`Wave${index + 1}Graves`],
+    aliases: [`Wave${index + 1}GravestoneEvent0`],
     objclass: 'SpawnGravestonesWaveActionProps',
     objdata: {
       GravestonePool: [{ Count: g.count, Type: RTID(g.itemType || 'gravestone', 'GridItemTypes') }],
@@ -348,11 +348,11 @@ export function buildLevel(project: Project): LevelCode {
   if (level.mower) modules.push(RTID(level.mower, 'LevelModules'));
   if (level.intro) modules.push(RTID(level.intro, 'LevelModules'));
   if (project.seedBank.enabled) modules.push(RTID('SeedBank', 'CurrentLevel'));
-  if (project.seedBank.conveyor.enabled) modules.push(RTID('Conveyor', 'CurrentLevel'));
+  if (project.seedBank.conveyor.enabled) modules.push(RTID('ConveyorBelt', 'CurrentLevel'));
   if (level.gravestones.enabled) modules.push(RTID('Gravestones', 'CurrentLevel'));
-  if (project.initial.plants.length) modules.push(RTID('InitialPlants', 'CurrentLevel'));
+  if (project.initial.plants.length) modules.push(RTID('FrozenPlantPlacement', 'CurrentLevel'));
   if (project.initial.gridItems.length) modules.push(RTID('InitialGridItems', 'CurrentLevel'));
-  if (project.initial.zombies.length) modules.push(RTID('InitialZombies', 'CurrentLevel'));
+  if (project.initial.zombies.length) modules.push(RTID('FrozenZombiePlacement', 'CurrentLevel'));
   if (project.initial.powerTiles.length) modules.push(RTID('FutureLinkedTileGroups', 'CurrentLevel'));
   if (level.planks.enabled) modules.push(RTID('PiratePlanks', 'CurrentLevel'));
   if (level.railcarts.enabled) modules.push(RTID('Rails', 'CurrentLevel'));
@@ -374,6 +374,7 @@ export function buildLevel(project: Project): LevelCode {
   if (level.minigames.columnMinigame) modules.push(RTID('ColumnMinigame', 'CurrentLevel'));
   if (level.minigames.notOKCorral) modules.push(RTID('NotOKCorral', 'CurrentLevel'));
   if (level.scoring.enabled) modules.push(RTID('LevelScoring', 'CurrentLevel'));
+  if (escalation.enabled) modules.push(RTID('LevelEscalationModule', 'CurrentLevel'));
   modules.push(RTID('ZombiesDeadWinCon', 'LevelModules'));
   modules.push(RTID('DefaultZombieWinCondition', 'LevelModules'));
   if (waveList.length) modules.push(RTID('NewWaves', 'CurrentLevel'));
@@ -430,6 +431,27 @@ export function buildLevel(project: Project): LevelCode {
   if (level.disablePlantBoosts) definition.DisablePlantBoosts = true;
   if (level.suppressSunSpawn) definition.SuppressSunSpawn = true;
   if (level.gameOverDialogShowBrain) definition.GameOverDialogShowBrain = true;
+  if (level.victoryModule) definition.VictoryModule = RTID(level.victoryModule, 'LevelModules');
+  if (level.lossModule) definition.LossModule = RTID(level.lossModule, 'LevelModules');
+  if (level.levelMutator) definition.LevelMutator = RTID(level.levelMutator, 'CurrentLevel');
+  if (level.perksDisabledInLevel.length) definition.PerksDisabledInLevel = level.perksDisabledInLevel;
+  if (level.isLevelOfTheDay) definition.IsLevelOfTheDay = true;
+  if (level.suppressAccountUpgrades) definition.SuppressAccountUpgrades = true;
+  if (level.suppressDynamicTutorial) definition.SuppressDynamicTutorial = true;
+  if (level.completionAchievement) definition.CompletionAchievement = level.completionAchievement;
+  if (level.isVasebreaker) definition.IsVasebreaker = true;
+  if (level.isDangerRoom) definition.IsDangerRoom = true;
+  if (level.fixedPlantLevel !== null) definition.FixedPlantLevel = level.fixedPlantLevel;
+  if (level.doMusicChanges !== null) definition.DoMusicChanges = level.doMusicChanges;
+  if (level.showZombieThreatAlerts !== null) definition.ShowZombieThreatAlerts = level.showZombieThreatAlerts;
+  if (level.mainObjective) definition.MainObjective = level.mainObjective;
+  if (level.draperPromo) definition.DraperPromo = level.draperPromo;
+  if (level.replayForceToWorldMap) definition.ReplayForceToWorldMap = true;
+  if (level.randomLevelSet.length) definition.RandomLevelSet = level.randomLevelSet;
+  if (level.useTutorialOutro) definition.UseTutorialOutro = true;
+  if (level.flickPowerupRightEdgeOffset !== null) {
+    definition.FlickPowerupRightEdgeOffset = level.flickPowerupRightEdgeOffset;
+  }
   if (level.forceToWorldMap) definition.ForceToWorldMap = true;
   if (level.repeatPlayForceToWorldMap) definition.RepeatPlayForceToWorldMap = true;
   if (level.forceWarpTunnel) definition.ForceWarpTunnel = true;
@@ -446,7 +468,7 @@ export function buildLevel(project: Project): LevelCode {
   // gravestones and any number of event actions (storm, tide, ...).
   const waveActions: string[][] = waveList.map((w, i) => {
     const refs = [RTID(`Wave${i + 1}`, 'CurrentLevel')];
-    if (w.gravestones.enabled) refs.push(RTID(`Wave${i + 1}Graves`, 'CurrentLevel'));
+    if (w.gravestones.enabled) refs.push(RTID(`Wave${i + 1}GravestoneEvent0`, 'CurrentLevel'));
     w.events.forEach((event, ordinal) => {
       refs.push(RTID(waveEventAlias(i + 1, event, ordinal), 'CurrentLevel'));
     });
@@ -568,7 +590,7 @@ export function buildLevel(project: Project): LevelCode {
 
   if (escalation.enabled) {
     extras.push({
-      aliases: ['Escalation'],
+      aliases: ['LevelEscalationModule'],
       objclass: 'LevelEscalationModuleProperties',
       objdata: {
         FlagCount: escalation.flagCount,
@@ -576,18 +598,18 @@ export function buildLevel(project: Project): LevelCode {
         PlantfoodToSpawnCount: escalation.plantfoodToSpawn,
         StartingPoints: escalation.startingPoints,
         PointIncrementPerWave: escalation.pointIncrementPerWave,
-        WaveManagerProps: RTID('WaveManager', 'CurrentLevel'),
+        WaveManagerProps: RTID('WaveManagerProps', 'CurrentLevel'),
         ZombiePool: pool.map((z) => RTID(z, 'ZombieTypes')),
       },
     });
   }
 
   const newWavesData: Json = escalation.enabled
-    ? { WaveManagerProps: RTID('WaveManager', 'CurrentLevel') }
+    ? { WaveManagerProps: RTID('WaveManagerProps', 'CurrentLevel') }
     : {};
   if (escalation.dynamicZombies.length > 0) newWavesData.DynamicZombies = escalation.dynamicZombies;
   extras.push({ aliases: ['NewWaves'], objclass: 'WaveManagerModuleProperties', objdata: newWavesData });
-  extras.push({ aliases: ['WaveManager'], objclass: 'WaveManagerProperties', objdata: waveManager });
+  extras.push({ aliases: ['WaveManagerProps'], objclass: 'WaveManagerProperties', objdata: waveManager });
   waveList.forEach((w, i) => {
     extras.push(waveObject(w, i));
     const g = gravestoneWaveObject(w, i);

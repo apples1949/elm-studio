@@ -20,6 +20,7 @@ import {
   IconTheme,
   IconDownload,
   IconPuzzle,
+  IconDatabase,
   useToast,
 } from './ui/primitives';
 import { OverviewTab } from './ui/OverviewTab';
@@ -29,6 +30,7 @@ import { WavesTab } from './ui/WavesTab';
 import { InitialTab } from './ui/InitialTab';
 import { AdvancedTab } from './ui/AdvancedTab';
 import { ModuleLibraryTab } from './ui/ModuleLibraryTab';
+import { GameDataTab } from './ui/GameDataTab';
 import { ReferenceTab } from './ui/ReferenceTab';
 import { ExportTab } from './ui/ExportTab';
 import { HelpTab } from './ui/HelpTab';
@@ -49,6 +51,7 @@ const TABS: { id: TabId; icon: (p: { size?: number }) => JSX.Element }[] = [
   { id: 'initial', icon: IconTarget },
   { id: 'advanced', icon: IconCode },
   { id: 'modules', icon: IconPuzzle },
+  { id: 'gamedata', icon: IconDatabase },
   { id: 'reference', icon: IconBook },
   { id: 'export', icon: IconDownload },
   { id: 'help', icon: IconHelp },
@@ -282,6 +285,7 @@ export default function App() {
         {tab === 'initial' && <InitialTab t={t} />}
         {tab === 'advanced' && <AdvancedTab t={t} />}
         {tab === 'modules' && <ModuleLibraryTab t={t} />}
+        {tab === 'gamedata' && <GameDataTab t={t} />}
         {tab === 'reference' && <ReferenceTab t={t} />}
         {tab === 'export' && <ExportTab t={t} />}
         {tab === 'help' && <HelpTab t={t} />}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Modal, IconSearch } from './primitives';
-import { filterGridItems } from '../core/libraries';
+import { mergeGridItems, useCodex } from '../core/gameCodex';
 import type { Dict } from '../i18n';
 
 /** Picker for grid item (obstacle) codenames such as `gravestone_egypt`. */
@@ -20,10 +20,19 @@ export function GridItemPicker({
   gravestonesOnly?: boolean;
 }) {
   const [query, setQuery] = useState('');
+  const codex = useCodex();
+  const all = useMemo(() => mergeGridItems(codex), [codex]);
   const items = useMemo(() => {
-    const list = filterGridItems(query);
-    return gravestonesOnly ? list.filter((item) => item.code.startsWith('gravestone')) : list;
-  }, [query, gravestonesOnly]);
+    const q = query.trim().toLowerCase();
+    let list = q
+      ? all.filter(
+          (item) =>
+            item.code.toLowerCase().includes(q) || item.name.includes(query) || item.note.includes(query),
+        )
+      : all;
+    if (gravestonesOnly) list = list.filter((item) => item.code.startsWith('gravestone'));
+    return list;
+  }, [query, gravestonesOnly, all]);
 
   return (
     <Modal title={title ?? t.gridItems.pick} onClose={onClose}>

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Card, Field, TextInput, NumberInput, Select, Toggle, Chip, IconPlus, IconTrash } from './primitives';
 import { useEditor } from '../core/store';
 import { reference } from '../core/reference';
+import { codexStages, useCodex } from '../core/gameCodex';
 import { createRailTrack, createRailcart } from '../core/defaults';
 import { zhFeature, zhLoot, zhMower, zhRewardParam, zhStage } from '../core/zh';
 import type { Dict } from '../i18n';
@@ -11,10 +12,20 @@ export function LevelTab({ t }: { t: Dict }) {
   const { project, update } = useEditor();
   const level = project.level;
 
-  const stageOptions = useMemo(
-    () => reference.stages.map((s) => ({ value: s.name, label: zhStage(s.name) ? `${zhStage(s.name)} · ${s.name}` : s.name })),
-    [],
-  );
+  const codex = useCodex();
+  const stageOptions = useMemo(() => {
+    const known = new Set(reference.stages.map((s) => s.name));
+    const extra = codexStages(codex)
+      .filter((s) => !known.has(s.name))
+      .map((s) => ({ value: s.name, label: `${s.name}（游戏数据 ×${s.count}）` }));
+    return [
+      ...reference.stages.map((s) => ({
+        value: s.name,
+        label: zhStage(s.name) ? `${zhStage(s.name)} · ${s.name}` : s.name,
+      })),
+      ...extra,
+    ];
+  }, [codex]);
   const mowerOptions = useMemo(
     () => [
       { value: '', label: t.common.none },
@@ -512,6 +523,98 @@ export function LevelTab({ t }: { t: Dict }) {
               label={level.musicalJams ? t.common.yes : t.common.no}
             />
           </Field>
+        </div>
+      </Card>
+
+      <Card title={t.level.metaKeys}>
+        <p className="faint small" style={{ marginTop: 0 }}>
+          {t.level.metaKeysHint}
+        </p>
+        <div className="grid grid--2">
+          <Field label={t.level.victoryModule} hint="VictoryModule（@LevelModules）">
+            <TextInput mono value={level.victoryModule} onChange={(v) => set('victoryModule', v)} placeholder="ZombossVictoryOutro" />
+          </Field>
+          <Field label={t.level.lossModule} hint="LossModule（@LevelModules）">
+            <TextInput mono value={level.lossModule} onChange={(v) => set('lossModule', v)} placeholder="JoustOutro" />
+          </Field>
+          <Field label={t.level.levelMutator} hint="LevelMutator（@CurrentLevel）">
+            <TextInput mono value={level.levelMutator} onChange={(v) => set('levelMutator', v)} placeholder="LevelMutator" />
+          </Field>
+          <Field label={t.level.mainObjective} hint="MainObjective">
+            <TextInput mono value={level.mainObjective} onChange={(v) => set('mainObjective', v)} placeholder="[SURVIVE_ZOMBIE_ATTACK]" />
+          </Field>
+          <Field label={t.level.completionAchievement} hint="CompletionAchievement">
+            <TextInput mono value={level.completionAchievement} onChange={(v) => set('completionAchievement', v)} />
+          </Field>
+          <Field label={t.level.draperPromo} hint="DraperPromo">
+            <TextInput mono value={level.draperPromo} onChange={(v) => set('draperPromo', v)} />
+          </Field>
+          <Field label={t.level.perksDisabled} hint="PerksDisabledInLevel（逗号分隔）">
+            <TextInput
+              mono
+              value={level.perksDisabledInLevel.join(', ')}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.perksDisabledInLevel = v
+                    .split(',')
+                    .map((x) => x.trim())
+                    .filter(Boolean);
+                }, 'level.perks')
+              }
+            />
+          </Field>
+          <Field label={t.level.fixedPlantLevel}>
+            <NumberInput value={level.fixedPlantLevel} min={0} onChange={(v) => set('fixedPlantLevel', v)} />
+          </Field>
+          <Field label={t.level.randomLevelSet} hint="RandomLevelSet">
+            <TextInput
+              mono
+              value={level.randomLevelSet.join(', ')}
+              onChange={(v) =>
+                update((p) => {
+                  p.level.randomLevelSet = v
+                    .split(',')
+                    .map((x) => x.trim())
+                    .filter(Boolean);
+                }, 'level.randomSet')
+              }
+            />
+          </Field>
+          <Field label={t.level.flickOffset}>
+            <NumberInput value={level.flickPowerupRightEdgeOffset} onChange={(v) => set('flickPowerupRightEdgeOffset', v)} />
+          </Field>
+          <Field label={t.level.doMusicChanges}>
+            <Select
+              value={level.doMusicChanges === null ? 'unset' : level.doMusicChanges ? 'true' : 'false'}
+              onChange={(v) => set('doMusicChanges', v === 'unset' ? null : v === 'true')}
+              options={[
+                { value: 'unset', label: t.level.triState },
+                { value: 'true', label: t.common.yes },
+                { value: 'false', label: t.common.no },
+              ]}
+            />
+          </Field>
+          <Field label={t.level.showThreatAlerts}>
+            <Select
+              value={level.showZombieThreatAlerts === null ? 'unset' : level.showZombieThreatAlerts ? 'true' : 'false'}
+              onChange={(v) => set('showZombieThreatAlerts', v === 'unset' ? null : v === 'true')}
+              options={[
+                { value: 'unset', label: t.level.triState },
+                { value: 'true', label: t.common.yes },
+                { value: 'false', label: t.common.no },
+              ]}
+            />
+          </Field>
+        </div>
+        <div className="divider" />
+        <div className="grid grid--3">
+          <Toggle checked={level.isLevelOfTheDay} onChange={(v) => set('isLevelOfTheDay', v)} label={t.level.isLotd} />
+          <Toggle checked={level.suppressAccountUpgrades} onChange={(v) => set('suppressAccountUpgrades', v)} label={t.level.suppressAccountUpgrades} />
+          <Toggle checked={level.suppressDynamicTutorial} onChange={(v) => set('suppressDynamicTutorial', v)} label={t.level.suppressDynamicTutorial} />
+          <Toggle checked={level.isVasebreaker} onChange={(v) => set('isVasebreaker', v)} label={t.level.isVasebreaker} />
+          <Toggle checked={level.isDangerRoom} onChange={(v) => set('isDangerRoom', v)} label={t.level.isDangerRoom} />
+          <Toggle checked={level.replayForceToWorldMap} onChange={(v) => set('replayForceToWorldMap', v)} label={t.level.replayForceToWorldMap} />
+          <Toggle checked={level.useTutorialOutro} onChange={(v) => set('useTutorialOutro', v)} label={t.level.useTutorialOutro} />
         </div>
       </Card>
 
